@@ -1,0 +1,88 @@
+@startuml
+' Fuente independiente; UTF-8 y sin includes remotos.
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam titleFontSize 24
+skinparam titleFontColor #173A5E
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #526B83
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam packageBackgroundColor #F6F8FB
+skinparam packageBorderColor #A0AFC0
+skinparam componentBackgroundColor #EDF3FA
+skinparam componentBorderColor #526B83
+skinparam rectangleBackgroundColor #EDF3FA
+skinparam rectangleBorderColor #526B83
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #526B83
+skinparam noteBackgroundColor #FFF8E9
+skinparam noteBorderColor #B89B60
+skinparam noteFontSize 14
+skinparam legendFontSize 14
+skinparam legendBackgroundColor #F6F8FB
+skinparam legendBorderColor #BCC8D4
+skinparam footerFontSize 12
+skinparam footerFontColor #65768A
+footer Yalaza's - código local revisado el 03/12/2026. Un componente preparado no acredita despliegue.
+
+title Yalaza’s - Vista física: dispositivos, servicios y despliegue
+left to right direction
+skinparam nodeBackgroundColor #EDF3FA
+skinparam nodeBorderColor #526B83
+skinparam cloudBackgroundColor #F5F8FC
+skinparam databaseBackgroundColor #F1F7E6
+
+node "Teléfono Android\nCliente / mesero / cocina / reparto / admin" as PHONE {
+  artifact "APK / App Bundle\ncom.yalazas.app\nKotlin + recursos Android" as APK
+  artifact "SharedPreferences\nBorrador de mesa por UID\nID de solicitud pendiente" as LOCAL
+  node "GPS / Fused Location\nPermisos de ubicación" as GPS
+  APK --> LOCAL : Persiste / recupera
+  GPS --> APK : Posición válida
+}
+node "Equipo del administrador" as DESKTOP {
+  artifact "Navegador\nReact + TypeScript + Bootstrap\nPanel actual servido en localhost" as BROWSER
+  artifact "Archivos locales\nTicket 80 mm / Nota A4\nPDF de ventas / Excel" as FILES
+  BROWSER --> FILES : Descarga / imprime
+}
+PHONE -[hidden]down-> DESKTOP
+cloud "Firebase / Google Cloud - servicios utilizados" as FIREBASE {
+  node "Firebase Authentication\nIdentidad de sesión" as AUTH
+  node "Security Rules de Firestore\nRBAC, propiedad, estados y campos" as RULES
+  database "Cloud Firestore\nusers / products / catalog_cards\norders / recipes / ingredients\npromotions / settings / auditoria\nhistorial de tarifa\n\nPrivado: comprobante JPEG\nTracking: última posición por pedido" as DB
+  RULES --> DB : Autoriza acceso SDK
+}
+cloud "Cloudinary\nFotos públicas de productos\ny miniaturas CDN" as CLOUDINARY
+cloud "Cartografía OpenStreetMap\nRuta orientativa OSRM\nServidor público de demostración" as MAP
+CLOUDINARY -[hidden]down-> MAP
+node "Alojamiento HTTPS de OrderApi\nPor elegir y publicar" as API #FFF2DB {
+  artifact "Node.js + Firebase Admin SDK\nToken, precio, receta e inventario\nCuenta de servicio privada" as API_APP
+}
+node "Alojamiento estático del panel\nPor configurar y publicar" as HOST #FFF2DB
+
+APK --> AUTH : Firebase SDK / TLS
+BROWSER --> AUTH : Firebase JS SDK / TLS
+APK <--> RULES : SDK / TLS\nlecturas, transacciones y snapshots
+BROWSER <--> RULES : SDK / TLS\nlecturas y snapshots
+APK --> CLOUDINARY : HTTPS: fotos públicas
+BROWSER --> CLOUDINARY : HTTPS: subida y visualización
+APK --> MAP : HTTPS: mapa y ruta
+APK ..> API_APP : URL HTTPS al activar
+BROWSER ..> API_APP : URL HTTPS al activar
+API_APP ..> AUTH : Verifica ID token
+API_APP ..> DB : Admin SDK: transacción\ncon autorización propia
+BROWSER ..> HOST : HTTPS al publicar
+
+legend bottom
+  **Continuo:** comunicación implementada en el flujo actual. **Discontinuo / ámbar:** preparado o por publicar.
+  Comprobantes privados en Firestore; no se usan URL públicas de Cloudinary para evidencia bancaria.
+  Admin SDK no pasa por Security Rules: la API debe comprobar identidad, rol y reglas de negocio.
+  La posición se consulta por pedido EN_CAMINO; el servidor OSRM no garantiza tráfico ni tiempo de llegada.
+  No se representa un servidor WebSocket propio ni un Hosting ya publicado.
+endlegend
+@enduml

@@ -1,0 +1,78 @@
+{
+  "imagenes": 6,
+  "vistas_4mas1": 5,
+  "arquitectura_adicional": 1,
+  "plantuml_sintaxis_comprobada": "1.2024.5 y 1.2026.10",
+  "configuracion_verificada": {
+    "ORDER_API_URL_configurada": false,
+    "VITE_ORDER_API_URL_configurada": false
+  },
+  "archivos": [
+    {
+      "nombre": "01_vista_escenarios",
+      "png": {
+        "width": 989,
+        "height": 2331,
+        "bytes": 199729
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "ebefe092ec601709a947ffa9ee15f0eb83c596331cdb0cbc1e836916700e3df7"
+    },
+    {
+      "nombre": "02_vista_logica",
+      "png": {
+        "width": 4200,
+        "height": 3700,
+        "bytes": 586253
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "3be8fb0670bc8d542b8e7d6abb0bca4b693dfaf589077b397e915a213fc15124"
+    },
+    {
+      "nombre": "03_vista_desarrollo",
+      "png": {
+        "width": 4968,
+        "height": 1646,
+        "bytes": 638417
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "a3952b1b4b36acf2f8c85c0ff78fd22b26d2e634aa6ca03723f4de9e7fa2a445"
+    },
+    {
+      "nombre": "04_vista_procesos",
+      "png": {
+        "width": 3036,
+        "height": 3893,
+        "bytes": 742659
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "28c2e544f32f5f558a550760ce42354c4428f7e784cd8aab5b0c5c2fdb5a0db0"
+    },
+    {
+      "nombre": "05_vista_fisica",
+      "png": {
+        "width": 3575,
+        "height": 2078,
+        "bytes": 527719
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "a30c691d58d7f050bf07807bab8a77d42322e5639a8184c1eeb5055f33b74115"
+    },
+    {
+      "nombre": "06_arquitectura_completa",
+      "png": {
+        "width": 5861,
+        "height": 3341,
+        "bytes": 1263249
+      },
+      "svg_valido": true,
+      "error_render": false,
+      "sha256_png": "eb07707b90f59e9441f3f8cf2e5c19802c7521348942bc51e66047ce214a9c61"
+    }
+  ]
+}

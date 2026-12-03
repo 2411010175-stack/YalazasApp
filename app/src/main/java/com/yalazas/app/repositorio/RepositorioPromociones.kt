@@ -1,6 +1,7 @@
 package com.yalazas.app.repositorio
 
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
 import com.yalazas.app.model.Product
 import com.yalazas.app.model.PromocionProducto
 
@@ -10,10 +11,14 @@ object RepositorioPromociones {
 
     fun escuchar(
         alCambiar: (List<PromocionProducto>) -> Unit,
-        alError: (Exception) -> Unit
-    ): ListenerRegistration = coleccion.addSnapshotListener { snapshot, error ->
+        alError: (Exception) -> Unit,
+        soloServidor: Boolean = false
+    ): ListenerRegistration = coleccion.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
         if (error != null) {
             alError(error)
+        } else if (soloServidor && snapshot != null &&
+            (snapshot.metadata.isFromCache || snapshot.metadata.hasPendingWrites())) {
+            alError(IllegalStateException("No se pudieron confirmar las ofertas con Firebase."))
         } else if (snapshot != null) {
             alCambiar(snapshot.toObjects(PromocionProducto::class.java))
         }

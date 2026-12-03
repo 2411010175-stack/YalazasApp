@@ -5,6 +5,8 @@ import {
   type Firestore, type Unsubscribe,
 } from 'firebase/firestore';
 import { auth, db } from './firebase';
+import type { CambioComprobante, RevisionComprobante } from './comprobantes';
+import { escucharComprobantePrivado, revisarComprobantePrivado } from './repositorioComprobantes';
 import {
   datosVacios, disponibilidad, motivoRecetaIncompleta, pedidoAbierto, precioProducto,
   salsasPredeterminadas, tarifaPredeterminada, type Datos, type Insumo, type TarifaDelivery,
@@ -18,11 +20,13 @@ function base(): Firestore {
 
 /** Proyección pública sin la descripción extensa; el detalle se lee de products. */
 function tarjetaCatalogo(p: Producto) {
+  const visible = p.isAvailable !== false && (p as Producto & { available?: boolean }).available !== false;
+  const oferta = p.isOffer ?? false;
   return {
     name: p.name ?? '', tagline: p.tagline ?? '',
     description: (p.description ?? '').slice(0, 120), price: p.price ?? 0,
-    originalPrice: p.originalPrice ?? 0, isOffer: p.isOffer ?? false, offerTag: p.offerTag ?? '',
-    imageUrl: p.imageUrl ?? '', category: p.category ?? '', isAvailable: p.isAvailable ?? true,
+    originalPrice: p.originalPrice ?? 0, isOffer: oferta, offer: oferta, offerTag: p.offerTag ?? '',
+    imageUrl: p.imageUrl ?? '', category: p.category ?? '', isAvailable: visible, available: visible,
     allowsSauces: p.allowsSauces ?? false, maxSauces: p.maxSauces ?? 0,
     availableSauces: p.availableSauces ?? [],
   };
@@ -111,7 +115,17 @@ export function escucharDatos(alCambiar: (datos: Datos, cargadas: Set<keyof Dato
   ) {
     limpiezas.push(onSnapshot(collection(firestore, nombre), { includeMetadataChanges: true }, snapshot => {
       if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
-      const registros = snapshot.docs.map(documento => ({ ...documento.data(), [idCampo]: documento.id }));
+      const registros = snapshot.docs.map(documento => {
+        const data = documento.data();
+        const registro = { ...data, [idCampo]: documento.id };
+        if (nombre === 'products') {
+          Object.assign(registro, {
+            isAvailable: data.isAvailable !== false && data.available !== false,
+            isOffer: data.isOffer ?? data.offer ?? false,
+          });
+        }
+        return registro;
+      });
       (datos[clave] as unknown[]) = registros;
       if (nombre === 'products') void prepararCatalogoCompacto()
         .catch(error => alError('catalog_cards', error as Error));
@@ -193,37 +207,35 @@ export async function cambiarEstadoPedido(id: string, destino: string, uid: stri
     if (!(siguientes[p.status] ?? []).includes(destino)) throw new Error('El pedido cambió de estado. Actualiza la lista.');
     if (p.serviceType === 'MESA' && destino !== 'CANCELADO') throw new Error('La entrega en mesa la confirma el mesero.');
     if (destino === 'ENTREGADO' && p.paymentStatus !== 'PAGADO') throw new Error('Primero debe confirmarse el pago.');
+    const inventario = p as Pedido & { inventoryVersion?: number; inventoryUsage?: Record<string, number>; inventoryRestored?: boolean };
+    const devolver = p.serviceType === 'MESA' && p.status === 'PENDIENTE' && destino === 'CANCELADO'
+      && inventario.inventoryVersion === 1 && inventario.inventoryRestored !== true;
+    const consumo = devolver ? Object.entries(inventario.inventoryUsage || {}) : [];
+    if (devolver && (!consumo.length || consumo.length > 15 || consumo.some(([clave, cantidad]) =>
+      !clave || !Number.isFinite(cantidad) || cantidad <= 0))) throw new Error('El consumo registrado no es válido.');
+    // Todas las lecturas preceden a las escrituras para devolver una sola vez el stock de una comanda pendiente.
+    const insumos = await Promise.all(consumo.map(async ([clave, cantidad]) => {
+      const referencia = doc(firestore, 'ingredients', clave);
+      const actual = await tx.get(referencia);
+      const stock = actual.data()?.stock;
+      if (!Number.isFinite(stock)) throw new Error(`No se pudo leer el saldo de ${clave}.`);
+      return { referencia, stock: stock + cantidad };
+    }));
     const log = auditoria(uid, p.userId || id, 'CAMBIO_ESTADO_PEDIDO', p.status, destino);
-    tx.update(ref, { status: destino, updatedAt: Date.now() });
+    insumos.forEach(({ referencia, stock }) => tx.update(referencia, { stock }));
+    tx.update(ref, { status: destino, updatedAt: Date.now(), ...(devolver ? { inventoryRestored: true } : {}) });
     tx.set(log.ref, log.datos);
   });
 }
 
-export async function obtenerComprobante(id: string): Promise<string> {
-  const snap = await getDocFromServer(doc(base(), 'orders', id, 'privado', 'comprobante'));
-  if (!snap.exists()) throw new Error('No hay imagen de comprobante para este pedido.');
-  const bytes = snap.data().imagen?.toUint8Array?.() as Uint8Array | undefined;
-  if (!bytes?.length) throw new Error('El comprobante no contiene una imagen válida.');
-  return URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'image/jpeg' }));
+export function observarComprobante(id: string, alCambiar: (cambio: CambioComprobante) => void,
+  alError: (error: Error) => void): Unsubscribe {
+  return escucharComprobantePrivado(base(), id, alCambiar, alError);
 }
 
-export async function revisarPago(id: string, aprobar: boolean, uid: string): Promise<void> {
-  const firestore = base();
-  const pedidoRef = doc(firestore, 'orders', id);
-  const pruebaRef = doc(firestore, 'orders', id, 'privado', 'comprobante');
-  await runTransaction(firestore, async tx => {
-    const pedido = await tx.get(pedidoRef);
-    const prueba = await tx.get(pruebaRef);
-    if (!pedido.exists() || !prueba.exists() || !prueba.data().imagen) throw new Error('Falta el comprobante.');
-    const datos = pedido.data() as Pedido;
-    if (datos.paymentProofStatus !== 'EN_REVISION' || datos.paymentStatus !== 'PENDIENTE' || datos.status === 'CANCELADO') {
-      throw new Error('Este pago ya fue revisado o el pedido cambió.');
-    }
-    tx.update(pedidoRef, aprobar ? {
-      paymentProofStatus: 'APROBADO', paymentStatus: 'PAGADO',
-      paymentVerifiedBy: uid, paymentVerifiedAt: serverTimestamp(),
-    } : { paymentProofStatus: 'RECHAZADO' });
-  });
+export async function revisarPago(id: string, aprobar: boolean, uid: string, vista: RevisionComprobante): Promise<void> {
+  if (auth?.currentUser?.uid !== uid) throw new Error('Vuelve a iniciar sesión como administrador antes de revisar el pago.');
+  return revisarComprobantePrivado(base(), id, aprobar, uid, vista);
 }
 
 export async function guardarUsuario(objetivo: Usuario, cambios: {
@@ -254,7 +266,12 @@ export async function guardarUsuario(objetivo: Usuario, cambios: {
 export async function guardarProducto(p: Producto): Promise<void> {
   if (!p.name.trim() || !Number.isFinite(p.price) || p.price <= 0) throw new Error('Nombre y precio válidos son obligatorios.');
   const ref = p.id ? doc(base(), 'products', p.id) : doc(collection(base(), 'products'));
-  const limpio = { ...p, id: ref.id, name: p.name.trim(), category: p.category.trim() };
+  const visible = p.isAvailable ?? true;
+  const oferta = p.isOffer ?? false;
+  const limpio = {
+    ...p, id: ref.id, name: p.name.trim(), category: p.category.trim(),
+    isAvailable: visible, available: visible, isOffer: oferta, offer: oferta,
+  };
   const lote = writeBatch(base());
   lote.set(ref, limpio);
   lote.set(doc(base(), 'catalog_cards', ref.id), tarjetaCatalogo(limpio));
@@ -263,8 +280,9 @@ export async function guardarProducto(p: Producto): Promise<void> {
 
 export async function pausarProducto(p: Producto, pausar: boolean): Promise<void> {
   const lote = writeBatch(base());
-  lote.update(doc(base(), 'products', p.id), { isAvailable: !pausar });
-  lote.set(doc(base(), 'catalog_cards', p.id), { isAvailable: !pausar }, { merge: true });
+  const visible = !pausar;
+  lote.update(doc(base(), 'products', p.id), { isAvailable: visible, available: visible });
+  lote.set(doc(base(), 'catalog_cards', p.id), { isAvailable: visible, available: visible }, { merge: true });
   await lote.commit();
 }
 
@@ -371,6 +389,8 @@ export async function registrarVentaPOS(lineas: LineaPOS[], metodo: string, reci
       items: lineas.map(linea => ({ productId: linea.producto.id, quantity: linea.cantidad,
         notes: linea.nota, selectedSauces: linea.salsas })) };
     const clave = await clavePedidoPOS(adminUid, order);
+    // El navegador conserva el mismo ID si la respuesta se pierde; la API
+    // reconocerá el pedido anterior en lugar de crear una segunda venta.
     const requestId = localStorage.getItem(clave) || crypto.randomUUID().replaceAll('-', '');
     localStorage.setItem(clave, requestId);
     const resultado = await enviarPedidoApi({ action: 'create', order: { ...order, requestId } });

@@ -1,12 +1,12 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -76,9 +76,10 @@ class AdminUsersFragment : Fragment(R.layout.fragment_admin_users) {
         usersListener?.remove()
         usersListener = db.collection("users")
             .addSnapshotListener { snapshot, error ->
+                if (this@AdminUsersFragment.view == null) return@addSnapshotListener
                 progressBar.visibility = View.GONE
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar usuarios: ${error.message}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@AdminUsersFragment, "Error al cargar usuarios: ${error.message}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 
@@ -121,7 +122,7 @@ class AdminUsersFragment : Fragment(R.layout.fragment_admin_users) {
 
         // Evitar que el administrador se quite permisos a sí mismo por error
         if (user.uid.isNotBlank() && user.uid == currentAdminId) {
-            Toast.makeText(requireContext(), "No puedes modificar los permisos de tu propia cuenta.", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminUsersFragment, "No puedes modificar los permisos de tu propia cuenta.", AvisosYalazas.CORTO)
             return
         }
 
@@ -138,7 +139,7 @@ class AdminUsersFragment : Fragment(R.layout.fragment_admin_users) {
     ) {
         val targetUid = user.uid.trim()
         if (targetUid.isBlank()) {
-            Toast.makeText(requireContext(), "Error: El usuario no tiene un identificador UID válido.", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminUsersFragment, "Error: El usuario no tiene un identificador UID válido.", AvisosYalazas.CORTO)
             return
         }
 
@@ -195,11 +196,11 @@ class AdminUsersFragment : Fragment(R.layout.fragment_admin_users) {
                 }
 
                 val displayName = user.name.ifBlank { user.email.ifBlank { "usuario" } }
-                Toast.makeText(requireContext(), "Perfil de $displayName actualizado correctamente", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@AdminUsersFragment, "Perfil de $displayName actualizado correctamente", AvisosYalazas.CORTO)
                 progressBar.visibility = View.GONE
             }
             .addOnFailureListener { e ->
-                Toast.makeText(requireContext(), "Error al actualizar perfil: ${e.message}", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminUsersFragment, "Error al actualizar perfil: ${e.message}", AvisosYalazas.LARGO)
                 progressBar.visibility = View.GONE
             }
     }

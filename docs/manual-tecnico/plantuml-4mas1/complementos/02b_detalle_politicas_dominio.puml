@@ -1,0 +1,147 @@
+@startuml
+' Modelo 4+1: clases, abstracciones y relaciones funcionales del dominio.
+!pragma layout smetana
+title Yalaza's - Vista lógica del dominio
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #526879
+skinparam classBackgroundColor #EDF2F6
+skinparam classBorderColor #526879
+skinparam packageBackgroundColor #F7F9FA
+skinparam noteBackgroundColor #FFF8E7
+hide empty members
+
+package "Identidad" {
+  class UserProfile {
+    uid : String
+    role : String
+    active : Boolean
+    name : String
+  }
+  enum Role {
+    CLIENTE
+    MESERO
+    COCINERO
+    REPARTIDOR
+    ADMIN
+  }
+  UserProfile ..> Role : Interpretación del texto role
+}
+
+package "Catálogo y compra" {
+  class Product {
+    id : String
+    price : Double
+    isAvailable : Boolean
+    allowsSauces : Boolean
+    maxSauces : Int
+  }
+  class ArticuloCarrito {
+    quantity : Int
+    selectedSauces : List
+    +configuracion : ProductoConfigurado
+    +subtotal : Double
+  }
+  class Order {
+    userId : String
+    status : String
+    total : Double
+    paymentStatus : String
+    inventoryUsage : Map
+  }
+  class OrderItem {
+    productId : String
+    quantity : Int
+    subtotal : Double
+    selectedSauces : List
+  }
+  ArticuloCarrito --> "1" Product : Producto base
+  Order "1" *-- "1..*" OrderItem : items
+  OrderItem ..> Product : Referencia productId
+  Order ..> UserProfile : Referencias por UID
+}
+
+package "Disponibilidad e inventario" {
+  class RecetaProducto {
+    productId : String
+    sauceSlotsMl : List
+    sauceIngredients : Map
+  }
+  class IngredienteReceta {
+    ingredientId : String
+    quantity : Double
+  }
+  class Insumo {
+    id : String
+    unit : String
+    stock : Double
+    lowThreshold : Double
+    pauseThreshold : Double
+  }
+  class CalculadoraInsumos <<object>> {
+    evaluarProducto()
+    demandaArticulo()
+  }
+  Product ..> RecetaProducto : Receta por ID
+  RecetaProducto *-- IngredienteReceta : ingredients
+  IngredienteReceta ..> Insumo : ingredientId
+  CalculadoraInsumos ..> RecetaProducto
+  CalculadoraInsumos ..> Insumo
+  CalculadoraInsumos ..> Product
+}
+
+package "Políticas de negocio" {
+  abstract class EstadoPedido <<sealed>> {
+    tipo : OrderStatus
+    siguientes(rol)
+    permite(actual, destino, rol)
+  }
+  interface EstrategiaTarifaEntrega {
+    calcular(distanciaKm) : Double
+  }
+  class TarifaPorDistancia
+  class ConfiguracionTarifaEntrega {
+    version : Int
+    baseCents : Int
+    includedMeters : Int
+    extraKmCents : Int
+  }
+  interface ProductoConfigurado {
+    descripcion : String
+    precioUnitario : Double
+    ahorroUnitario : Double
+  }
+  class ProductoBase
+  abstract class DecoradorProducto
+  class DecoradorOferta
+  class DecoradorSalsas
+
+  EstadoPedido ..> Role : Decide opciones por rol
+  EstrategiaTarifaEntrega <|.. TarifaPorDistancia
+  TarifaPorDistancia --> ConfiguracionTarifaEntrega
+  ProductoConfigurado <|.. ProductoBase
+  ProductoConfigurado <|.. DecoradorProducto
+  DecoradorProducto --> ProductoConfigurado : anterior
+  DecoradorProducto <|-- DecoradorOferta
+  DecoradorProducto <|-- DecoradorSalsas
+  ProductoBase --> Product
+  ArticuloCarrito ..> ProductoConfigurado : Obtiene configuración calculada
+}
+
+note bottom of Order
+  Modelo lógico del código existente, no esquema de Firestore.
+  Las referencias por UID o productId no son claves foráneas.
+  El repositorio interpreta status mediante EstadoPedido;
+  Order no almacena un objeto EstadoPedido.
+end note
+note bottom of EstadoPedido
+  State, Strategy y Decorator concentran comportamiento.
+  Los modelos actuales aún conocen tipos de Firebase;
+  esta vista no afirma una Clean Architecture completa.
+end note
+@enduml

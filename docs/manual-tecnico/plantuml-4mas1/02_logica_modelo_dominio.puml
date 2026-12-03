@@ -1,0 +1,291 @@
+@startuml
+' Vista lógica del modelo 4+1. Guardar este archivo con codificación UTF-8.
+' Compatible con el motor predeterminado de PlantUML; no requiere includes remotos.
+title Yalaza's - Vista lógica ampliada
+top to bottom direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam ArrowColor #526879
+skinparam classBackgroundColor #EDF2F6
+skinparam classBorderColor #526879
+skinparam packageBackgroundColor #F7F9FA
+skinparam noteBackgroundColor #FFF8E7
+hide empty members
+hide circle
+
+package "1 Identidad y permisos" as BLOQUE1 {
+  class UserProfile {
+    uid : String
+    role : String
+    active : Boolean
+    name, phone, address : String
+    latitude, longitude : Double
+    vehicleType, vehiclePlate, vehicleModel : String
+  }
+  enum Role {
+    CLIENTE
+    MESERO
+    COCINERO
+    REPARTIDOR
+    ADMIN
+  }
+}
+
+package "2 Catálogo y carrito" as BLOQUE2 {
+  class Product {
+    id, name, category, imageUrl : String
+    price, originalPrice : Double
+    isAvailable, isOffer : Boolean
+    allowsSauces : Boolean
+    maxSauces : Int
+    availableSauces : List
+  }
+  class ArticuloCarrito {
+    quantity : Int
+    notes : String
+    selectedSauces : List
+    configuracion : ProductoConfigurado
+    precioUnitarioFinal, subtotal : Double
+  }
+  class PromocionProducto {
+    productId : String
+    offerPrice : Double
+    active : Boolean
+    aplicarA(producto) : Product
+  }
+  class RepositorioCarrito <<Singleton>> {
+    items : LiveData
+    agregarProducto(...)
+    actualizarCantidadArticulo(...)
+    obtenerTotal() : Double
+    vaciarCarrito()
+  }
+}
+
+package "3 Complementos y ofertas - Decorator" as BLOQUE3 {
+  interface ProductoConfigurado {
+    descripcion : String
+    precioUnitario : Double
+    ahorroUnitario : Double
+  }
+  class ProductoBase
+  abstract class DecoradorProducto {
+    anterior : ProductoConfigurado
+  }
+  class DecoradorOferta {
+    precioOferta : Double
+    etiqueta : String
+  }
+  class DecoradorSalsas {
+    cantidadIncluida : Int
+    cantidadExtra : Int
+    recargo : Double
+  }
+  class DecoradoresProducto <<object>> {
+    configurar(producto, salsas) : ProductoConfigurado
+  }
+}
+
+package "4 Construcción y registro del pedido" as BLOQUE4 {
+  class ConstructorPedido <<Builder>> {
+    agregarArticulos(...)
+    configurarEntrega(...)
+    configurarMesa(...)
+    configurarPago(...)
+    agregarComentario(...)
+    construir() : SolicitudPedido
+  }
+  class SolicitudPedido {
+    items : List de ArticuloCarrito
+    profile : UserProfile
+    totalAmount, deliveryFee : Double
+    deliveryTariffVersion : Int
+    serviceType : String
+    tableNumber : Int
+    paymentMethod, requestId : String
+  }
+  class Order {
+    id, userId, customerName : String
+    status, serviceType : String
+    total, deliveryFee : Double
+    items : List de OrderItem
+    paymentMethod, paymentStatus : String
+    paymentProofStatus : String
+    deliveryDriverId, waiterId : String
+    inventoryUsage : Map
+    inventoryVersion : Int
+    inventoryRestored : Boolean
+  }
+  class OrderItem {
+    productId, name : String
+    quantity : Int
+    subtotal : Double
+    notes : String
+    selectedSauces : List
+  }
+  class RepositorioPedidos <<Facade y Repository>> {
+    registrarPedido(solicitud, callback)
+    consultarComandaMesa(id, uid, callback)
+    cancelarPedidoPropio(pedido, callback)
+    entregarPedidoMesa(...)
+  }
+}
+
+package "5 Recetas y disponibilidad" as BLOQUE5 {
+  class RecetaProducto {
+    productId : String
+    ingredients : List
+    sauceSlotsMl : List
+    sauceIngredients : Map
+  }
+  class IngredienteReceta {
+    ingredientId : String
+    quantity : Double
+  }
+  class Insumo {
+    id, name : String
+    unit : u, g o ml
+    stock : Double
+    lowThreshold : Double
+    pauseThreshold : Double
+  }
+  class CalculadoraInsumos <<object>> {
+    motivoRecetaIncompleta(...)
+    evaluarProducto(...)
+    salsasDisponibles(...)
+    demandaArticulo(...)
+  }
+  class RepositorioProductos <<Repository y Observer>> {
+    observarProductosCliente() : Flow
+    observarCatalogoCompacto() : Flow
+    obtenerProductoCompleto(id)
+  }
+}
+
+package "6 Entrega y política de tarifas - Strategy" as BLOQUE6 {
+  interface EstrategiaTarifaEntrega {
+    calcular(distanciaKm) : Double
+  }
+  class TarifaPorDistancia
+  class TarifaRetiroEnLocal <<object>>
+  class ConfiguracionTarifaEntrega {
+    version : Int
+    baseCents : Int
+    includedMeters : Int
+    extraKmCents : Int
+    valida() : Boolean
+  }
+  class RepositorioTarifasEntrega <<Repository>> {
+    escuchar(...)
+    guardar(configuracion, callback)
+  }
+}
+
+package "7 Ciclo de vida y cobro" as BLOQUE7 {
+  abstract class EstadoPedido <<State sealed>> {
+    tipo : OrderStatus
+    siguientes(rol)
+    opciones(actual, rol)
+    permite(actual, destino, rol)
+  }
+  enum OrderStatus {
+    PENDIENTE
+    EN_PROCESO
+    LISTO_PARA_ENTREGA
+    EN_CAMINO
+    ENTREGADO
+    CANCELADO
+  }
+  class RepositorioEstadosPedido <<Repository>> {
+    cancelarPropio(...)
+    cambiarCocina(...)
+    cambiarAdministrador(...)
+    tomarParaReparto(...)
+    marcarEntregado(...)
+    marcarEntregadoMesa(...)
+  }
+  class RepositorioImagenes <<Repository>> {
+    subirProducto(...)
+    subirComprobante(...)
+    obtenerComprobante(...)
+    revisarComprobante(...)
+  }
+}
+
+package "8 Acceso compartido a Firebase" as BLOQUE8 {
+  class ServiciosFirebase <<Singleton>> {
+    auth : FirebaseAuth
+    firestore : FirebaseFirestore
+    storage : FirebaseStorage
+  }
+}
+
+' Relaciones entre clases ya declaradas.
+UserProfile ..> Role : Interpretación del campo role
+ArticuloCarrito --> "1" Product : Referencia al producto base
+PromocionProducto ..> Product : ID y copia calculada
+RepositorioCarrito o-- ArticuloCarrito : Mantiene variantes en memoria
+ProductoConfigurado <|.. ProductoBase
+ProductoConfigurado <|.. DecoradorProducto
+DecoradorProducto <|-- DecoradorOferta
+DecoradorProducto <|-- DecoradorSalsas
+DecoradorProducto --> ProductoConfigurado : Envuelve anterior
+ProductoBase --> Product
+ArticuloCarrito ..> DecoradoresProducto : Configuración de la variante
+DecoradoresProducto ..> ProductoBase
+DecoradoresProducto ..> DecoradorOferta
+DecoradoresProducto ..> DecoradorSalsas
+ConstructorPedido --> UserProfile : Recibe perfil
+ConstructorPedido o-- ArticuloCarrito : Copia artículos
+ConstructorPedido ..> SolicitudPedido : Construye
+SolicitudPedido --> UserProfile
+SolicitudPedido --> ArticuloCarrito
+RepositorioPedidos ..> SolicitudPedido : Valida y procesa
+RepositorioPedidos ..> Order : Registra documento de pedido
+Order "1" *-- "1..*" OrderItem : items
+OrderItem ..> Product : Referencia productId
+Order ..> UserProfile : userId, waiterId y deliveryDriverId
+RecetaProducto ..> Product : productId
+RecetaProducto *-- IngredienteReceta : ingredients
+IngredienteReceta ..> Insumo : ingredientId
+RecetaProducto ..> Insumo : sauceIngredients
+CalculadoraInsumos ..> RecetaProducto
+CalculadoraInsumos ..> Insumo
+CalculadoraInsumos ..> Product
+RepositorioProductos ..> CalculadoraInsumos
+RepositorioProductos ..> Product : Publica disponibilidad calculada
+RepositorioPedidos ..> CalculadoraInsumos : Demanda de la comanda
+EstrategiaTarifaEntrega <|.. TarifaPorDistancia
+EstrategiaTarifaEntrega <|.. TarifaRetiroEnLocal
+TarifaPorDistancia --> ConfiguracionTarifaEntrega
+RepositorioTarifasEntrega ..> ConfiguracionTarifaEntrega : Lee y versiona la política
+EstadoPedido --> OrderStatus
+EstadoPedido ..> Role : Opciones según rol
+RepositorioEstadosPedido ..> EstadoPedido : Evalúa el estado remoto
+RepositorioEstadosPedido ..> Order : Aplica transición autorizada
+RepositorioPedidos ..> RepositorioEstadosPedido : Delega cambios de estado
+RepositorioImagenes ..> Order : Gestiona evidencia y estado de pago
+RepositorioPedidos --> ServiciosFirebase
+RepositorioEstadosPedido --> ServiciosFirebase
+RepositorioProductos --> ServiciosFirebase
+RepositorioImagenes --> ServiciosFirebase
+RepositorioTarifasEntrega --> ServiciosFirebase
+
+legend bottom
+  Lectura sugerida: identidad -> catálogo -> configuración -> solicitud -> pedido -> operación.
+  Las relaciones por UID, productId e ingredientId son referencias lógicas, no claves foráneas.
+  Order conserva status como String; el repositorio consulta State, no almacena un objeto State.
+  Recargo de salsas: S/ 1 por cada salsa extra fuera de maxSauces; Product permanece intacto.
+  La disponibilidad exige producto habilitado, receta válida e insumos suficientes.
+  El cobro y la evidencia usan paymentStatus/paymentProofStatus, separados de status.
+  Sin API activa, solo MESA descuenta stock en la ruta temporal transaccional.
+  Los roles se leen en users/{uid}; los modelos actuales aún conocen tipos de Firebase.
+  La estructura representa el código existente; no afirma Hilt, Custom Claims ni Factory Method de paneles.
+endlegend
+@enduml

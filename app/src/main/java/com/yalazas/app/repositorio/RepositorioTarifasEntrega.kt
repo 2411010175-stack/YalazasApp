@@ -24,6 +24,7 @@ object RepositorioTarifasEntrega {
         return politica
     }
 
+    /** El segundo valor indica si Firebase confirmó la tarifa; no se cobra con una copia pendiente. */
     fun escuchar(
         alCambiar: (ConfiguracionTarifaEntrega, Boolean) -> Unit,
         alError: (Exception) -> Unit

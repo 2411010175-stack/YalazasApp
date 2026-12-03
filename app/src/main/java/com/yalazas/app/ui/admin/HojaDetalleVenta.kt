@@ -1,5 +1,7 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
+import com.yalazas.app.ui.dialogos.TipoAviso
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -14,12 +16,11 @@ import android.widget.LinearLayout
 import android.widget.ImageView
 import android.view.WindowManager
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.yalazas.app.R
 import com.yalazas.app.model.Order
 import com.yalazas.app.model.OrderItem
@@ -138,7 +139,7 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
                 try {
                     startActivity(callIntent)
                 } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(requireContext(), "No se pudo abrir la app de llamadas", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@HojaDetalleVenta, "No se pudo abrir la app de llamadas", AvisosYalazas.CORTO)
                 }
             }
 
@@ -282,14 +283,14 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
                         setPadding(16, 16, 16, 16)
                         setImageBitmap(BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
                     }
-                    val dialogo = MaterialAlertDialogBuilder(requireContext())
+                    val dialogo = ConstructorDialogoYalazas(requireContext())
                         .setTitle("Comprobante de pago")
                         .setView(imagen)
                         .setPositiveButton("Cerrar", null)
                         .show()
                     dialogo.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
                 }.onFailure { error ->
-                    Toast.makeText(requireContext(), error.localizedMessage ?: "No se pudo abrir el comprobante", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@HojaDetalleVenta, error.localizedMessage ?: "No se pudo abrir el comprobante", AvisosYalazas.LARGO)
                 }
             }
         }
@@ -301,20 +302,24 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
                 aprobar.isEnabled = true
                 rechazar.isEnabled = true
                 resultado.onSuccess {
-                    Toast.makeText(requireContext(), if (aprobado) "Pago validado" else "Comprobante rechazado", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@HojaDetalleVenta,
+                        if (aprobado) "El pago quedó registrado como verificado por administración."
+                        else "El cliente podrá adjuntar una nueva imagen desde el seguimiento de su pedido.",
+                        tipo = if (aprobado) TipoAviso.EXITO else TipoAviso.ADVERTENCIA,
+                        titulo = if (aprobado) "Pago validado" else "Comprobante rechazado")
                 }.onFailure { error ->
-                    Toast.makeText(requireContext(), error.localizedMessage ?: "No se pudo revisar el pago", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@HojaDetalleVenta, error.localizedMessage ?: "No se pudo revisar el pago", AvisosYalazas.LARGO)
                 }
             }
         }
         aprobar.setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext()).setTitle("Validar pago")
-                .setMessage("Confirma que el dinero llegó a la cuenta del restaurante.")
-                .setNegativeButton("Volver", null).setPositiveButton("Validar") { _, _ -> revisar(true) }.show()
+            ConstructorDialogoYalazas(requireContext()).setTitle("Validar pago")
+                .setMessage("Pedido #${orderId.takeLast(5).uppercase()}\n\nComprueba en la cuenta del restaurante que recibiste el importe del pedido. Validar la imagen marcará el pago como verificado.")
+                .setNegativeButton("Volver", null).setPositiveButton("Validar pago") { _, _ -> revisar(true) }.show()
         }
         rechazar.setOnClickListener {
-            MaterialAlertDialogBuilder(requireContext()).setTitle("Rechazar comprobante")
-                .setMessage("El cliente podrá enviar una nueva imagen.")
+            ConstructorDialogoYalazas(requireContext()).setTitle("Rechazar comprobante")
+                .setMessage("El comprobante no permite confirmar el pago. El cliente podrá enviar una nueva imagen desde su pedido.")
                 .setNegativeButton("Volver", null).setPositiveButton("Rechazar") { _, _ -> revisar(false) }.show()
         }
     }
@@ -389,7 +394,7 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(requireContext(), "No tienes WhatsApp instalado", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaDetalleVenta, "No tienes WhatsApp instalado", AvisosYalazas.CORTO)
         }
     }
 
@@ -410,12 +415,12 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
 
     private fun applyStatusUpdate(newStatus: String) {
         if (orderId.isBlank()) {
-            Toast.makeText(requireContext(), "Esta venta no tiene un pedido asociado.", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaDetalleVenta, "Esta venta no tiene un pedido asociado.", AvisosYalazas.CORTO)
             return
         }
         val destino = OrderStatus.values().firstOrNull { it.key == newStatus }
         if (destino == null) {
-            Toast.makeText(requireContext(), "Estado de destino inválido", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaDetalleVenta, "Estado de destino inválido", AvisosYalazas.CORTO)
             return
         }
         RepositorioEstadosPedido.cambiarAdministrador(orderId, destino) { resultado ->
@@ -424,9 +429,9 @@ class HojaDetalleVenta : BottomSheetDialogFragment() {
                 status = newStatus
                 updateStatusBadge(newStatus)
                 onStatusUpdated?.invoke(newStatus)
-                Toast.makeText(requireContext(), "Estado actualizado a ${destino.label}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaDetalleVenta, "Estado actualizado a ${destino.label}", AvisosYalazas.CORTO)
             }.onFailure { error ->
-                Toast.makeText(requireContext(), "Error al actualizar estado: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@HojaDetalleVenta, "Error al actualizar estado: ${error.localizedMessage}", AvisosYalazas.LARGO)
             }
         }
     }

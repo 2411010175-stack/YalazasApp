@@ -1,8 +1,8 @@
 package com.yalazas.app.ui.profile
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -57,7 +57,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 }
                 selectedLat = lat
                 selectedLng = lng
-                Toast.makeText(requireContext(), "📍 Ubicación fijada en el mapa", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@ProfileFragment, "📍 Ubicación fijada en el mapa", AvisosYalazas.CORTO)
             }.show(parentFragmentManager, HojaSeleccionUbicacion.TAG)
         }
 
@@ -71,7 +71,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             val reference = inputRef.text.toString().trim()
 
             if (name.isBlank() || phone.isBlank() || address.isBlank()) {
-                Toast.makeText(requireContext(), "Nombre, teléfono y dirección son requeridos", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@ProfileFragment, "Nombre, teléfono y dirección son requeridos", AvisosYalazas.CORTO)
                 return@setOnClickListener
             }
 
@@ -87,9 +87,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 )
                 btnSave.isEnabled = true
                 if (result.isSuccess) {
-                    Toast.makeText(requireContext(), "Perfil actualizado correctamente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@ProfileFragment, "Perfil actualizado correctamente", AvisosYalazas.CORTO)
                 } else {
-                    Toast.makeText(requireContext(), "Error al guardar perfil", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@ProfileFragment, "Error al guardar perfil", AvisosYalazas.CORTO)
                 }
             }
         }
@@ -98,7 +98,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
             DialogoCerrarSesion.crear("¿Estás seguro de que deseas cerrar sesión de tu cuenta?")
                 .definirAccionConfirmacion {
                     RepositorioAutenticacion.cerrarSesion()
-                    Toast.makeText(requireContext(), "Sesión cerrada correctamente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@ProfileFragment, "Sesión cerrada correctamente", AvisosYalazas.CORTO)
                     findNavController().navigate(
                         R.id.nav_login,
                         null,

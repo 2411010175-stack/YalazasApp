@@ -1,11 +1,11 @@
 package com.yalazas.app.ui.delivery
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
@@ -166,12 +166,12 @@ class DeliveryProfileFragment : Fragment(R.layout.fragment_delivery_profile) {
             if (isChecked) {
                 prefs.edit().putBoolean("driver_available", true).apply()
                 updateAvailabilityUI(true)
-                Toast.makeText(requireContext(), "Disponible para recibir pedidos", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@DeliveryProfileFragment, "Disponible para recibir pedidos", AvisosYalazas.CORTO)
                 return@setOnCheckedChangeListener
             }
             if (hayEntregaActiva) {
                 fijarSwitch(true)
-                Toast.makeText(requireContext(), "Termina tus entregas antes de descansar", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@DeliveryProfileFragment, "Termina tus entregas antes de descansar", AvisosYalazas.LARGO)
                 return@setOnCheckedChangeListener
             }
             verificandoDescanso = true
@@ -191,10 +191,10 @@ class DeliveryProfileFragment : Fragment(R.layout.fragment_delivery_profile) {
                         hayEntregaActiva = true
                         prefs.edit().putBoolean("driver_available", true).apply()
                         fijarSwitch(true)
-                        Toast.makeText(requireContext(), "Tienes entregas en curso; no puedes descansar", Toast.LENGTH_LONG).show()
+                        AvisosYalazas.mostrar(this@DeliveryProfileFragment, "Tienes entregas en curso; no puedes descansar", AvisosYalazas.LARGO)
                     } else {
                         prefs.edit().putBoolean("driver_available", false).apply()
-                        Toast.makeText(requireContext(), "Ahora estás en descanso", Toast.LENGTH_SHORT).show()
+                        AvisosYalazas.mostrar(this@DeliveryProfileFragment, "Ahora estás en descanso", AvisosYalazas.CORTO)
                     }
                     binding.switchDriverAvailability.isEnabled = !hayEntregaActiva
                     updateAvailabilityUI(prefs.getBoolean("driver_available", true))
@@ -206,7 +206,7 @@ class DeliveryProfileFragment : Fragment(R.layout.fragment_delivery_profile) {
                     fijarSwitch(true)
                     binding.switchDriverAvailability.isEnabled = !hayEntregaActiva
                     updateAvailabilityUI(true)
-                    Toast.makeText(requireContext(), "No se pudo verificar tus entregas", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@DeliveryProfileFragment, "No se pudo verificar tus entregas", AvisosYalazas.LARGO)
                 }
         }
 
@@ -222,7 +222,7 @@ class DeliveryProfileFragment : Fragment(R.layout.fragment_delivery_profile) {
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
             } catch (_: Exception) {
-                Toast.makeText(requireContext(), "No se pudo abrir WhatsApp", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@DeliveryProfileFragment, "No se pudo abrir WhatsApp", AvisosYalazas.CORTO)
             }
         }
 
@@ -236,7 +236,7 @@ class DeliveryProfileFragment : Fragment(R.layout.fragment_delivery_profile) {
             .definirAccionConfirmacion {
                 requireContext().stopService(Intent(requireContext(), ServicioUbicacionRepartidor::class.java))
                 RepositorioAutenticacion.cerrarSesion()
-                Toast.makeText(requireContext(), "Sesión de repartidor cerrada", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@DeliveryProfileFragment, "Sesión de repartidor cerrada", AvisosYalazas.CORTO)
                 try {
                     findNavController().navigate(
                         R.id.nav_login,

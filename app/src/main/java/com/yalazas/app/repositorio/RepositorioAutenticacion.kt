@@ -30,9 +30,10 @@ object RepositorioAutenticacion {
     /** Inicia sesión y comprueba si la cuenta sigue activa. */
     suspend fun iniciarSesion(email: String, pass: String): Result<FirebaseUser> {
         return try {
+            currentProfile = null
             val result = auth.signInWithEmailAndPassword(email, pass).await()
             val user = result.user!!
-            obtenerPerfilUsuario(user.uid)
+            obtenerPerfilUsuario(user.uid).getOrThrow()
 
             if (currentProfile?.active == false) {
                 cerrarSesion()
@@ -41,6 +42,7 @@ object RepositorioAutenticacion {
 
             Result.success(user)
         } catch (e: Exception) {
+            currentProfile = null
             Result.failure(e)
         }
     }
@@ -171,7 +173,8 @@ object RepositorioAutenticacion {
             }
             Result.success(Unit)
         } catch (e: Exception) {
-            currentProfile = UserProfile(uid = uid, role = "CLIENTE")
+            // Una falla de Firestore no equivale a un perfil CLIENTE: el rol queda sin verificar.
+            currentProfile = null
             Result.failure(e)
         }
     }

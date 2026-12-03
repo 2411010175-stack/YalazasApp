@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.menu
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Paint
@@ -9,7 +10,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
@@ -193,11 +193,11 @@ class HojaSeleccionSalsas : BottomSheetDialogFragment() {
         // 4. Agregar al Carrito
         btnAddToCart.setOnClickListener {
             if (selectedSauces.isEmpty()) {
-                Toast.makeText(
-                    requireContext(),
+                AvisosYalazas.mostrar(
+                    this@HojaSeleccionSalsas,
                     "Por favor, elige al menos 1 salsa para tu orden",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    AvisosYalazas.CORTO
+                )
                 return@setOnClickListener
             }
 

@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -13,7 +14,6 @@ import android.widget.LinearLayout
 import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -23,7 +23,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -90,9 +90,8 @@ class AdminInsumosFragment : Fragment(R.layout.fragment_admin_insumos) {
         registros += db.collection("products").addSnapshotListener { snapshot, error ->
             if (error != null) mostrarError(error)
             else if (snapshot != null) {
-                productos = snapshot.documents.mapNotNull { doc ->
-                    doc.toObject(Product::class.java)?.apply { id = doc.id }
-                }.sortedBy(Product::name)
+                productos = snapshot.documents.mapNotNull(Product::desdeSnapshot)
+                    .sortedBy(Product::name)
                 productosCargados = true
                 dibujar()
             }
@@ -569,9 +568,9 @@ class AdminInsumosFragment : Fragment(R.layout.fragment_admin_insumos) {
         }
         if (actual != null) {
             hoja.pie.addView(botonHoja("Quitar", principal = false) {
-                MaterialAlertDialogBuilder(requireContext())
+                ConstructorDialogoYalazas(requireContext())
                     .setTitle("Quitar receta")
-                    .setMessage("El producto volverá a usar solo su disponibilidad manual.")
+                    .setMessage("El plato dejará de mostrarse en la carta hasta que configures una receta válida. Los insumos no se eliminarán.")
                     .setNegativeButton("Cancelar", null)
                     .setPositiveButton("Quitar") { _, _ ->
                         RepositorioInsumos.eliminarReceta(producto.id) { r ->
@@ -679,7 +678,7 @@ class AdminInsumosFragment : Fragment(R.layout.fragment_admin_insumos) {
             "Se configurarán 6 alitas y 200 g de papa como base. Cada salsa elegida consumirá 25 ml. La salsa BBQ se vinculará al insumo Salsa BBQ; las demás variedades podrán vincularse al editar la receta."
         else
             "Se configurarán 6 alitas, 200 g de papa y 50 ml de salsa BBQ como insumos fijos. Este producto no está configurado para elegir varias salsas."
-        MaterialAlertDialogBuilder(requireContext()).setTitle("Preparar Alitas BBQ")
+        ConstructorDialogoYalazas(requireContext()).setTitle("Preparar Alitas BBQ")
             .setMessage(mensaje)
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Preparar") { _, _ -> prepararEjemploBbq(producto) }.show()
@@ -836,7 +835,7 @@ class AdminInsumosFragment : Fragment(R.layout.fragment_admin_insumos) {
         .setScale(6, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
     private fun color(id: Int) = ContextCompat.getColor(requireContext(), id)
     private fun dp(valor: Int) = (valor * resources.displayMetrics.density).toInt()
-    private fun aviso(mensaje: String) { if (isAdded) Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show() }
+    private fun aviso(mensaje: String) { if (isAdded) AvisosYalazas.mostrar(this@AdminInsumosFragment, mensaje, AvisosYalazas.LARGO) }
     private fun mostrarError(error: Exception) = aviso("No se pudieron cargar los insumos: ${error.message}")
 
     override fun onDestroyView() {

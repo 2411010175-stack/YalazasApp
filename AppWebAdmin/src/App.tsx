@@ -9,6 +9,7 @@ import Resumen from './pages/Resumen';
 import Ventas from './pages/Ventas';
 import Inventario from './pages/Inventario';
 import { Ajustes, Clientes, Mesas, POS, Repartidores } from './pages/Operacion';
+import { escucharSucursales, sucursalActiva, sucursalesIniciales } from './sucursales';
 
 const paginaHash = (): Pagina => {
   const hash = window.location.hash.replace('#', '') as Pagina;
@@ -29,7 +30,7 @@ function Login({ error, onEntrar }: { error: string; onEntrar: (email: string, p
     <div className="login-arte"><Marca /><div><div className="eyebrow mb-3">PANEL ADMINISTRATIVO</div>
       <h1>Todo el restaurante, en una sola vista.</h1>
       <p className="text-secondary mt-3">Pedidos, caja, almacén, salón y delivery conectados a Yalaza’s.</p>
-    </div><small>Acceso exclusivo para administración · San Antonio</small></div>
+    </div><small>Acceso exclusivo para administración · Yalaza’s</small></div>
     <div className="login-panel"><form className="login-form" onSubmit={e => void enviar(e)}>
       <div className="eyebrow mb-2">BIENVENIDO DE NUEVO</div><h2>Inicia sesión</h2>
       <p className="text-secondary small mb-4">Utiliza la misma cuenta de administrador de la app Android.</p>
@@ -59,10 +60,12 @@ export default function App() {
   const [perfilMenu, setPerfilMenu] = useState(false);
   const [busqueda, setBusqueda] = useState('');
   const [busquedaInicial, setBusquedaInicial] = useState('');
+  const [pedidoInicialId, setPedidoInicialId] = useState<string | null>(null);
   const [datos, setDatos] = useState<Datos>(demo ? datosDemo : datosVacios);
   const [cargadas, setCargadas] = useState<Set<keyof Datos>>(demo ? new Set(Object.keys(datosDemo) as Array<keyof Datos>) : new Set());
   const [usuario, setUsuario] = useState<User | null>(null);
   const [perfil, setPerfil] = useState<Usuario | null>(demo ? demoPerfil : null);
+  const [sucursales, setSucursales] = useState(sucursalesIniciales);
   const [revisando, setRevisando] = useState(!demo);
   const [accesoError, setAccesoError] = useState('');
   const [datosError, setDatosError] = useState('');
@@ -99,13 +102,19 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (demo || !perfil) return;
+    return escucharSucursales(setSucursales, error => setDatosError(`No se pudo cargar sucursales: ${error.message}`));
+  }, [demo, perfil]);
+
+  useEffect(() => {
     if (!aviso) return;
     const timer = setTimeout(() => setAviso(null), 4700);
     return () => clearTimeout(timer);
   }, [aviso]);
 
   const avisar = useCallback((mensaje: string, error = false) => setAviso({ mensaje, error }), []);
-  const ir = useCallback((destino: Pagina) => { window.location.hash = destino; setPagina(destino); setBusquedasAlNavegar(destino); window.scrollTo({ top: 0, behavior: 'smooth' }); }, []);
+  const ir = useCallback((destino: Pagina) => { setPedidoInicialId(null); window.location.hash = destino; setPagina(destino); setBusquedasAlNavegar(destino); window.scrollTo({ top: 0, behavior: 'smooth' }); }, []);
+  function abrirPedido(id: string) { ir('ventas'); setBusquedaInicial(''); setPedidoInicialId(id); }
   function setBusquedasAlNavegar(destino: Pagina) { if (destino !== 'ventas') setBusquedaInicial(''); }
 
   const ejecutar = useCallback(async (accion: () => Promise<unknown>, exito: string): Promise<boolean> => {
@@ -141,7 +150,7 @@ export default function App() {
   return <div className="app">
     <Sidebar pagina={pagina} ir={ir} abierto={menuAbierto} cerrar={() => setMenuAbierto(false)} avisos={m.revisiones} />
     <div className="contenido">
-      <header className="topbar"><button className="btn-icon d-lg-none" aria-label="Abrir menú" onClick={() => setMenuAbierto(true)}><i className="bi bi-list fs-4" /></button><span className="sucursal">Sucursal: <strong>San Antonio</strong> <i className="bi bi-chevron-down ms-1" /></span><span className="topbar-sep" /><div className="busqueda-global"><i className="bi bi-search" /><input placeholder="Buscar cliente o pedido…" aria-label="Búsqueda global" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && busqueda.trim()) { ir('ventas'); setBusquedaInicial(busqueda.trim()); setBusqueda(''); } }} />{sugerencias.length > 0 && <div className="busqueda-resultados">{sugerencias.map((s, i) => <button key={`${s.tipo}-${i}`} onClick={() => { ir(s.pagina); setBusquedaInicial(s.consulta); setBusqueda(''); }}><span className="text-secondary me-2">{s.tipo}</span>{s.texto}</button>)}</div>}</div>
+      <header className="topbar"><button className="btn-icon d-lg-none" aria-label="Abrir menú" onClick={() => setMenuAbierto(true)}><i className="bi bi-list fs-4" /></button><button className="sucursal" style={{ background: 'none', border: 0, padding: 0, textAlign: 'left' }} onClick={() => ir('ajustes')} title="Administrar sucursales">Sucursal: <strong>{sucursalActiva(sucursales).name}</strong> <i className="bi bi-gear ms-1" /></button><span className="topbar-sep" /><div className="busqueda-global"><i className="bi bi-search" /><input placeholder="Buscar cliente o pedido…" aria-label="Búsqueda global" value={busqueda} onChange={e => setBusqueda(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && busqueda.trim()) { ir('ventas'); setBusquedaInicial(busqueda.trim()); setBusqueda(''); } }} />{sugerencias.length > 0 && <div className="busqueda-resultados">{sugerencias.map((s, i) => <button key={`${s.tipo}-${i}`} onClick={() => { ir(s.pagina); setBusquedaInicial(s.consulta); setBusqueda(''); }}><span className="text-secondary me-2">{s.tipo}</span>{s.texto}</button>)}</div>}</div>
         <div className="notif-wrap"><button className="btn-icon" aria-label={`${m.revisiones + m.criticos.length} alertas`} onClick={() => { setNotificaciones(!notificaciones); setPerfilMenu(false); }}><i className="bi bi-bell" />{m.revisiones + m.criticos.length > 0 && <span className="notif-cuenta">{m.revisiones + m.criticos.length}</span>}</button>{notificaciones && <div className="notif-menu"><h3>Notificaciones</h3>{m.revisiones > 0 && <button onClick={() => { ir('ventas'); setNotificaciones(false); }}><i className="bi bi-credit-card text-rosa" />{m.revisiones} pagos esperan revisión</button>}{m.criticos.length > 0 && <button onClick={() => { ir('inventario'); setNotificaciones(false); }}><i className="bi bi-exclamation-triangle text-oro" />{m.criticos.length} insumos críticos</button>}{m.revisiones + m.criticos.length === 0 && <div className="muted-label px-2 pb-2">Sin alertas por ahora.</div>}</div>}</div>
         <div className="notif-wrap"><button className="btn-icon perfil-corto" aria-label="Cuenta de administrador" onClick={() => { setPerfilMenu(!perfilMenu); setNotificaciones(false); }}><span className="avatar">{(perfil.name || 'A').charAt(0).toUpperCase()}</span><span>{perfil.name?.split(' ')[0] || 'Admin'}</span><i className="bi bi-chevron-down" /></button>{perfilMenu && <div className="notif-menu" style={{ width: 230 }}><h3>{perfil.name || 'Administrador'}</h3><div className="muted-label px-2 mb-2">{perfil.email}</div><button onClick={() => { ir('ajustes'); setPerfilMenu(false); }}><i className="bi bi-gear" />Ajustes</button>{!demo && <button onClick={() => void salir()}><i className="bi bi-box-arrow-right" />Cerrar sesión</button>}</div>}</div>
       </header>
@@ -149,14 +158,14 @@ export default function App() {
       {datosError && <div className="alert alert-danger rounded-0 mb-0 small py-2" role="alert">{datosError}</div>}
       {!listo && <div className="demo-alerta">Sincronizando datos del servidor…</div>}
       <main className="main-inner" id="contenido-principal">
-        {pagina === 'resumen' && <Resumen datos={datos} ir={ir} listo={listo} />}
+        {pagina === 'resumen' && <Resumen datos={datos} ir={ir} listo={listo} abrirPedido={abrirPedido} />}
         {pagina === 'pos' && <POS {...props} />}
-        {pagina === 'ventas' && <Ventas datos={datos} uid={perfil.uid} demo={demo} ejecutar={ejecutar} busquedaInicial={busquedaInicial} />}
+        {pagina === 'ventas' && <Ventas datos={datos} uid={perfil.uid} demo={demo} ejecutar={ejecutar} busquedaInicial={busquedaInicial} pedidoInicialId={pedidoInicialId} sede={sucursalActiva(sucursales)} />}
         {pagina === 'clientes' && <Clientes {...props} busquedaInicial={busquedaInicial} />}
         {pagina === 'inventario' && <Inventario datos={datos} demo={demo} ejecutar={ejecutar} avisar={avisar} />}
         {pagina === 'repartidores' && <Repartidores {...props} />}
         {pagina === 'mesas' && <Mesas {...props} />}
-        {pagina === 'ajustes' && <Ajustes {...props} busquedaInicial={busquedaInicial} />}
+        {pagina === 'ajustes' && <Ajustes {...props} sucursales={sucursales} busquedaInicial={busquedaInicial} />}
       </main>
     </div>
     {aviso && <div className={`toast-y ${aviso.error ? 'error' : ''}`} role="status">{aviso.mensaje}</div>}

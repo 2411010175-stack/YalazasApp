@@ -111,6 +111,26 @@ test('salsas elegidas se suman a la demanda total del carrito', async () => {
   assert.equal(records.get('ingredients/salsa').stock, 15);
 });
 
+test('un producto pausado con isAvailable o available no se puede pedir', async () => {
+  const data = initial();
+  data['products/bbq'] = {...product, isAvailable: false};
+  const serviceA = createOrderService(fakeDatabase(data).db, firestore);
+  await assert.rejects(serviceA.create('cliente', order()), /pausado/);
+
+  data['products/bbq'] = {name: 'Alitas BBQ', price: 20, available: false, allowsSauces: false};
+  const serviceB = createOrderService(fakeDatabase(data).db, firestore);
+  await assert.rejects(serviceB.create('cliente', order()), /pausado/);
+
+  data['products/bbq'] = {...product, available: false};
+  const serviceC = createOrderService(fakeDatabase(data).db, firestore);
+  await assert.rejects(serviceC.create('cliente', order()), /pausado/);
+
+  data['products/bbq'] = {name: 'Alitas BBQ', price: 20, available: true, allowsSauces: false};
+  const {db, records} = fakeDatabase(data);
+  await createOrderService(db, firestore).create('cliente', order());
+  assert.equal(records.get('ingredients/alitas').stock, 54);
+});
+
 test('un precio cambiado rechaza el pedido sin tocar existencias', async () => {
   const {db, records} = fakeDatabase(initial());
   const service = createOrderService(db, firestore), request = order();

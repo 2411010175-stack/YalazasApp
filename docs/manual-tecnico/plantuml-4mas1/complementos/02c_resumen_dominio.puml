@@ -1,0 +1,89 @@
+@startuml
+' Modelo 4+1: abstracciones funcionales. Detalle de patrones en complementos.
+!pragma layout smetana
+title Yalaza's - Vista lógica del dominio
+top to bottom direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #526879
+skinparam classBackgroundColor #EDF2F6
+skinparam classBorderColor #526879
+hide empty members
+hide circle
+
+class UserProfile {
+  uid : String
+  role : String
+  active : Boolean
+}
+class Order {
+  status : String
+  total : Double
+  paymentStatus : String
+}
+class OrderItem {
+  productId : String
+  quantity : Int
+  subtotal : Double
+}
+class Product {
+  price : Double
+  isAvailable : Boolean
+  allowsSauces : Boolean
+}
+class ArticuloCarrito {
+  quantity : Int
+  selectedSauces : List
+  subtotal : Double
+}
+class RecetaProducto {
+  productId : String
+  sauceSlotsMl : List
+}
+class IngredienteReceta {
+  ingredientId : String
+  quantity : Double
+}
+class Insumo {
+  unit : String
+  stock : Double
+  pauseThreshold : Double
+}
+class CalculadoraInsumos <<object>> {
+  evaluarProducto()
+  demandaArticulo()
+}
+abstract class EstadoPedido <<sealed>> {
+  siguientes(rol)
+  permite(actual, destino, rol)
+}
+interface ProductoConfigurado {
+  descripcion : String
+  precioUnitario : Double
+}
+
+Order ..> UserProfile : Referencias por UID
+Order "1" *-- "1..*" OrderItem : items
+OrderItem ..> Product : Referencia productId
+ArticuloCarrito --> Product : product
+ArticuloCarrito ..> ProductoConfigurado : Configuración calculada
+RecetaProducto ..> Product : productId
+RecetaProducto *-- IngredienteReceta : ingredients
+IngredienteReceta ..> Insumo : ingredientId
+CalculadoraInsumos ..> Product
+CalculadoraInsumos ..> RecetaProducto
+CalculadoraInsumos ..> Insumo
+EstadoPedido ..> Order : Política sobre el texto status
+
+legend bottom
+  Vista funcional del dominio, no esquema de persistencia ni mapa de carpetas.
+  EstadoPedido define reglas; el repositorio las aplica sobre Order.status.
+  Order no almacena una referencia a EstadoPedido.
+  ProductoConfigurado permite componer oferta y salsas sin alterar Product.
+  Strategy y jerarquías completas: complemento 02b_detalle_politicas_dominio.
+  Los modelos actuales aún conocen tipos de Firebase.
+endlegend
+@enduml

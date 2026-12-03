@@ -1,5 +1,6 @@
 package com.yalazas.app
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import com.yalazas.app.ui.ubicacion.HojaSeleccionUbicacion
 import com.yalazas.app.ui.menu.AdaptadorProductos
 import com.yalazas.app.ui.menu.HojaDetalleProducto
@@ -8,7 +9,6 @@ import com.yalazas.app.ui.menu.HojaSeleccionSalsas
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
@@ -93,7 +93,7 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
                 lng = currentProfile?.longitude ?: 0.0
             ) { selectedAddress, _, _, _ ->
                 tvMenuDeliveryAddress.text = "📍 $selectedAddress"
-                Toast.makeText(requireContext(), "¡Ubicación de entrega guardada! 🛵", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@MenuFragment, "¡Ubicación de entrega guardada! 🛵", AvisosYalazas.CORTO)
             }.show(parentFragmentManager, HojaSeleccionUbicacion.TAG)
         }
 
@@ -134,9 +134,9 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
             try {
                 val completo = modeloVista.completarProducto(id)
                 if (completo != null && isAdded) alAbrir(completo)
-                else if (isAdded) Toast.makeText(requireContext(), "El producto ya no está disponible.", Toast.LENGTH_SHORT).show()
+                else if (isAdded) AvisosYalazas.mostrar(this@MenuFragment, "El producto ya no está disponible.", AvisosYalazas.CORTO)
             } catch (_: Exception) {
-                if (isAdded) Toast.makeText(requireContext(), "No se pudo cargar el producto. Revisa tu conexión.", Toast.LENGTH_SHORT).show()
+                if (isAdded) AvisosYalazas.mostrar(this@MenuFragment, "No se pudo cargar el producto. Revisa tu conexión.", AvisosYalazas.CORTO)
             }
         }
     }
@@ -146,6 +146,8 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
         val progressBar = view.findViewById<View>(R.id.menuProgressBar)
         val recyclerView = view.findViewById<RecyclerView>(R.id.menuRecyclerView)
         val tvEmptyMenu = view.findViewById<View>(R.id.tvEmptyMenu)
+        val emptyTitle = view.findViewById<TextView>(R.id.tvEmptyMenuTitle)
+        val emptyDetail = view.findViewById<TextView>(R.id.tvEmptyMenuDetail)
 
         modeloVista.estadoMenu.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -156,6 +158,8 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
                 }
                 is EstadoMenu.Exito -> {
                     progressBar.visibility = View.GONE
+                    emptyTitle.text = "No se encontraron productos"
+                    emptyDetail.text = "Prueba con otra categoría o término de búsqueda."
                     if (state.products.isEmpty()) {
                         recyclerView.visibility = View.GONE
                         tvEmptyMenu.visibility = View.VISIBLE
@@ -169,6 +173,8 @@ class MenuFragment : Fragment(R.layout.fragment_menu) {
                     progressBar.visibility = View.GONE
                     recyclerView.visibility = View.GONE
                     tvEmptyMenu.visibility = View.VISIBLE
+                    emptyTitle.text = "No se pudo actualizar la carta"
+                    emptyDetail.text = "Revisa tu conexión y vuelve a abrir el menú."
                 }
             }
         }

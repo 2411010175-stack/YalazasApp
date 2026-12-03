@@ -1,12 +1,12 @@
 package com.yalazas.app.ui.delivery
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.recyclerview.widget.RecyclerView
 import com.yalazas.app.R
@@ -200,7 +200,7 @@ class AdaptadorPedidosReparto(
                     val dialIntent = Intent(Intent.ACTION_DIAL, "tel:${order.phone}".toUri())
                     context.startActivity(dialIntent)
                 } else {
-                    Toast.makeText(context, "No hay teléfono registrado para este cliente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(context, "No hay teléfono registrado para este cliente", AvisosYalazas.CORTO)
                 }
             }
 
@@ -208,7 +208,7 @@ class AdaptadorPedidosReparto(
                 if (order.phone.isNotBlank()) {
                     openWhatsApp(context, order.phone, "¡Hola $customerName! Soy el repartidor de Yalazas. Estoy en camino con tu pedido ($numStr) 🛵🍗")
                 } else {
-                    Toast.makeText(context, "No hay teléfono registrado para este cliente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(context, "No hay teléfono registrado para este cliente", AvisosYalazas.CORTO)
                 }
             }
 
@@ -323,7 +323,7 @@ class AdaptadorPedidosReparto(
             try {
                 context.startActivity(intent)
             } catch (_: Exception) {
-                Toast.makeText(context, "No se pudo abrir WhatsApp", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(context, "No se pudo abrir WhatsApp", AvisosYalazas.CORTO)
             }
         }
 
@@ -351,7 +351,7 @@ class AdaptadorPedidosReparto(
                     context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
                 }
             } else {
-                Toast.makeText(context, "No hay ubicación ni dirección registrada", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(context, "No hay ubicación ni dirección registrada", AvisosYalazas.CORTO)
             }
         }
     }

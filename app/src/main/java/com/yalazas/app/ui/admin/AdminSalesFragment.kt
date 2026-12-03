@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.Editable
@@ -8,7 +9,6 @@ import android.view.View
 import android.widget.ImageButton
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.fragment.app.Fragment
 import androidx.core.content.ContextCompat
@@ -167,7 +167,7 @@ class AdminSalesFragment : Fragment(R.layout.fragment_admin_sales) {
             .addSnapshotListener { snapshot, error ->
                 progressBar.visibility = View.GONE
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar pedidos: ${error.message}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@AdminSalesFragment, "Error al cargar pedidos: ${error.message}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 
@@ -262,16 +262,16 @@ class AdminSalesFragment : Fragment(R.layout.fragment_admin_sales) {
         val destino = OrderStatus.values().firstOrNull { it.key == newStatus }
         if (destino == null) {
             progressBar.visibility = View.GONE
-            Toast.makeText(requireContext(), "Estado de destino inválido", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminSalesFragment, "Estado de destino inválido", AvisosYalazas.CORTO)
             return
         }
         RepositorioEstadosPedido.cambiarAdministrador(order.id, destino) { resultado ->
             if (!isAdded || view == null) return@cambiarAdministrador
             progressBar.visibility = View.GONE
             resultado.onSuccess {
-                Toast.makeText(requireContext(), "Estado actualizado a ${destino.label}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@AdminSalesFragment, "Estado actualizado a ${destino.label}", AvisosYalazas.CORTO)
             }.onFailure { error ->
-                Toast.makeText(requireContext(), "Error al actualizar estado: ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminSalesFragment, "Error al actualizar estado: ${error.localizedMessage}", AvisosYalazas.LARGO)
             }
         }
     }

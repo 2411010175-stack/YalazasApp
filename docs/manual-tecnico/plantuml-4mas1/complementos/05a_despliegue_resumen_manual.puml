@@ -1,0 +1,36 @@
+@startuml
+!pragma layout smetana
+title Yalaza's - Despliegue resumido
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #50697C
+skinparam NodeBackgroundColor #EBF1F5
+skinparam CloudBackgroundColor white
+skinparam DatabaseBackgroundColor #EBF1F5
+skinparam ComponentBackgroundColor #EBF1F5
+node "Teléfono Android" as telefono {
+  artifact "App Kotlin\nBorrador por UID" as app
+}
+node "Equipo del administrador" as equipo {
+  artifact "Navegador\nPanel React" as web
+}
+cloud "Firebase / Google Cloud" as nube {
+  component "Authentication\nIdentidad" as auth
+  database "Cloud Firestore\nDatos y Security Rules" as db
+}
+cloud "Cloudinary CDN\nProductos públicos" as cdn
+cloud "OSM / OSRM\nMapas y ruta estimada" as mapas
+app --> auth : TLS SDK
+web --> auth : TLS SDK
+app --> db : TLS SDK
+web --> db : TLS SDK
+app --> cdn : HTTPS
+web --> cdn : HTTPS
+app --> mapas : HTTPS
+legend bottom
+  OrderApi y Hosting son destinos pendientes de publicación.
+  Los comprobantes actuales se guardan privados en Firestore.
+endlegend
+@enduml

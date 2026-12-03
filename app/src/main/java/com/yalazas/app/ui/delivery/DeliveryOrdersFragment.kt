@@ -1,17 +1,17 @@
 package com.yalazas.app.ui.delivery
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.firebase.firestore.ListenerRegistration
 import com.yalazas.app.R
 import com.yalazas.app.databinding.FragmentDeliveryOrdersBinding
@@ -60,7 +60,7 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
             iniciarServicioUbicacion()
         } else if (isAdded) {
             _binding?.tvDeliveryDriverStatus?.text = "🟠 Ubicación desactivada para tus clientes"
-            Toast.makeText(requireContext(), "Activa la ubicación para que tus clientes puedan seguir el reparto.", Toast.LENGTH_LONG).show()
+            AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "Activa la ubicación para que tus clientes puedan seguir el reparto.", AvisosYalazas.LARGO)
         }
     }
 
@@ -192,7 +192,7 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
                 binding.progressDelivery.visibility = View.GONE
 
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar pedidos: ${error.localizedMessage}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "Error al cargar pedidos: ${error.localizedMessage}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 
@@ -241,7 +241,7 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
         } else if (!permisoSolicitado) {
             permisoSolicitado = true
             binding.tvDeliveryDriverStatus.text = "🟠 Activa ubicación para compartir tu ruta"
-            MaterialAlertDialogBuilder(requireContext())
+            ConstructorDialogoYalazas(requireContext())
                 .setTitle("Ubicación durante el reparto")
                 .setMessage("El cliente podrá ver tu posición mientras llevas su pedido. El seguimiento termina al completar tus entregas o cerrar sesión.")
                 .setPositiveButton("Compartir ubicación") { _, _ ->
@@ -264,7 +264,7 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
             binding.tvDeliveryDriverStatus.text = "🟢 En ruta • seguimiento habilitado"
         } catch (error: RuntimeException) {
             binding.tvDeliveryDriverStatus.text = "🟠 No se pudo activar la ubicación"
-            Toast.makeText(requireContext(), "No se pudo iniciar la ubicación del reparto.", Toast.LENGTH_LONG).show()
+            AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "No se pudo iniciar la ubicación del reparto.", AvisosYalazas.LARGO)
         }
     }
 
@@ -345,11 +345,11 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
         RepositorioEstadosPedido.tomarParaReparto(listOf(ParadaPedido(order.id, 1))) { resultado ->
             if (!isAdded || _binding == null) return@tomarParaReparto
             resultado.onSuccess {
-                    Toast.makeText(requireContext(), "🛵 ¡Pedido tomado con éxito! Buen viaje.", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "🛵 ¡Pedido tomado con éxito! Buen viaje.", AvisosYalazas.CORTO)
                     switchTab(1)
                     solicitarOIniciarSeguimiento()
             }.onFailure { error ->
-                Toast.makeText(requireContext(), "Error al tomar pedido: ${error.localizedMessage}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "Error al tomar pedido: ${error.localizedMessage}", AvisosYalazas.CORTO)
             }
         }
     }
@@ -372,26 +372,26 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
             if (!isAdded || _binding == null) return@tomarParaReparto
             binding.progressDelivery.visibility = View.GONE
             resultado.onSuccess {
-                    Toast.makeText(
-                        requireContext(),
+                    AvisosYalazas.mostrar(
+                        this@DeliveryOrdersFragment,
                         "🚀 ¡Ruta de ${sequencedOrders.size} entregas optimizada con éxito!",
-                        Toast.LENGTH_LONG
-                    ).show()
+                        AvisosYalazas.LARGO
+                    )
                     switchTab(1) // Ir a Mis Entregas en Ruta
                     solicitarOIniciarSeguimiento()
             }.onFailure { error ->
-                Toast.makeText(
-                    requireContext(),
+                AvisosYalazas.mostrar(
+                    this@DeliveryOrdersFragment,
                     "Error al optimizar ruta: ${error.localizedMessage}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    AvisosYalazas.CORTO
+                )
             }
         }
     }
 
     private fun comprobarDisponibilidad(): Boolean {
         if (disponible()) return true
-        Toast.makeText(requireContext(), "Activa tu disponibilidad en Perfil para tomar pedidos", Toast.LENGTH_LONG).show()
+        AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "Activa tu disponibilidad en Perfil para tomar pedidos", AvisosYalazas.LARGO)
         actualizarEstadoCabecera()
         return false
     }
@@ -407,9 +407,9 @@ class DeliveryOrdersFragment : Fragment(R.layout.fragment_delivery_orders) {
         RepositorioEstadosPedido.marcarEntregado(order.id) { resultado ->
             if (!isAdded || _binding == null) return@marcarEntregado
             resultado.onSuccess {
-                    Toast.makeText(requireContext(), "🎉 ¡Pedido entregado con éxito! Registrado en tu historial.", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "🎉 ¡Pedido entregado con éxito! Registrado en tu historial.", AvisosYalazas.LARGO)
             }.onFailure { error ->
-                Toast.makeText(requireContext(), "Error al actualizar estado: ${error.localizedMessage}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@DeliveryOrdersFragment, "Error al actualizar estado: ${error.localizedMessage}", AvisosYalazas.CORTO)
             }
         }
     }

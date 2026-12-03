@@ -1,0 +1,2722 @@
+[
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Arquitectura completa de Yalaza’s",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Cliente–servidor con Firebase · Capas y MVVM parcial · Dependencias actuales y activación pendiente",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Presentación por cinco roles",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Fragments y XML: cliente, mesero, cocina, reparto y administración.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "ViewModels y estado de pantalla",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Menú, autenticación y mesero; Flow, LiveData y coroutines.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Repositorios y fachada del pedido",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Catálogo, recetas, insumos, pedidos, estados, tarifa, mesas, sedes e imágenes.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "ServiciosFirebase · Firebase Android SDK",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Reglas de negocio",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 312,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Builder: solicitud\nDecorator: salsas y ofertas\nState: transiciones\nStrategy: tarifa\nCalculadoraInsumos",
+    "lineas": 5,
+    "tamano": 19,
+    "ancho": 312,
+    "alto": 189
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Borrador del mesero",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 312,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "SharedPreferences por UID; comanda e ID estable.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 312,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "GPS · mapa · tracking",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 312,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "MVVM parcial: accesos directos existentes",
+    "lineas": 1,
+    "tamano": 17,
+    "ancho": 360,
+    "alto": 42
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Pantallas y componentes",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Resumen, POS, ventas, catálogo, usuarios, inventario, mesas y ajustes.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Datos, dominio y tiempo real",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "repository.ts; modelos; onSnapshot; transacciones administrativas.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Revisión del pago",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 322,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Visor privado; aprobación o rechazo tras comprobar el abono.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 322,
+    "alto": 74
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Documentos de venta",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 322,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Ticket 80 mm, nota A4, PDF de ventas, Excel e impresión. Generación en el navegador.",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 322,
+    "alto": 119
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Comprobantes y validaciones",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Lectura y revisión transaccional de la versión vigente de la imagen.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 44
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "firebase.ts · Firebase JS SDK modular",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Identidad y autorización",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 382,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Firebase Authentication:\nsesión e ID token.\n\nfirestore.rules:\nRBAC desde users/{uid}; role y active; propiedad, campos y transiciones.",
+    "lineas": 6,
+    "tamano": 20,
+    "ancho": 382,
+    "alto": 219
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Cloud Firestore · Fuente compartida de datos",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 932,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Identidad: users\nCarta: products, catalog_cards y promotions\nInventario: recipes e ingredients\nPedidos: orders; privado/comprobante y tracking/actual\nOperación: settings/salon, branches y deliveryTariff\nHistorial: delivery_tariff_versions y auditoria",
+    "lineas": 6,
+    "tamano": 21,
+    "ancho": 932,
+    "alto": 219
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Cloudinary / CDN",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 632,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Fotos públicas y miniaturas adaptadas al catálogo.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 632,
+    "alto": 19
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "OpenStreetMap + OSRM",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 632,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Cartografía y ruta orientativa; sin garantía de tráfico o llegada.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 632,
+    "alto": 19
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Comprobación manual del dinero",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 632,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Yape, Plin y transferencia: administración. Efectivo: mesero o repartidor.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 632,
+    "alto": 29
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Android: fotos, mapa y GPS · Web: fotos y revisión del abono",
+    "lineas": 1,
+    "tamano": 17,
+    "ancho": 690,
+    "alto": 45
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "HTTPS POST /api/orders",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 387,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "create / cancel; ID token; CORS.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 387,
+    "alto": 49
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Servicio de pedidos confiable",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 807,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Recalcula precios, tarifa y demanda. Transacción: pedido + stock; requestId idempotente.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 807,
+    "alto": 49
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Firebase Admin SDK",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 382,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Credencial privada; autorización propia.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 382,
+    "alto": 49
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Cloud Firestore",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 322,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Escritura privilegiada y atómica.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 322,
+    "alto": 49
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Stock en el flujo actual",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 697,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "MESA Android: crea pedido y descuenta en una transacción temporal. Cliente y POS: comprueban disponibilidad; sin descuento mientras no se active OrderApi.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 697,
+    "alto": 124
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Privacidad y pago",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 697,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Comprobante JPEG privado en Firestore (máximo 700 KiB). Aprobar registra PAGADO y conserva el estado operativo. La comprobación bancaria es manual.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 697,
+    "alto": 124
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Configuración y alcance",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 702,
+    "alto": 32
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Tarifa versionada; pedidos previos conservan su importe. Sucursales: nombre y dirección visibles. Hosting, FCM y alternativa functions/ no se representan como activos.",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 702,
+    "alto": 124
+  },
+  {
+    "pagina": "00_arquitectura_completa",
+    "texto": "Android discontinuo: acceso directo existente. Ámbar: componente preparado, pendiente de activar. Las conexiones SDK acceden a Firebase directamente.",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 25
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Vista lógica · Dominio, contratos y responsabilidades",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 3030,
+    "alto": 50
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Nueve áreas del dominio · Clases reales · Los patrones se amplían con relaciones UML en la lámina 06",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 3030,
+    "alto": 40
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 3030,
+    "alto": 30
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "UserProfile",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "uid, name, phone : String\nrole : String; active : Boolean\nvehicleType / Plate / Model",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Perfil en users/{uid}",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Role",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "CLIENTE / MESERO / COCINERO\nREPARTIDOR / ADMIN\nADMIN persiste ADMINISTRADOR",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Authentication identifica; Firestore Rules consulta role y active.\nEl usuario no puede concederse permisos ni activar su cuenta por UI.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Product",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "id, name, imageUrl, category\nprice, originalPrice : Double\nisAvailable, allowsSauces, maxSauces",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "TarjetaCatalogo",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Proyección en catalog_cards\nTextos, precio, foto y opciones",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "aProducto(id)",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ArticuloCarrito",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "product : Product; quantity : Int\nnotes; selectedSauces\nprecioUnitarioFinal / subtotal",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "PromocionProducto",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "productId; offerPrice; active",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "aplicarA(producto)",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Singleton»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioCarrito",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "items : LiveData\nVariantes por notas y salsas",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "agregar / cantidad / total",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ArticuloCarrito → Product. RepositorioCarrito mantiene variantes.\nTarjetaCatalogo es proyección; el detalle carga el producto completo.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«interface»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ProductoConfigurado",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "descripcion : String\nprecioUnitario; ahorroUnitario",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«abstract / Decorator»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "DecoradorProducto",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "anterior : ProductoConfigurado",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«adaptador»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ProductoBase",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "producto : Product",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Decorator»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "DecoradorOferta",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "precioOferta; etiqueta",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Decorator»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "DecoradorSalsas",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "salsas; cantidadIncluida\ncantidadExtra; recargo",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«object»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "DecoradoresProducto",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "configurar(producto, salsas)",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ProductoBase y DecoradorProducto realizan ProductoConfigurado.\nOferta y Salsas heredan DecoradorProducto; envuelve anterior.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Builder»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ConstructorPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Perfil + artículos + entrega/pago",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "construir() : SolicitudPedido",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "SolicitudPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "items; profile; requestId\nserviceType; tableNumber\ntotalAmount; deliveryFee; versión",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Order",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "id, userId, status, serviceType\ntotal; items; paymentStatus\npaymentProofStatus; inventoryUsage",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "OrderItem",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "productId; name; quantity\nsubtotal; notes; selectedSauces",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Facade / Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioPedidos",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Fachada de compra y persistencia",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "registrar / conciliar / cancelar",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ConstructorPedido → SolicitudPedido → RepositorioPedidos → Order.\nOrder compone 1..* OrderItem. Las líneas conservan precio histórico.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Insumo",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "id; name; unit = u / g / ml\nstock; lowThreshold; pauseThreshold\nlastConsumedOrderId",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RecetaProducto",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "productId; ingredients\nsauceSlotsMl; sauceIngredients",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "IngredienteReceta",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ingredientId : String\nquantity : Double",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«object»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "CalculadoraInsumos",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "evaluarProducto / salsasDisponibles\ndemandaArticulo / receta completa",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 46.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository / Observer»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioProductos",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "products o catalog_cards\npromotions + recipes + ingredients",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Flow; awaitClose cancela escucha",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RecetaProducto compone IngredienteReceta → Insumo por ID.\nCapacidad mínima por receta; pausa manual/roja y salsas en ml.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«interface / Strategy»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "EstrategiaTarifaEntrega",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "calcular(distanciaKm) : Double",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ConfiguracionTarifaEntrega",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "version; baseCents; extraKmCents\nincludedMeters; valida()",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Strategy»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "TarifaPorDistancia",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "configuracion",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Base + km adicional iniciado",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«object / Strategy»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "TarifaRetiroEnLocal",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "calcular(...) = 0",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioTarifasEntrega",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Vigente + historial inmutable",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "escuchar / guardar nueva versión",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "TarifaPorDistancia y Retiro realizan EstrategiaTarifaEntrega.\nOrder conserva deliveryFee y deliveryTariffVersion de la venta.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«sealed / State»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "EstadoPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "tipo : OrderStatus",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "siguientes(rol) / opciones / permite",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "OrderStatus",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "PENDIENTE / EN_PROCESO\nLISTO_PARA_ENTREGA / EN_CAMINO\nENTREGADO / CANCELADO",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioEstadosPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Relee estado y rol en transacción",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "cocina / cancelar / reparto / mesa",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "State: Pendiente, EnProceso, Listo, EnCamino, Entregado y Cancelado.\nOrder.status es String; el repositorio consulta State antes de escribir.\nRules vuelve a autorizar rol, propiedad, estado y campos.",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioImagenes",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Fotos públicas → Cloudinary\nComprobante JPEG → Firestore",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "subir / obtener / revisar",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "UbicacionRepartidor",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "latitude; longitude; accuracyMeters\nupdatedAt : Timestamp",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 45.92
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "esValida / esReciente",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioUbicacionRepartidor",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Posición por pedido EN_CAMINO",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioRutaEstimada",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Ruta aproximada vía OSRM",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "consultar(origen, destino, callback)",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 24.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "orders/{id}/privado/comprobante: solo dueño y administrador.\norders/{id}/tracking/actual: repartidor asignado publica la posición.\nRevisión de pago separada de status; no hay verificación bancaria automática.",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«object / Singleton»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "ServiciosFirebase",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "auth : FirebaseAuth\nfirestore : FirebaseFirestore\nstorage : FirebaseStorage",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 67.88
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioMesas",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "settings/salon",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioSucursales",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "settings/branches",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "«Repository»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "RepositorioPromociones",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "promotions/{productId}",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Los repositorios de datos reutilizan ServiciosFirebase.\nSucursales: solo nombre y dirección visibles; no partición operativa.\nStorage se conserva como referencia, sin subidas actuales.",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 910,
+    "alto": 77
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Colaboración entre áreas",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 3002,
+    "alto": 32
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "A → D: perfil e identidad.  B → D: variantes del carrito.  C → B: precio y descripción decorados.\nE → B/D: capacidad y demanda por receta.  F → D: tarifa e historial.  G → D: transiciones.  H → D: pago y ubicación por ID.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 3002,
+    "alto": 59
+  },
+  {
+    "pagina": "01_vista_logica",
+    "texto": "Los vínculos persistidos usan identificadores de Firestore. El modelo no representa claves foráneas relacionales.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 3030,
+    "alto": 36
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Vista de desarrollo · Organización real del código",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Dependencias entre módulos · Rutas del repositorio · MVVM parcial y acceso directo existente",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "java/com/yalazas/app/ui",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 432,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Fragments por rol; pantallas y navegación. También existen Fragments en el paquete raíz.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 432,
+    "alto": 84
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "modelovista/ y ui/mesero/",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "ModeloVistaMenu; ModeloVistaAutenticacion. ModeloVistaMesero está en ui/mesero/.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 84
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "res/ y AndroidManifest.xml",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 402,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Layouts, textos, estilos y permisos; fuera del paquete java/.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 402,
+    "alto": 84
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "ui/mesero/",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 412,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "AlmacenBorradorMesero: SharedPreferences por UID; mesa, líneas, paso e ID.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 412,
+    "alto": 84
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "java/com/yalazas/app/repositorio/",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 592,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Pedidos; Productos; EstadosPedido; Insumos; Imagenes; TarifasEntrega; Mesas; Sucursales; Promociones; UbicacionRepartidor; RutaEstimada.\nConstructorPedido y ServiciosFirebase.",
+    "lineas": 4,
+    "tamano": 19,
+    "ancho": 592,
+    "alto": 189
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "java/com/yalazas/app/model/",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 702,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Order, OrderItem, Product, TarjetaCatalogo, ArticuloCarrito, UserProfile, Insumo, RecetaProducto, EstadoPedido y DecoradoresProducto.\nContratos con tipos de Firebase: no hay independencia total del SDK.",
+    "lineas": 3,
+    "tamano": 19,
+    "ancho": 702,
+    "alto": 189
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "java/com/yalazas/app/utilidades/",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 682,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "EstrategiaTarifaEntrega; CalculadoraTarifaEntrega; ImagenCatalogo; FachadaPagos.\nApiPedidosAtomicos está en repositorio/; se activa al configurar la URL.",
+    "lineas": 3,
+    "tamano": 19,
+    "ancho": 682,
+    "alto": 189
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "main.tsx / App.tsx",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 382,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "pages/ + components/; vistas de operación y administración.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 382,
+    "alto": 74
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "repository.ts / firebase.ts",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 382,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Operaciones, snapshots y Firebase JS SDK modular.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 382,
+    "alto": 74
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Dominio y catálogo",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 382,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "domain.ts; catalogo.ts; comprobantes.ts; sucursales.ts.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 382,
+    "alto": 74
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Pago privado",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "AccesoComprobantePago.tsx; RevisionComprobantePago.tsx; repositorioComprobantes.ts.\nVisor, limpieza de URL Blob y revisión transaccional.",
+    "lineas": 3,
+    "tamano": 19,
+    "ancho": 622,
+    "alto": 154
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Documentos en el navegador",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 632,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "DocumentoVenta.tsx; documentosVenta.ts; pdfVentas.ts; salidaDocumentosVenta.ts; documentosVenta.css.\nTicket, nota, PDF, Excel e impresión.",
+    "lineas": 3,
+    "tamano": 19,
+    "ancho": 632,
+    "alto": 154
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "server.js · api/orders.js · lib/http.js",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 672,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "POST; ID token; CORS; create/cancel.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 672,
+    "alto": 49
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "lib/orderService.js",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 672,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Totales, tarifa, receta, demanda, transacción e idempotencia.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 672,
+    "alto": 59
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Firebase Admin SDK · Autorización propia",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 672,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Contratos compartidos",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "firestore.rules; storage.rules; firestore.indexes.json. Mantener los nombres persistidos (users, products, orders, role) o preparar una migración.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 104
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Límites de la implementación",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "02_vista_desarrollo",
+    "texto": "Capas con MVVM parcial; sin Hilt/Dagger ni Clean Architecture completa. functions/ conserva una alternativa de imágenes. CI/CD y alojamiento del panel pendientes.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 104
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Vista de procesos · Del pedido a la entrega",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Flujo operativo principal · Las decisiones de pago y las actualizaciones del pedido son procesos relacionados",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "MESA: transacción temporal de pedido + stock.\nCliente/POS: comprobación sin descuento con API desactivada.\nOrderApi preparada: recálculo y descuento atómico en todos los canales.",
+    "lineas": 3,
+    "tamano": 19,
+    "ancho": 930,
+    "alto": 120
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "State y transacción: cada cambio relee el estado vigente. Firestore Rules valida rol, propiedad, transición y campos. Cocina puede devolver LISTO a EN_PROCESO.",
+    "lineas": 2,
+    "tamano": 20,
+    "ancho": 920,
+    "alto": 110
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Cliente envía comprobante privado",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 642,
+    "alto": 32
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "EN_REVISION → administración ve la imagen y comprueba el abono.",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 642,
+    "alto": 79
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Administración decide",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 642,
+    "alto": 32
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "APROBADO + PAGADO, o RECHAZADO para reenviar. No cambia status.",
+    "lineas": 2,
+    "tamano": 20,
+    "ancho": 642,
+    "alto": 59
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Cancelación y recuperación",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Cliente: solo su pedido PENDIENTE. La pérdida de red conserva el borrador del mesero; la confirmación requiere conexión. Ampliación en la lámina 07.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 79
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Tiempo real y pago",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "03_vista_procesos",
+    "texto": "Listeners actualizan pantallas y se liberan al salir. La aprobación digital no bloquea automáticamente cocina o entrega. No hay FCM integrado en este flujo.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 79
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Vista física · Dispositivos, servicios y despliegue",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Comunicación cifrada por SDK/TLS y HTTPS · Los elementos ámbar requieren publicación o configuración",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "APK / App Bundle · com.yalazas.app",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 732,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Kotlin + recursos Android; Firebase Android SDK.",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 732,
+    "alto": 44
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Datos locales de la app",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 322,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "SharedPreferences: borrador del mesero por UID e ID pendiente.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 322,
+    "alto": 94
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Ubicación del dispositivo",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 322,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Fused Location / GPS; permiso; publicación por pedido asignado.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 322,
+    "alto": 94
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Navegador web",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 732,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "React + TypeScript + Bootstrap; panel actual en localhost.",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 732,
+    "alto": 44
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Archivos generados localmente",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 732,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Ticket 80 mm · Nota A4 · PDF de ventas · Excel · Impresión.",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 732,
+    "alto": 64
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Firebase Authentication",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 472,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Identidad de sesión e ID token. Roles consultados en users/{uid}.",
+    "lineas": 2,
+    "tamano": 20,
+    "ancho": 472,
+    "alto": 84
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Security Rules de Firestore",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 472,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "RBAC, propiedad, transiciones y campos. Autoriza solicitudes de los SDK cliente.",
+    "lineas": 2,
+    "tamano": 20,
+    "ancho": 472,
+    "alto": 119
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Cloud Firestore",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 622,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "users; products; catalog_cards; promotions\nrecipes; ingredients; orders\nsettings; delivery_tariff_versions; auditoria\n\nPor pedido:\nprivado/comprobante: JPEG protegido\ntracking/actual: última posición",
+    "lineas": 7,
+    "tamano": 21,
+    "ancho": 622,
+    "alto": 339
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "El Admin SDK no pasa por Security Rules: el servidor debe comprobar identidad, rol y reglas de negocio por sí mismo.",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1250,
+    "alto": 80
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Cloudinary / CDN",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 522,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Imágenes públicas de productos y miniaturas; comprobantes excluidos.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 522,
+    "alto": 64
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "OpenStreetMap + OSRM",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 582,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Mapa y ruta aproximada; servidor OSRM de demostración, sin garantía de tráfico.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 582,
+    "alto": 64
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Panel web · Alojamiento por publicar",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 662,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "El navegador ejecuta el panel. Alojamiento estático HTTPS por configurar; firebase.json aún no contiene configuración de Hosting.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 662,
+    "alto": 189
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "OrderApi · Alojamiento por elegir",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 712,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Node.js + Firebase Admin SDK. Credencial de servidor privada. Falta publicar HTTPS y configurar ORDER_API_URL y VITE_ORDER_API_URL.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 712,
+    "alto": 189
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Alcance de la infraestructura",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 682,
+    "alto": 32
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "No se representa un servidor WebSocket propio. La cartografía se consume por HTTPS; el seguimiento se sincroniza en Firestore por pedido EN_CAMINO.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 682,
+    "alto": 189
+  },
+  {
+    "pagina": "04_vista_fisica",
+    "texto": "Continuo: comunicación implementada. Ámbar: despliegue o activación pendiente. El diagrama describe el código local y no acredita recursos publicados.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 2280,
+    "alto": 55
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Vista +1 · Escenarios y casos de uso",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Cinco roles de negocio · Android y web son canales del mismo administrador · Escenarios que conectan las cuatro vistas",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Cliente",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 280,
+    "alto": 60
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "S1  Carta compacta + disponibilidad + construcción del pedido + rastreo.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 1800,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Mesero",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 280,
+    "alto": 60
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "S2  Borrador por UID + ID estable + consulta remota + confirmación sin duplicar.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 1800,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Cocinero",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 280,
+    "alto": 60
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "S3  State + relectura transaccional + permisos y transiciones en Rules.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 1800,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Repartidor",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 280,
+    "alto": 60
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "S4  Asignación + tracking/actual + cartografía OSM y ruta OSRM orientativa.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 1800,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Administrador\nAndroid y Web",
+    "lineas": 2,
+    "tamano": 20,
+    "ancho": 280,
+    "alto": 60
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "S5  Revisión bancaria manual + operaciones administrativas + documentos locales.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 1800,
+    "alto": 50
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "Lectura del modelo",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2252,
+    "alto": 32
+  },
+  {
+    "pagina": "05_vista_escenarios",
+    "texto": "La vista +1 relaciona objetivos de usuarios con clases (lógica), módulos (desarrollo), flujos (procesos) e infraestructura (física).",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 2252,
+    "alto": 29
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Ampliación lógica · Patrones GoF implementados",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Relaciones UML: triángulo vacío = herencia/realización · rombo lleno = composición · discontinuo = dependencia",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«interface»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 414,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "ProductoConfigurado",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 414,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "descripcion; precioUnitario\nahorroUnitario",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 406,
+    "alto": 45.92
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«adaptador»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 384,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "ProductoBase",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 384,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "producto : Product",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 376,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«abstract»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 454,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "DecoradorProducto",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 454,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "anterior : ProductoConfigurado",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 446,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "DecoradorOferta",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 384,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "precioOferta; etiqueta",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 376,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "DecoradorSalsas",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 454,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "cantidadIncluida; cantidadExtra; recargo",
+    "lineas": 1,
+    "tamano": 17,
+    "ancho": 446,
+    "alto": 22.74
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«interface»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 484,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "EstrategiaTarifaEntrega",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 484,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "calcular(distanciaKm) : Double",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 476,
+    "alto": 24.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "TarifaPorDistancia",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 474,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "configuracion : ConfiguracionTarifaEntrega",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 466,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "base + km adicional iniciado",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 466,
+    "alto": 24.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«object»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 464,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "TarifaRetiroEnLocal",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 464,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "calcular(...) = 0",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 456,
+    "alto": 24.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "ConfiguracionTarifaEntrega",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 474,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "version; baseCents; includedMeters\nextraKmCents",
+    "lineas": 2,
+    "tamano": 17,
+    "ancho": 466,
+    "alto": 43.48
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«sealed / State»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "EstadoPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "tipo : OrderStatus",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "siguientes(rol)\nopciones(actual, rol)\npermite(actual, destino, rol)",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 68.88
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "RepositorioEstadosPedido",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 472,
+    "alto": 32
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Relee el documento vigente en transacción; State valida y Rules vuelve a autorizar.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 472,
+    "alto": 134
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«Builder»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 464,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "ConstructorPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 464,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "perfil; articulos; entrega; pago",
+    "lineas": 1,
+    "tamano": 17,
+    "ancho": 456,
+    "alto": 22.74
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "agregarArticulos(...)\nconfigurarEntrega(...) / configurarMesa(...)\nconstruir() : SolicitudPedido",
+    "lineas": 3,
+    "tamano": 17,
+    "ancho": 456,
+    "alto": 65.22
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "SolicitudPedido",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 464,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "items; profile; serviceType\ntableNumber; totalAmount\ndeliveryFee; deliveryTariffVersion",
+    "lineas": 3,
+    "tamano": 18,
+    "ancho": 456,
+    "alto": 67.88
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "RepositorioPedidos · Facade / Repository",
+    "lineas": 1,
+    "tamano": 21,
+    "ancho": 1012,
+    "alto": 32
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Registra o concilia la solicitud y centraliza el acceso al pedido.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 1012,
+    "alto": 29
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "«object + lazy»",
+    "lineas": 1,
+    "tamano": 14,
+    "ancho": 434,
+    "alto": 18
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "ServiciosFirebase",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 434,
+    "alto": 27
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "auth; firestore; storage",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 426,
+    "alto": 23.96
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Repositorios de datos",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 472,
+    "alto": 32
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Reutilizan la instancia de Firebase. RepositorioCarrito es otro object con estado compartido en memoria.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 472,
+    "alto": 104
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "La referencia a Storage se conserva; no es el destino de las subidas actuales.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 1060,
+    "alto": 45
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Firestore Listener",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 432,
+    "alto": 32
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "RepositorioProductos: callbackFlow; emisión de cambios en catálogo e insumos.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 432,
+    "alto": 104
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Consumidor de Flow",
+    "lineas": 1,
+    "tamano": 22,
+    "ancho": 432,
+    "alto": 32
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Pantalla observa; awaitClose retira la escucha. En web, onSnapshot devuelve su limpieza.",
+    "lineas": 2,
+    "tamano": 19,
+    "ancho": 432,
+    "alto": 104
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Repository es un patrón de acceso a datos; MVVM es un patrón de presentación.",
+    "lineas": 1,
+    "tamano": 18,
+    "ancho": 1040,
+    "alto": 45
+  },
+  {
+    "pagina": "06_patrones_gof",
+    "texto": "Los nombres corresponden al proyecto. No se atribuye una Factory Method de paneles ni una arquitectura Clean completa.",
+    "lineas": 1,
+    "tamano": 19,
+    "ancho": 2280,
+    "alto": 55
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "Ampliación de procesos · Recuperación y concurrencia",
+    "lineas": 1,
+    "tamano": 34,
+    "ancho": 2280,
+    "alto": 50
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "Borrador persistido ≠ pedido confirmado · ID estable para conciliar · Stock transaccional según el canal",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 2280,
+    "alto": 40
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "YALAZA’S  ·  Modelo 4+1  ·  Código local contrastado: 03/12/2026  ·  Edición v2",
+    "lineas": 1,
+    "tamano": 16,
+    "ancho": 2280,
+    "alto": 30
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "La transacción reintenta conflictos internamente; no hay un reintento automático adicional tras el error final.",
+    "lineas": 1,
+    "tamano": 17,
+    "ancho": 1040,
+    "alto": 40
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "Persistencia y confirmación",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "La transacción necesita conexión. Guardar un borrador no confirma un pedido offline. Ante una respuesta incierta se consulta el servidor con el mismo ID; no se genera otro ID por el error.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 139
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "Límite de la solución temporal",
+    "lineas": 1,
+    "tamano": 20,
+    "ancho": 1072,
+    "alto": 32
+  },
+  {
+    "pagina": "07_recuperacion_concurrencia",
+    "texto": "La transacción del mesero protege el flujo honesto, pero el cliente declara el consumo. OrderApi debe recalcularlo en servidor. Las reglas atómicas preparadas se activan después de migrar los clientes.",
+    "lineas": 2,
+    "tamano": 18,
+    "ancho": 1072,
+    "alto": 139
+  }
+]

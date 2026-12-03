@@ -1,0 +1,391 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xmi:XMI xmlns:uml="http://www.eclipse.org/uml2/3.0.0/UML" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+  <uml:Model xmi:id="yalazas_model" name="Yalazas_Modelo_Logico">
+    <packagedElement xmi:type="uml:Package" xmi:id="tipos" name="Tipos_de_datos">
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="tipo_String" name="String" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="tipo_Boolean" name="Boolean" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="tipo_Int" name="Int" />
+      <packagedElement xmi:type="uml:PrimitiveType" xmi:id="tipo_Double" name="Double" />
+      <packagedElement xmi:type="uml:DataType" xmi:id="tipo_Timestamp" name="Timestamp" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_A" name="Identidad y autorización">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_UserProfile" name="UserProfile" visibility="public">
+        <ownedComment xmi:id="nota_UserProfile" annotatedElement="c_UserProfile">
+          <body>uid, name, phone : String
+role : String; active : Boolean
+vehicleType / Plate / Model
+Perfil en users/{uid}</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_UserProfile_uid" name="uid" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_UserProfile_name" name="name" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_UserProfile_phone" name="phone" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_UserProfile_role" name="role" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_UserProfile_active" name="active" type="tipo_Boolean" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="c_Role" name="Role" visibility="public">
+        <ownedComment xmi:id="nota_Role" annotatedElement="c_Role">
+          <body>CLIENTE / MESERO / COCINERO
+REPARTIDOR / ADMIN
+ADMIN persiste ADMINISTRADOR</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="enum_Role_CLIENTE" name="CLIENTE" />
+        <ownedLiteral xmi:id="enum_Role_MESERO" name="MESERO" />
+        <ownedLiteral xmi:id="enum_Role_COCINERO" name="COCINERO" />
+        <ownedLiteral xmi:id="enum_Role_REPARTIDOR" name="REPARTIDOR" />
+        <ownedLiteral xmi:id="enum_Role_ADMIN" name="ADMIN" />
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_B" name="Catálogo y variantes del carrito">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Product" name="Product" visibility="public">
+        <ownedComment xmi:id="nota_Product" annotatedElement="c_Product">
+          <body>id, name, imageUrl, category
+price, originalPrice : Double
+isAvailable, allowsSauces, maxSauces</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_Product_id" name="id" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Product_name" name="name" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Product_price" name="price" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_Product_imageUrl" name="imageUrl" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Product_isAvailable" name="isAvailable" type="tipo_Boolean" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_TarjetaCatalogo" name="TarjetaCatalogo" visibility="public">
+        <ownedComment xmi:id="nota_TarjetaCatalogo" annotatedElement="c_TarjetaCatalogo">
+          <body>Proyección en catalog_cards
+Textos, precio, foto y opciones
+aProducto(id)</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_ArticuloCarrito" name="ArticuloCarrito" visibility="public">
+        <ownedComment xmi:id="nota_ArticuloCarrito" annotatedElement="c_ArticuloCarrito">
+          <body>product : Product; quantity : Int
+notes; selectedSauces
+precioUnitarioFinal / subtotal</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_ArticuloCarrito_product" name="product" type="c_Product" visibility="public">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lo_ArticuloCarrito_product" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="hi_ArticuloCarrito_product" value="1" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_PromocionProducto" name="PromocionProducto" visibility="public">
+        <ownedComment xmi:id="nota_PromocionProducto" annotatedElement="c_PromocionProducto">
+          <body>productId; offerPrice; active
+aplicarA(producto)</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioCarrito" name="RepositorioCarrito" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioCarrito" annotatedElement="c_RepositorioCarrito">
+          <body>Patrón o naturaleza: Singleton
+items : LiveData
+Variantes por notas y salsas
+agregar / cantidad / total</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_C" name="Complementos y promociones">
+      <packagedElement xmi:type="uml:Interface" xmi:id="c_ProductoConfigurado" name="ProductoConfigurado" visibility="public">
+        <ownedComment xmi:id="nota_ProductoConfigurado" annotatedElement="c_ProductoConfigurado">
+          <body>Patrón o naturaleza: interface
+descripcion : String
+precioUnitario; ahorroUnitario</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_DecoradorProducto" name="DecoradorProducto" visibility="public" isAbstract="true">
+        <ownedComment xmi:id="nota_DecoradorProducto" annotatedElement="c_DecoradorProducto">
+          <body>Patrón o naturaleza: abstract / Decorator
+anterior : ProductoConfigurado</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="realiza_DecoradorProducto" client="c_DecoradorProducto" supplier="c_ProductoConfigurado" contract="c_ProductoConfigurado" />
+        <ownedAttribute xmi:id="a_DecoradorProducto_anterior" name="anterior" type="c_ProductoConfigurado" visibility="public" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lo_DecoradorProducto_anterior" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="hi_DecoradorProducto_anterior" value="1" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_ProductoBase" name="ProductoBase" visibility="public">
+        <ownedComment xmi:id="nota_ProductoBase" annotatedElement="c_ProductoBase">
+          <body>Patrón o naturaleza: adaptador
+producto : Product</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="realiza_ProductoBase" client="c_ProductoBase" supplier="c_ProductoConfigurado" contract="c_ProductoConfigurado" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_DecoradorOferta" name="DecoradorOferta" visibility="public">
+        <ownedComment xmi:id="nota_DecoradorOferta" annotatedElement="c_DecoradorOferta">
+          <body>Patrón o naturaleza: Decorator
+precioOferta; etiqueta</body>
+        </ownedComment>
+        <generalization xmi:id="herencia_DecoradorOferta" general="c_DecoradorProducto" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_DecoradorSalsas" name="DecoradorSalsas" visibility="public">
+        <ownedComment xmi:id="nota_DecoradorSalsas" annotatedElement="c_DecoradorSalsas">
+          <body>Patrón o naturaleza: Decorator
+salsas; cantidadIncluida
+cantidadExtra; recargo</body>
+        </ownedComment>
+        <generalization xmi:id="herencia_DecoradorSalsas" general="c_DecoradorProducto" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_DecoradoresProducto" name="DecoradoresProducto" visibility="public">
+        <ownedComment xmi:id="nota_DecoradoresProducto" annotatedElement="c_DecoradoresProducto">
+          <body>Patrón o naturaleza: object
+configurar(producto, salsas)</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_D" name="Construcción y registro del pedido">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_ConstructorPedido" name="ConstructorPedido" visibility="public">
+        <ownedComment xmi:id="nota_ConstructorPedido" annotatedElement="c_ConstructorPedido">
+          <body>Patrón o naturaleza: Builder
+Perfil + artículos + entrega/pago
+construir() : SolicitudPedido</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_SolicitudPedido" name="SolicitudPedido" visibility="public">
+        <ownedComment xmi:id="nota_SolicitudPedido" annotatedElement="c_SolicitudPedido">
+          <body>items; profile; requestId
+serviceType; tableNumber
+totalAmount; deliveryFee; versión</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Order" name="Order" visibility="public">
+        <ownedComment xmi:id="nota_Order" annotatedElement="c_Order">
+          <body>id, userId, status, serviceType
+total; items; paymentStatus
+paymentProofStatus; inventoryUsage</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_Order_id" name="id" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_userId" name="userId" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_status" name="status" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_serviceType" name="serviceType" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_total" name="total" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_paymentStatus" name="paymentStatus" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_paymentProofStatus" name="paymentProofStatus" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Order_items" name="items" type="c_OrderItem" visibility="public" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lo_Order_items" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="hi_Order_items" value="*" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_OrderItem" name="OrderItem" visibility="public">
+        <ownedComment xmi:id="nota_OrderItem" annotatedElement="c_OrderItem">
+          <body>productId; name; quantity
+subtotal; notes; selectedSauces</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_OrderItem_productId" name="productId" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_OrderItem_name" name="name" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_OrderItem_quantity" name="quantity" type="tipo_Int" visibility="public" />
+        <ownedAttribute xmi:id="a_OrderItem_subtotal" name="subtotal" type="tipo_Double" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioPedidos" name="RepositorioPedidos" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioPedidos" annotatedElement="c_RepositorioPedidos">
+          <body>Patrón o naturaleza: Facade / Repository
+Fachada de compra y persistencia
+registrar / conciliar / cancelar</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_E" name="Receta, insumos y disponibilidad">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Insumo" name="Insumo" visibility="public">
+        <ownedComment xmi:id="nota_Insumo" annotatedElement="c_Insumo">
+          <body>id; name; unit = u / g / ml
+stock; lowThreshold; pauseThreshold
+lastConsumedOrderId</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_Insumo_id" name="id" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Insumo_name" name="name" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Insumo_unit" name="unit" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_Insumo_stock" name="stock" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_Insumo_lowThreshold" name="lowThreshold" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_Insumo_pauseThreshold" name="pauseThreshold" type="tipo_Double" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RecetaProducto" name="RecetaProducto" visibility="public">
+        <ownedComment xmi:id="nota_RecetaProducto" annotatedElement="c_RecetaProducto">
+          <body>productId; ingredients
+sauceSlotsMl; sauceIngredients</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_RecetaProducto_ingredients" name="ingredients" type="c_IngredienteReceta" visibility="public" aggregation="composite">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lo_RecetaProducto_ingredients" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="hi_RecetaProducto_ingredients" value="*" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_IngredienteReceta" name="IngredienteReceta" visibility="public">
+        <ownedComment xmi:id="nota_IngredienteReceta" annotatedElement="c_IngredienteReceta">
+          <body>ingredientId : String
+quantity : Double</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_IngredienteReceta_ingredientId" name="ingredientId" type="tipo_String" visibility="public" />
+        <ownedAttribute xmi:id="a_IngredienteReceta_quantity" name="quantity" type="tipo_Double" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_CalculadoraInsumos" name="CalculadoraInsumos" visibility="public">
+        <ownedComment xmi:id="nota_CalculadoraInsumos" annotatedElement="c_CalculadoraInsumos">
+          <body>Patrón o naturaleza: object
+evaluarProducto / salsasDisponibles
+demandaArticulo / receta completa</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioProductos" name="RepositorioProductos" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioProductos" annotatedElement="c_RepositorioProductos">
+          <body>Patrón o naturaleza: Repository / Observer
+products o catalog_cards
+promotions + recipes + ingredients
+Flow; awaitClose cancela escucha</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_F" name="Entrega y tarifa versionada">
+      <packagedElement xmi:type="uml:Interface" xmi:id="c_EstrategiaTarifaEntrega" name="EstrategiaTarifaEntrega" visibility="public">
+        <ownedComment xmi:id="nota_EstrategiaTarifaEntrega" annotatedElement="c_EstrategiaTarifaEntrega">
+          <body>Patrón o naturaleza: interface / Strategy
+calcular(distanciaKm) : Double</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_ConfiguracionTarifaEntrega" name="ConfiguracionTarifaEntrega" visibility="public">
+        <ownedComment xmi:id="nota_ConfiguracionTarifaEntrega" annotatedElement="c_ConfiguracionTarifaEntrega">
+          <body>version; baseCents; extraKmCents
+includedMeters; valida()</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_ConfiguracionTarifaEntrega_version" name="version" type="tipo_Int" visibility="public" />
+        <ownedAttribute xmi:id="a_ConfiguracionTarifaEntrega_baseCents" name="baseCents" type="tipo_Int" visibility="public" />
+        <ownedAttribute xmi:id="a_ConfiguracionTarifaEntrega_includedMeters" name="includedMeters" type="tipo_Int" visibility="public" />
+        <ownedAttribute xmi:id="a_ConfiguracionTarifaEntrega_extraKmCents" name="extraKmCents" type="tipo_Int" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_TarifaPorDistancia" name="TarifaPorDistancia" visibility="public">
+        <ownedComment xmi:id="nota_TarifaPorDistancia" annotatedElement="c_TarifaPorDistancia">
+          <body>Patrón o naturaleza: Strategy
+configuracion
+Base + km adicional iniciado</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="realiza_TarifaPorDistancia" client="c_TarifaPorDistancia" supplier="c_EstrategiaTarifaEntrega" contract="c_EstrategiaTarifaEntrega" />
+        <ownedAttribute xmi:id="a_TarifaPorDistancia_configuracion" name="configuracion" type="c_ConfiguracionTarifaEntrega" visibility="public">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="lo_TarifaPorDistancia_configuracion" value="1" />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="hi_TarifaPorDistancia_configuracion" value="1" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_TarifaRetiroEnLocal" name="TarifaRetiroEnLocal" visibility="public">
+        <ownedComment xmi:id="nota_TarifaRetiroEnLocal" annotatedElement="c_TarifaRetiroEnLocal">
+          <body>Patrón o naturaleza: object / Strategy
+calcular(...) = 0</body>
+        </ownedComment>
+        <interfaceRealization xmi:id="realiza_TarifaRetiroEnLocal" client="c_TarifaRetiroEnLocal" supplier="c_EstrategiaTarifaEntrega" contract="c_EstrategiaTarifaEntrega" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioTarifasEntrega" name="RepositorioTarifasEntrega" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioTarifasEntrega" annotatedElement="c_RepositorioTarifasEntrega">
+          <body>Patrón o naturaleza: Repository
+Vigente + historial inmutable
+escuchar / guardar nueva versión</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_G" name="Ciclo de vida del pedido">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_EstadoPedido" name="EstadoPedido" visibility="public" isAbstract="true">
+        <ownedComment xmi:id="nota_EstadoPedido" annotatedElement="c_EstadoPedido">
+          <body>Patrón o naturaleza: sealed / State
+tipo : OrderStatus
+siguientes(rol) / opciones / permite</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Enumeration" xmi:id="c_OrderStatus" name="OrderStatus" visibility="public">
+        <ownedComment xmi:id="nota_OrderStatus" annotatedElement="c_OrderStatus">
+          <body>PENDIENTE / EN_PROCESO
+LISTO_PARA_ENTREGA / EN_CAMINO
+ENTREGADO / CANCELADO</body>
+        </ownedComment>
+        <ownedLiteral xmi:id="enum_OrderStatus_PENDIENTE" name="PENDIENTE" />
+        <ownedLiteral xmi:id="enum_OrderStatus_EN_PROCESO" name="EN_PROCESO" />
+        <ownedLiteral xmi:id="enum_OrderStatus_LISTO_PARA_ENTREGA" name="LISTO_PARA_ENTREGA" />
+        <ownedLiteral xmi:id="enum_OrderStatus_EN_CAMINO" name="EN_CAMINO" />
+        <ownedLiteral xmi:id="enum_OrderStatus_ENTREGADO" name="ENTREGADO" />
+        <ownedLiteral xmi:id="enum_OrderStatus_CANCELADO" name="CANCELADO" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioEstadosPedido" name="RepositorioEstadosPedido" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioEstadosPedido" annotatedElement="c_RepositorioEstadosPedido">
+          <body>Patrón o naturaleza: Repository
+Relee estado y rol en transacción
+cocina / cancelar / reparto / mesa</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Pendiente" name="Pendiente">
+        <generalization xmi:id="herencia_Pendiente" general="c_EstadoPedido" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_EnProceso" name="EnProceso">
+        <generalization xmi:id="herencia_EnProceso" general="c_EstadoPedido" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Listo" name="Listo">
+        <generalization xmi:id="herencia_Listo" general="c_EstadoPedido" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_EnCamino" name="EnCamino">
+        <generalization xmi:id="herencia_EnCamino" general="c_EstadoPedido" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Entregado" name="Entregado">
+        <generalization xmi:id="herencia_Entregado" general="c_EstadoPedido" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_Cancelado" name="Cancelado">
+        <generalization xmi:id="herencia_Cancelado" general="c_EstadoPedido" />
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_H" name="Pago privado y seguimiento">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioImagenes" name="RepositorioImagenes" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioImagenes" annotatedElement="c_RepositorioImagenes">
+          <body>Patrón o naturaleza: Repository
+Fotos públicas → Cloudinary
+Comprobante JPEG → Firestore
+subir / obtener / revisar</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_UbicacionRepartidor" name="UbicacionRepartidor" visibility="public">
+        <ownedComment xmi:id="nota_UbicacionRepartidor" annotatedElement="c_UbicacionRepartidor">
+          <body>latitude; longitude; accuracyMeters
+updatedAt : Timestamp
+esValida / esReciente</body>
+        </ownedComment>
+        <ownedAttribute xmi:id="a_UbicacionRepartidor_latitude" name="latitude" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_UbicacionRepartidor_longitude" name="longitude" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_UbicacionRepartidor_accuracyMeters" name="accuracyMeters" type="tipo_Double" visibility="public" />
+        <ownedAttribute xmi:id="a_UbicacionRepartidor_updatedAt" name="updatedAt" type="tipo_Timestamp" visibility="public" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioUbicacionRepartidor" name="RepositorioUbicacionRepartidor" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioUbicacionRepartidor" annotatedElement="c_RepositorioUbicacionRepartidor">
+          <body>Patrón o naturaleza: Repository
+Posición por pedido EN_CAMINO</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioRutaEstimada" name="RepositorioRutaEstimada" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioRutaEstimada" annotatedElement="c_RepositorioRutaEstimada">
+          <body>Patrón o naturaleza: Repository
+Ruta aproximada vía OSRM
+consultar(origen, destino, callback)</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="paquete_I" name="Repositorios e infraestructura compartida">
+      <packagedElement xmi:type="uml:Class" xmi:id="c_ServiciosFirebase" name="ServiciosFirebase" visibility="public">
+        <ownedComment xmi:id="nota_ServiciosFirebase" annotatedElement="c_ServiciosFirebase">
+          <body>Patrón o naturaleza: object / Singleton
+auth : FirebaseAuth
+firestore : FirebaseFirestore
+storage : FirebaseStorage</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioMesas" name="RepositorioMesas" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioMesas" annotatedElement="c_RepositorioMesas">
+          <body>Patrón o naturaleza: Repository
+settings/salon</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioSucursales" name="RepositorioSucursales" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioSucursales" annotatedElement="c_RepositorioSucursales">
+          <body>Patrón o naturaleza: Repository
+settings/branches</body>
+        </ownedComment>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Class" xmi:id="c_RepositorioPromociones" name="RepositorioPromociones" visibility="public">
+        <ownedComment xmi:id="nota_RepositorioPromociones" annotatedElement="c_RepositorioPromociones">
+          <body>Patrón o naturaleza: Repository
+promotions/{productId}</body>
+        </ownedComment>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_0" name="construye" client="c_ConstructorPedido" supplier="c_SolicitudPedido" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_1" name="persiste" client="c_RepositorioPedidos" supplier="c_Order" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_2" name="consulta transiciones" client="c_RepositorioEstadosPedido" supplier="c_EstadoPedido" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_3" name="referencia por ingredientId" client="c_IngredienteReceta" supplier="c_Insumo" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_4" name="proyeccion" client="c_TarjetaCatalogo" supplier="c_Product" />
+    <packagedElement xmi:type="uml:Dependency" xmi:id="dep_5" name="observa catalogo" client="c_RepositorioProductos" supplier="c_Product" />
+  </uml:Model>
+</xmi:XMI>

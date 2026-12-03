@@ -1,0 +1,13 @@
+flowchart TD
+    A["Mesero guarda borrador e ID estable por UID"] --> B{"Hay conexión"}
+    B -->|No| C["Conservar borrador e ID; confirmación pendiente"]
+    C -->|Al recuperar conexión| D["Consultar el mismo ID en el servidor"]
+    B -->|Sí| D
+    D --> E{"Pedido ya confirmado"}
+    E -->|Sí| F["Recuperar pedido existente; sin crear ni descontar otra vez"]
+    E -->|No, consulta concluyente| G["Reintentar confirmación con el mismo ID"]
+    G --> H{"Resultado confirmado"}
+    H -->|Sí| I["Usar pedido confirmado y limpiar borrador"]
+    F --> I
+    H -->|Error o respuesta incierta| J["Conservar ID y datos; conciliar antes de otro intento"]
+    J --> D

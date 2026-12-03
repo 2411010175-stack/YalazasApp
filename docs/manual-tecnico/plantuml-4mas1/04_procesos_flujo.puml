@@ -1,0 +1,63 @@
+@startuml
+' Vista de procesos 4+1 en formato de flujo; detalle de registro en complemento 04e.
+title Yalaza's - Flujo de los procesos principales
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF2F6
+skinparam activityBorderColor #526879
+skinparam ArrowColor #526879
+start
+:Usuario autenticado elige\nproductos y canal;
+if (Pedido de MESA?) then (Sí)
+  :Elegir mesa y guardar\nborrador con ID estable;
+  if (Sin conexión?) then (Sí)
+    :Conservar comanda\ny mostrar Reintentar;
+    :Al recuperar red,\nconciliar el mismo ID;
+  else (No)
+  endif
+else (DELIVERY)
+  :Configurar dirección,\nsalsas y método de pago;
+endif
+:Construir SolicitudPedido\ny validar disponibilidad;
+if (Solicitud válida?) then (Sí)
+  :Confirmar registro\nsegún la ruta del canal;
+  if (Confirmado en servidor?) then (Sí)
+    :Pedido PENDIENTE;\nlimpiar borrador si aplica;
+  else (No)
+    :Mostrar error; conservar\nborrador e ID para reintentar;
+    stop
+  endif
+else (No)
+  :Mostrar causa y permitir\ncorregir la solicitud;
+  stop
+endif
+:Snapshot Listeners\nactualizan los dashboards;
+:Cocina aplica State:\nEN_PROCESO;
+:Preparar y marcar\nLISTO_PARA_ENTREGA;
+if (Servicio MESA?) then (Sí)
+  :Mesero comprueba dinero\ny selecciona método;
+  :Confirmar PAGADO\ny ENTREGADO juntos;
+else (DELIVERY)
+  :Repartidor toma pedido\ny se asigna EN_CAMINO;
+  :Servicio GPS comparte\nubicación durante el reparto;
+  if (Pago EFECTIVO?) then (Sí)
+    :Repartidor confirma\ndinero recibido;
+  else (Digital)
+    :Continuar entrega; revisión\ndigital independiente;
+  endif
+  :Repartidor asignado\nconfirma ENTREGADO;
+endif
+:Publicar cambios; liberar\nescuchas al salir;
+stop
+legend bottom
+  MESA sin API: una transacción guarda pedido y descuenta stock; el ID evita duplicación.
+  DELIVERY sin API: comprueba existencias, pero todavía no descuenta stock.
+  Al activar OrderApi, el servidor recalcula y registra pedido más stock atómicamente.
+  La conciliación recupera una confirmación existente; el reintento usa la misma identidad.
+  La espera de red representa eventos y acción del usuario; no bloquea el hilo de la UI.
+  El pago digital es independiente: las reglas actuales no exigen APROBADO para entregar.
+  Flujo principal MESA/DELIVERY; cancelaciones y reaperturas se detallan en State.
+endlegend
+@enduml

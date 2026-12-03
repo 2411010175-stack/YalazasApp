@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4200" height="3700" viewBox="0 0 4200 3700">
+<rect width="100%" height="100%" fill="white"/>
+<text x="2100" y="72.19999999999999" text-anchor="middle" font-family="Arial" font-size="52" font-weight="bold" fill="#233B53">Yalaza’s — Vista lógica ampliada del modelo 4+1</text>
+<text x="2100" y="118.65" text-anchor="middle" font-family="Arial" font-size="29" font-weight="normal" fill="#233B53">Clases y contratos reales, agrupados para explicar el dominio y sus patrones</text>
+<rect x="70" y="160" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="70" y="160" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="95" y="200.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">A. Identidad y autorización</text>
+<rect x="94" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="284.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">UserProfile</text>
+<text x="108" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">uid, name, phone : String</text>
+<text x="108" y="360.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">role : String; active : Boolean</text>
+<text x="108" y="388.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">vehicleType / Plate / Model</text>
+<polyline points="94,398 678,398" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="108" y="424.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">Perfil en users/{uid}</text>
+<rect x="702" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="702" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="994.0" y="284.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">Role</text>
+<text x="716" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">CLIENTE / MESERO / COCINERO</text>
+<text x="716" y="360.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">REPARTIDOR / ADMIN</text>
+<text x="716" y="388.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">ADMIN persiste ADMINISTRADOR</text>
+<text x="91" y="932.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Authentication identifica; Firestore Rules consulta role y active.</text>
+<text x="91" y="961.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">El usuario no puede concederse permisos ni activar su cuenta por UI.</text>
+<rect x="1480" y="160" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="1480" y="160" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="1505" y="200.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">B. Catálogo y variantes del carrito</text>
+<rect x="1504" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="284.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">Product</text>
+<text x="1518" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">id, name, imageUrl, category</text>
+<text x="1518" y="360.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">price, originalPrice : Double</text>
+<text x="1518" y="388.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">isAvailable, allowsSauces, maxSauces</text>
+<rect x="2112" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="284.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">TarjetaCatalogo</text>
+<text x="2126" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Proyección en catalog_cards</text>
+<text x="2126" y="360.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Textos, precio, foto y opciones</text>
+<polyline points="2112,370 2696,370" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2126" y="396.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">aProducto(id)</text>
+<rect x="1504" y="461" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="461" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="499.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">ArticuloCarrito</text>
+<text x="1518" y="547.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">product : Product; quantity : Int</text>
+<text x="1518" y="575.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">notes; selectedSauces</text>
+<text x="1518" y="603.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">precioUnitarioFinal / subtotal</text>
+<rect x="2112" y="461" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="461" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="499.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">PromocionProducto</text>
+<text x="2126" y="547.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">productId; offerPrice; active</text>
+<polyline points="2112,557 2696,557" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2126" y="583.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">aplicarA(producto)</text>
+<rect x="1504" y="676" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="676" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="696.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Singleton»</text>
+<text x="1796.0" y="723.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioCarrito</text>
+<text x="1518" y="762.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">items : LiveData</text>
+<text x="1518" y="790.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Variantes por notas y salsas</text>
+<polyline points="1504,800 2088,800" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="1518" y="826.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">agregar / cantidad / total</text>
+<text x="1501" y="932.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">ArticuloCarrito → Product. RepositorioCarrito mantiene variantes.</text>
+<text x="1501" y="961.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">TarjetaCatalogo es proyección; el detalle carga el producto completo.</text>
+<rect x="2890" y="160" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="2890" y="160" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="2915" y="200.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">C. Complementos y promociones</text>
+<rect x="2914" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="266.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«interface»</text>
+<text x="3206.0" y="293.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">ProductoConfigurado</text>
+<text x="2928" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">descripcion : String</text>
+<text x="2928" y="360.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">precioUnitario; ahorroUnitario</text>
+<rect x="3522" y="246" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="246" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="266.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«abstract / Decorator»</text>
+<text x="3814.0" y="293.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">DecoradorProducto</text>
+<text x="3536" y="332.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">anterior : ProductoConfigurado</text>
+<rect x="2914" y="461" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="461" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="481.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«adaptador»</text>
+<text x="3206.0" y="508.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">ProductoBase</text>
+<text x="2928" y="547.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">producto : Product</text>
+<rect x="3522" y="461" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="461" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="481.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Decorator»</text>
+<text x="3814.0" y="508.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">DecoradorOferta</text>
+<text x="3536" y="547.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">precioOferta; etiqueta</text>
+<rect x="2914" y="676" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="676" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="696.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Decorator»</text>
+<text x="3206.0" y="723.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">DecoradorSalsas</text>
+<text x="2928" y="762.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">salsas; cantidadIncluida</text>
+<text x="2928" y="790.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">cantidadExtra; recargo</text>
+<rect x="3522" y="676" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="676" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="696.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«object»</text>
+<text x="3814.0" y="723.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">DecoradoresProducto</text>
+<polyline points="3522,744 4106,744" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="3536" y="770.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">configurar(producto, salsas)</text>
+<text x="2911" y="932.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">ProductoBase y DecoradorProducto realizan ProductoConfigurado.</text>
+<text x="2911" y="961.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Oferta y Salsas heredan DecoradorProducto; envuelve anterior.</text>
+<rect x="70" y="1190" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="70" y="1190" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="95" y="1230.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">D. Construcción y registro del pedido</text>
+<rect x="94" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="1296.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Builder»</text>
+<text x="386.0" y="1323.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">ConstructorPedido</text>
+<text x="108" y="1362.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Perfil + artículos + entrega/pago</text>
+<polyline points="94,1372 678,1372" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="108" y="1398.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">construir() : SolicitudPedido</text>
+<rect x="702" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="702" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="994.0" y="1314.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">SolicitudPedido</text>
+<text x="716" y="1362.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">items; profile; requestId</text>
+<text x="716" y="1390.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">serviceType; tableNumber</text>
+<text x="716" y="1418.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">totalAmount; deliveryFee; versión</text>
+<rect x="94" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="1529.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">Order</text>
+<text x="108" y="1577.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">id, userId, status, serviceType</text>
+<text x="108" y="1605.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">total; items; paymentStatus</text>
+<text x="108" y="1633.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">paymentProofStatus; inventoryUsage</text>
+<rect x="702" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="702" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="994.0" y="1529.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">OrderItem</text>
+<text x="716" y="1577.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">productId; name; quantity</text>
+<text x="716" y="1605.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">subtotal; notes; selectedSauces</text>
+<rect x="94" y="1706" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="1706" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="1726.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Facade / Repository»</text>
+<text x="386.0" y="1753.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioPedidos</text>
+<text x="108" y="1792.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Fachada de compra y persistencia</text>
+<polyline points="94,1802 678,1802" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="108" y="1828.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">registrar / conciliar / cancelar</text>
+<text x="91" y="1962.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">ConstructorPedido → SolicitudPedido → RepositorioPedidos → Order.</text>
+<text x="91" y="1991.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Order compone 1..* OrderItem. Las líneas conservan precio histórico.</text>
+<rect x="1480" y="1190" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="1480" y="1190" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="1505" y="1230.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">E. Receta, insumos y disponibilidad</text>
+<rect x="1504" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="1314.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">Insumo</text>
+<text x="1518" y="1362.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">id; name; unit = u / g / ml</text>
+<text x="1518" y="1390.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">stock; lowThreshold; pauseThreshold</text>
+<text x="1518" y="1418.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">lastConsumedOrderId</text>
+<rect x="2112" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="1314.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">RecetaProducto</text>
+<text x="2126" y="1362.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">productId; ingredients</text>
+<text x="2126" y="1390.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">sauceSlotsMl; sauceIngredients</text>
+<rect x="1504" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="1529.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">IngredienteReceta</text>
+<text x="1518" y="1577.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">ingredientId : String</text>
+<text x="1518" y="1605.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">quantity : Double</text>
+<rect x="2112" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="1511.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«object»</text>
+<text x="2404.0" y="1538.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">CalculadoraInsumos</text>
+<polyline points="2112,1559 2696,1559" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2126" y="1585.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">evaluarProducto / salsasDisponibles</text>
+<text x="2126" y="1612.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">demandaArticulo / receta completa</text>
+<rect x="1504" y="1706" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="1706" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="1726.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository / Observer»</text>
+<text x="1796.0" y="1753.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioProductos</text>
+<text x="1518" y="1792.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">products o catalog_cards</text>
+<text x="1518" y="1820.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">promotions + recipes + ingredients</text>
+<polyline points="1504,1830 2088,1830" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="1518" y="1856.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">Flow; awaitClose cancela escucha</text>
+<text x="1501" y="1962.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">RecetaProducto compone IngredienteReceta → Insumo por ID.</text>
+<text x="1501" y="1991.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Capacidad mínima por receta; pausa manual/roja y salsas en ml.</text>
+<rect x="2890" y="1190" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="2890" y="1190" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="2915" y="1230.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">F. Entrega y tarifa versionada</text>
+<rect x="2914" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="1296.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«interface / Strategy»</text>
+<text x="3206.0" y="1323.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">EstrategiaTarifaEntrega</text>
+<polyline points="2914,1344 3498,1344" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2928" y="1370.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">calcular(distanciaKm) : Double</text>
+<rect x="3522" y="1276" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="1276" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="1314.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">ConfiguracionTarifaEntrega</text>
+<text x="3536" y="1362.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">version; baseCents; extraKmCents</text>
+<text x="3536" y="1390.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">includedMeters; valida()</text>
+<rect x="2914" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="1511.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Strategy»</text>
+<text x="3206.0" y="1538.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">TarifaPorDistancia</text>
+<text x="2928" y="1577.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">configuracion</text>
+<polyline points="2914,1587 3498,1587" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2928" y="1613.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">Base + km adicional iniciado</text>
+<rect x="3522" y="1491" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="1491" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="1511.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«object / Strategy»</text>
+<text x="3814.0" y="1538.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">TarifaRetiroEnLocal</text>
+<polyline points="3522,1559 4106,1559" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="3536" y="1585.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">calcular(...) = 0</text>
+<rect x="2914" y="1706" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="1706" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="1726.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="3206.0" y="1753.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioTarifasEntrega</text>
+<text x="2928" y="1792.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Vigente + historial inmutable</text>
+<polyline points="2914,1802 3498,1802" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2928" y="1828.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">escuchar / guardar nueva versión</text>
+<text x="2911" y="1962.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">TarifaPorDistancia y Retiro realizan EstrategiaTarifaEntrega.</text>
+<text x="2911" y="1991.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Order conserva deliveryFee y deliveryTariffVersion de la venta.</text>
+<rect x="70" y="2220" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="70" y="2220" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="95" y="2260.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">G. Ciclo de vida del pedido</text>
+<rect x="94" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="2326.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«sealed / State»</text>
+<text x="386.0" y="2353.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">EstadoPedido</text>
+<text x="108" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">tipo : OrderStatus</text>
+<polyline points="94,2402 678,2402" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="108" y="2428.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">siguientes(rol) / opciones / permite</text>
+<rect x="702" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="702" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="994.0" y="2344.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">OrderStatus</text>
+<text x="716" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">PENDIENTE / EN_PROCESO</text>
+<text x="716" y="2420.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">LISTO_PARA_ENTREGA / EN_CAMINO</text>
+<text x="716" y="2448.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">ENTREGADO / CANCELADO</text>
+<rect x="94" y="2521" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="94" y="2521" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="386.0" y="2541.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="386.0" y="2568.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioEstadosPedido</text>
+<text x="108" y="2607.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Relee estado y rol en transacción</text>
+<polyline points="94,2617 678,2617" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="108" y="2643.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">cocina / cancelar / reparto / mesa</text>
+<text x="91" y="2992.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">State: Pendiente, EnProceso, Listo, EnCamino, Entregado y Cancelado.</text>
+<text x="91" y="3021.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Order.status es String; el repositorio consulta State antes de escribir.</text>
+<text x="91" y="3050.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Rules vuelve a autorizar rol, propiedad, estado y campos.</text>
+<rect x="1480" y="2220" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="1480" y="2220" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="1505" y="2260.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">H. Pago privado y seguimiento</text>
+<rect x="1504" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="2326.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="1796.0" y="2353.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioImagenes</text>
+<text x="1518" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Fotos públicas → Cloudinary</text>
+<text x="1518" y="2420.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Comprobante JPEG → Firestore</text>
+<polyline points="1504,2430 2088,2430" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="1518" y="2456.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">subir / obtener / revisar</text>
+<rect x="2112" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="2344.25" text-anchor="middle" font-family="Arial" font-size="25" font-weight="bold" fill="#233B53">UbicacionRepartidor</text>
+<text x="2126" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">latitude; longitude; accuracyMeters</text>
+<text x="2126" y="2420.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">updatedAt : Timestamp</text>
+<polyline points="2112,2430 2696,2430" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2126" y="2456.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">esValida / esReciente</text>
+<rect x="1504" y="2521" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="1504" y="2521" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="1796.0" y="2541.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="1796.0" y="2568.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioUbicacionRepartidor</text>
+<text x="1518" y="2607.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Posición por pedido EN_CAMINO</text>
+<rect x="2112" y="2521" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2112" y="2521" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="2404.0" y="2541.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="2404.0" y="2568.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioRutaEstimada</text>
+<text x="2126" y="2607.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Ruta aproximada vía OSRM</text>
+<polyline points="2112,2617 2696,2617" fill="none" stroke="#A6B6C7" stroke-width="1"/>
+<text x="2126" y="2643.7" text-anchor="start" font-family="Arial" font-size="22" font-weight="normal" fill="#233B53">consultar(origen, destino, callback)</text>
+<text x="1501" y="2992.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">orders/{id}/privado/comprobante: solo dueño y administrador.</text>
+<text x="1501" y="3021.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">orders/{id}/tracking/actual: repartidor asignado publica la posición.</text>
+<text x="1501" y="3050.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Revisión de pago separada de status; no hay verificación bancaria automática.</text>
+<rect x="2890" y="2220" width="1240" height="880" rx="8" fill="#F7F9FC" stroke="#A6B6C7" stroke-width="2"/>
+<rect x="2890" y="2220" width="1240" height="62" rx="8" fill="#173A5E" stroke="#173A5E" stroke-width="2"/>
+<text x="2915" y="2260.5" text-anchor="start" font-family="Arial" font-size="30" font-weight="bold" fill="#FFFFFF">I. Repositorios e infraestructura compartida</text>
+<rect x="2914" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="2326.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«object / Singleton»</text>
+<text x="3206.0" y="2353.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">ServiciosFirebase</text>
+<text x="2928" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">auth : FirebaseAuth</text>
+<text x="2928" y="2420.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">firestore : FirebaseFirestore</text>
+<text x="2928" y="2448.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">storage : FirebaseStorage</text>
+<rect x="3522" y="2306" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="2306" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="2326.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="3814.0" y="2353.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioMesas</text>
+<text x="3536" y="2392.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">settings/salon</text>
+<rect x="2914" y="2521" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="2914" y="2521" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3206.0" y="2541.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="3206.0" y="2568.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioSucursales</text>
+<text x="2928" y="2607.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">settings/branches</text>
+<rect x="3522" y="2521" width="584" height="195" rx="3" fill="#FFFFFF" stroke="#7B91A8" stroke-width="2"/>
+<rect x="3522" y="2521" width="584" height="56" rx="3" fill="#E8EFF8" stroke="#7B91A8" stroke-width="2"/>
+<text x="3814.0" y="2541.3" text-anchor="middle" font-family="Arial" font-size="18" font-weight="normal" fill="#233B53">«Repository»</text>
+<text x="3814.0" y="2568.4" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#233B53">RepositorioPromociones</text>
+<text x="3536" y="2607.55" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">promotions/{productId}</text>
+<text x="2911" y="2992.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Los repositorios de datos reutilizan ServiciosFirebase.</text>
+<text x="2911" y="3021.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Sucursales: solo nombre y dirección visibles; no partición operativa.</text>
+<text x="2911" y="3050.4" text-anchor="start" font-family="Arial" font-size="24" font-weight="normal" fill="#233B53">Storage se conserva como referencia, sin subidas actuales.</text>
+<polyline points="420,1040 420,1190" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="420,1190 409,1171 431,1171" fill="#526B83"/>
+<circle cx="420" cy="1114" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="420" y="1122.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">1</text>
+<polyline points="1820,1040 1820,1100 930,1100 930,1190" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="930,1190 919,1171 941,1171" fill="#526B83"/>
+<circle cx="1360" cy="1100" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="1360" y="1108.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">2</text>
+<polyline points="2890,550 2720,550" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="2720,550 2739,539 2739,561" fill="#526B83"/>
+<circle cx="2805" cy="550" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="2805" y="558.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">3</text>
+<polyline points="2400,1190 2400,1040" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="2400,1040 2389,1059 2411,1059" fill="#526B83"/>
+<circle cx="2400" cy="1114" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="2400" y="1122.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">4</text>
+<polyline points="610,2220 610,2070" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="610,2070 599,2089 621,2089" fill="#526B83"/>
+<circle cx="610" cy="2145" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="610" y="2153.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">5</text>
+<polyline points="3510,2070 3510,2130 1100,2130 1100,2070" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="1100,2070 1089,2089 1111,2089" fill="#526B83"/>
+<circle cx="2700" cy="2130" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="2700" y="2138.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">6</text>
+<polyline points="1850,2220 1850,2175 230,2175 230,2070" fill="none" stroke="#526B83" stroke-width="4"/>
+<polygon points="230,2070 219,2089 241,2089" fill="#526B83"/>
+<circle cx="1430" cy="2175" r="22" fill="white" stroke="#E81B62" stroke-width="3"/>
+<text x="1430" y="2183.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#173A5E">7</text>
+<rect x="70" y="3290" width="4060" height="280" rx="8" fill="#F6F8FB" stroke="#BCC8D4" stroke-width="2"/>
+<text x="100" y="3336.35" text-anchor="start" font-family="Arial" font-size="31" font-weight="bold" fill="#233B53">Colaboraciones que conectan los bloques</text>
+<text x="100" y="3391.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">1. El perfil aporta identidad, rol y contacto a la construcción del pedido.</text>
+<text x="100" y="3434.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">2. Las variantes del carrito se copian al Builder y a la solicitud.</text>
+<text x="100" y="3477.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">3. Decorator configura precio y descripción sin modificar Product.</text>
+<text x="100" y="3520.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">4. Recetas e insumos determinan qué productos puede ofrecer la carta.</text>
+<text x="2120" y="3391.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">5. State y el repositorio validan las transiciones del pedido remoto.</text>
+<text x="2120" y="3434.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">6. Strategy calcula la entrega; el pedido conserva tarifa y versión.</text>
+<text x="2120" y="3477.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">7. Pago, comprobante y ubicación se vinculan por ID al pedido.</text>
+<text x="2120" y="3520.25" text-anchor="start" font-family="Arial" font-size="25" font-weight="normal" fill="#233B53">Los repositorios reutilizan el Singleton; no hay Factory Method de paneles acreditada.</text>
+<text x="2100" y="3622.1" text-anchor="middle" font-family="Arial" font-size="26" font-weight="bold" fill="#233B53">MESA: descuento transaccional temporal. Cliente/POS: sin descuento mientras no se active OrderApi.</text>
+<text x="2100" y="3664.55" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#233B53">Código local revisado el 03/12/2026. Modelo de clases: detalle persistido por ID, no claves foráneas.</text>
+</svg>

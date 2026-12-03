@@ -1,0 +1,341 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="32.8.0" type="device">
+  <diagram id="00_arquitectura_completa" name="00 arquitectura completa">
+    <mxGraphModel dx="1800" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1860" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fondo" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="0" y="0" width="2400" height="1860" />
+        </mxCell>
+        <mxCell id="n2" value="Arquitectura completa de Yalaza’s" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=34;fontStyle=1;fontColor=#193B5A;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="28" width="2280" height="50" />
+        </mxCell>
+        <mxCell id="n3" value="Cliente–servidor con Firebase · Capas y MVVM parcial · Dependencias actuales y activación pendiente" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=0;fontColor=#57718C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="84" width="2280" height="40" />
+        </mxCell>
+        <mxCell id="n4" value="YALAZA’S · Modelo 4+1 · Código local contrastado: 03/12/2026 · Edición v2" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=16;fontStyle=0;fontColor=#57718C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1812" width="2280" height="30" />
+        </mxCell>
+        <mxCell id="n5" value="1  Aplicación Android · Kotlin" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;swimlane;startSize=48;horizontal=1;rounded=1;arcSize=5;collapsible=0;container=1;recursiveResize=0;fillColor=#2763A4;swimlaneFillColor=#F5F8FC;strokeColor=#2763A4;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="150" width="1100" height="600" />
+        </mxCell>
+        <mxCell id="n6" value="2  Dashboard administrativo · React + TypeScript" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;swimlane;startSize=48;horizontal=1;rounded=1;arcSize=5;collapsible=0;container=1;recursiveResize=0;fillColor=#087D82;swimlaneFillColor=#F5F8FC;strokeColor=#087D82;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1240" y="150" width="1100" height="600" />
+        </mxCell>
+        <mxCell id="n7" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="30" y="70" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n8" value="Presentación por cinco roles" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n7">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n9" value="Fragments y XML: cliente, mesero, cocina, reparto y administración." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n7">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n10" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="30" y="215" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n11" value="ViewModels y estado de pantalla" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n10">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n12" value="Menú, autenticación y mesero; Flow, LiveData y coroutines." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n10">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n13" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="30" y="360" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n14" value="Repositorios y fachada del pedido" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n13">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n15" value="Catálogo, recetas, insumos, pedidos, estados, tarifa, mesas, sedes e&#10;imágenes." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n13">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n16" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="30" y="505" width="650" height="70" />
+        </mxCell>
+        <mxCell id="n17" value="ServiciosFirebase · Firebase Android SDK" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n16">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n18" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="730" y="70" width="340" height="245" />
+        </mxCell>
+        <mxCell id="n19" value="Reglas de negocio" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n18">
+          <mxGeometry as="geometry" x="14" y="11" width="312" height="32" />
+        </mxCell>
+        <mxCell id="n20" value="Builder: solicitud&#10;Decorator: salsas y ofertas&#10;State: transiciones&#10;Strategy: tarifa&#10;CalculadoraInsumos" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n18">
+          <mxGeometry as="geometry" x="14" y="46" width="312" height="189" />
+        </mxCell>
+        <mxCell id="n21" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="730" y="360" width="340" height="100" />
+        </mxCell>
+        <mxCell id="n22" value="Borrador del mesero" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n21">
+          <mxGeometry as="geometry" x="14" y="11" width="312" height="32" />
+        </mxCell>
+        <mxCell id="n23" value="SharedPreferences por UID; comanda&#10;e ID estable." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n21">
+          <mxGeometry as="geometry" x="14" y="46" width="312" height="44" />
+        </mxCell>
+        <mxCell id="n24" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n5">
+          <mxGeometry as="geometry" x="730" y="505" width="340" height="70" />
+        </mxCell>
+        <mxCell id="n25" value="GPS · mapa · tracking" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n24">
+          <mxGeometry as="geometry" x="14" y="11" width="312" height="32" />
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n10">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n13">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n13" target="n16">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n13" target="n18">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="765" y="560" />
+              <mxPoint x="765" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n21">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="755" y="415" />
+              <mxPoint x="755" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#57718C;labelBackgroundColor=#FFFFFF;strokeColor=#57718C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n13">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="70" y="270" />
+              <mxPoint x="70" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n32" value="MVVM parcial: accesos directos existentes" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=17;fontStyle=0;fontColor=#57718C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="790" y="765" width="360" height="42" />
+        </mxCell>
+        <mxCell id="n33" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="30" y="70" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n34" value="Pantallas y componentes" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n33">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n35" value="Resumen, POS, ventas, catálogo, usuarios, inventario, mesas y&#10;ajustes." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n33">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n36" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="30" y="215" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n37" value="Datos, dominio y tiempo real" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n36">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n38" value="repository.ts; modelos; onSnapshot; transacciones administrativas." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n36">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n39" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="720" y="215" width="350" height="130" />
+        </mxCell>
+        <mxCell id="n40" value="Revisión del pago" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n39">
+          <mxGeometry as="geometry" x="14" y="11" width="322" height="32" />
+        </mxCell>
+        <mxCell id="n41" value="Visor privado; aprobación o rechazo&#10;tras comprobar el abono." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n39">
+          <mxGeometry as="geometry" x="14" y="46" width="322" height="74" />
+        </mxCell>
+        <mxCell id="n42" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="720" y="400" width="350" height="175" />
+        </mxCell>
+        <mxCell id="n43" value="Documentos de venta" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n42">
+          <mxGeometry as="geometry" x="14" y="11" width="322" height="32" />
+        </mxCell>
+        <mxCell id="n44" value="Ticket 80 mm, nota A4, PDF de ventas,&#10;Excel e impresión. Generación en el&#10;navegador." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n42">
+          <mxGeometry as="geometry" x="14" y="46" width="322" height="119" />
+        </mxCell>
+        <mxCell id="n45" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="30" y="360" width="650" height="100" />
+        </mxCell>
+        <mxCell id="n46" value="Comprobantes y validaciones" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n45">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="n47" value="Lectura y revisión transaccional de la versión vigente de la imagen." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n45">
+          <mxGeometry as="geometry" x="14" y="46" width="622" height="44" />
+        </mxCell>
+        <mxCell id="n48" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n6">
+          <mxGeometry as="geometry" x="30" y="505" width="650" height="70" />
+        </mxCell>
+        <mxCell id="n49" value="firebase.ts · Firebase JS SDK modular" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n48">
+          <mxGeometry as="geometry" x="14" y="11" width="622" height="32" />
+        </mxCell>
+        <mxCell id="e50" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#087D82;labelBackgroundColor=#FFFFFF;strokeColor=#087D82;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n33" target="n36">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e51" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#087D82;labelBackgroundColor=#FFFFFF;strokeColor=#087D82;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n36" target="n45">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e52" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#087D82;labelBackgroundColor=#FFFFFF;strokeColor=#087D82;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n45" target="n48">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e53" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#087D82;labelBackgroundColor=#FFFFFF;strokeColor=#087D82;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n36" target="n39">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e54" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#087D82;labelBackgroundColor=#FFFFFF;strokeColor=#087D82;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n45" target="n42">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n55" value="3  Firebase · Identidad, autorización y datos" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;swimlane;startSize=48;horizontal=1;rounded=1;arcSize=5;collapsible=0;container=1;recursiveResize=0;fillColor=#6554A5;swimlaneFillColor=#F8F6FC;strokeColor=#6554A5;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="850" width="1500" height="390" />
+        </mxCell>
+        <mxCell id="n56" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#6554A5;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n55">
+          <mxGeometry as="geometry" x="30" y="75" width="410" height="275" />
+        </mxCell>
+        <mxCell id="n57" value="Identidad y autorización" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#6554A5;" vertex="1" parent="n56">
+          <mxGeometry as="geometry" x="14" y="11" width="382" height="32" />
+        </mxCell>
+        <mxCell id="n58" value="Firebase Authentication:&#10;sesión e ID token.&#10;&#10;firestore.rules:&#10;RBAC desde users/{uid}; role y active;&#10;propiedad, campos y transiciones." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n56">
+          <mxGeometry as="geometry" x="14" y="46" width="382" height="219" />
+        </mxCell>
+        <mxCell id="n59" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#6554A5;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n55">
+          <mxGeometry as="geometry" x="510" y="75" width="960" height="275" />
+        </mxCell>
+        <mxCell id="n60" value="Cloud Firestore · Fuente compartida de datos" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#6554A5;" vertex="1" parent="n59">
+          <mxGeometry as="geometry" x="14" y="11" width="932" height="32" />
+        </mxCell>
+        <mxCell id="n61" value="Identidad: users&#10;Carta: products, catalog_cards y promotions&#10;Inventario: recipes e ingredients&#10;Pedidos: orders; privado/comprobante y tracking/actual&#10;Operación: settings/salon, branches y deliveryTariff&#10;Historial: delivery_tariff_versions y auditoria" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=21;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n59">
+          <mxGeometry as="geometry" x="14" y="46" width="932" height="219" />
+        </mxCell>
+        <mxCell id="e62" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#6554A5;labelBackgroundColor=#FFFFFF;strokeColor=#6554A5;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n56" target="n59">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e63" value="SDK / TLS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#6554A5;labelBackgroundColor=#FFFFFF;strokeColor=#6554A5;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n16" target="n56">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="415" y="795" />
+              <mxPoint x="295" y="795" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e64" value="SDK / TLS · acceso directo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#6554A5;labelBackgroundColor=#FFFFFF;strokeColor=#6554A5;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n48" target="n56">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1595" y="815" />
+              <mxPoint x="505" y="815" />
+              <mxPoint x="505" y="905" />
+              <mxPoint x="390" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n65" value="4  Dependencias externas utilizadas" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;swimlane;startSize=48;horizontal=1;rounded=1;arcSize=5;collapsible=0;container=1;recursiveResize=0;fillColor=#087D82;swimlaneFillColor=#F3FAF8;strokeColor=#087D82;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1620" y="850" width="720" height="390" />
+        </mxCell>
+        <mxCell id="n66" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n65">
+          <mxGeometry as="geometry" x="30" y="75" width="660" height="75" />
+        </mxCell>
+        <mxCell id="n67" value="Cloudinary / CDN" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n66">
+          <mxGeometry as="geometry" x="14" y="11" width="632" height="32" />
+        </mxCell>
+        <mxCell id="n68" value="Fotos públicas y miniaturas adaptadas al catálogo." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n66">
+          <mxGeometry as="geometry" x="14" y="46" width="632" height="19" />
+        </mxCell>
+        <mxCell id="n69" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n65">
+          <mxGeometry as="geometry" x="30" y="170" width="660" height="75" />
+        </mxCell>
+        <mxCell id="n70" value="OpenStreetMap + OSRM" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n69">
+          <mxGeometry as="geometry" x="14" y="11" width="632" height="32" />
+        </mxCell>
+        <mxCell id="n71" value="Cartografía y ruta orientativa; sin garantía de tráfico o llegada." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n69">
+          <mxGeometry as="geometry" x="14" y="46" width="632" height="19" />
+        </mxCell>
+        <mxCell id="n72" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n65">
+          <mxGeometry as="geometry" x="30" y="265" width="660" height="85" />
+        </mxCell>
+        <mxCell id="n73" value="Comprobación manual del dinero" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n72">
+          <mxGeometry as="geometry" x="14" y="11" width="632" height="32" />
+        </mxCell>
+        <mxCell id="n74" value="Yape, Plin y transferencia: administración. Efectivo: mesero o repartidor." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n72">
+          <mxGeometry as="geometry" x="14" y="46" width="632" height="29" />
+        </mxCell>
+        <mxCell id="n75" value="Android: fotos, mapa y GPS · Web: fotos y revisión del abono" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=17;fontStyle=0;fontColor=#087D82;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1640" y="770" width="690" height="45" />
+        </mxCell>
+        <mxCell id="n76" value="5  OrderApi · Implementada en código, pendiente de publicar y configurar" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;swimlane;startSize=48;horizontal=1;rounded=1;arcSize=5;collapsible=0;container=1;recursiveResize=0;fillColor=#AC7215;swimlaneFillColor=#FFF9EB;strokeColor=#AC7215;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;spacingLeft=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1320" width="2280" height="210" />
+        </mxCell>
+        <mxCell id="n77" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n76">
+          <mxGeometry as="geometry" x="30" y="70" width="415" height="105" />
+        </mxCell>
+        <mxCell id="n78" value="HTTPS POST /api/orders" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#AC7215;" vertex="1" parent="n77">
+          <mxGeometry as="geometry" x="14" y="11" width="387" height="32" />
+        </mxCell>
+        <mxCell id="n79" value="create / cancel; ID token; CORS." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n77">
+          <mxGeometry as="geometry" x="14" y="46" width="387" height="49" />
+        </mxCell>
+        <mxCell id="n80" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n76">
+          <mxGeometry as="geometry" x="515" y="70" width="835" height="105" />
+        </mxCell>
+        <mxCell id="n81" value="Servicio de pedidos confiable" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#AC7215;" vertex="1" parent="n80">
+          <mxGeometry as="geometry" x="14" y="11" width="807" height="32" />
+        </mxCell>
+        <mxCell id="n82" value="Recalcula precios, tarifa y demanda. Transacción: pedido + stock; requestId idempotente." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n80">
+          <mxGeometry as="geometry" x="14" y="46" width="807" height="49" />
+        </mxCell>
+        <mxCell id="n83" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n76">
+          <mxGeometry as="geometry" x="1420" y="70" width="410" height="105" />
+        </mxCell>
+        <mxCell id="n84" value="Firebase Admin SDK" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#AC7215;" vertex="1" parent="n83">
+          <mxGeometry as="geometry" x="14" y="11" width="382" height="32" />
+        </mxCell>
+        <mxCell id="n85" value="Credencial privada; autorización propia." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n83">
+          <mxGeometry as="geometry" x="14" y="46" width="382" height="49" />
+        </mxCell>
+        <mxCell id="n86" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="n76">
+          <mxGeometry as="geometry" x="1900" y="70" width="350" height="105" />
+        </mxCell>
+        <mxCell id="n87" value="Cloud Firestore" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=22;fontStyle=1;fontColor=#AC7215;" vertex="1" parent="n86">
+          <mxGeometry as="geometry" x="14" y="11" width="322" height="32" />
+        </mxCell>
+        <mxCell id="n88" value="Escritura privilegiada y atómica." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=19;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n86">
+          <mxGeometry as="geometry" x="14" y="46" width="322" height="49" />
+        </mxCell>
+        <mxCell id="e89" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#AC7215;labelBackgroundColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n77" target="n80">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e90" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#AC7215;labelBackgroundColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n80" target="n83">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e91" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=20;html=0;fontFamily=Arial;fontSize=17;fontColor=#AC7215;labelBackgroundColor=#FFFFFF;strokeColor=#AC7215;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;startFill=1;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n83" target="n86">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n92" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#F5F8FC;strokeColor=#2763A4;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1590" width="725" height="180" />
+        </mxCell>
+        <mxCell id="n93" value="Stock en el flujo actual" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#2763A4;" vertex="1" parent="n92">
+          <mxGeometry as="geometry" x="14" y="11" width="697" height="32" />
+        </mxCell>
+        <mxCell id="n94" value="MESA Android: crea pedido y descuenta en una transacción temporal. Cliente y POS:&#10;comprueban disponibilidad; sin descuento mientras no se active OrderApi." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n92">
+          <mxGeometry as="geometry" x="14" y="46" width="697" height="124" />
+        </mxCell>
+        <mxCell id="n95" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#F5F8FC;strokeColor=#6554A5;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="835" y="1590" width="725" height="180" />
+        </mxCell>
+        <mxCell id="n96" value="Privacidad y pago" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#6554A5;" vertex="1" parent="n95">
+          <mxGeometry as="geometry" x="14" y="11" width="697" height="32" />
+        </mxCell>
+        <mxCell id="n97" value="Comprobante JPEG privado en Firestore (máximo 700 KiB). Aprobar registra&#10;PAGADO y conserva el estado operativo. La comprobación bancaria es manual." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n95">
+          <mxGeometry as="geometry" x="14" y="46" width="697" height="124" />
+        </mxCell>
+        <mxCell id="n98" value="" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;rounded=1;arcSize=9;fillColor=#F5F8FC;strokeColor=#087D82;strokeWidth=1.5;container=1;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1610" y="1590" width="730" height="180" />
+        </mxCell>
+        <mxCell id="n99" value="Configuración y alcance" style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=20;fontStyle=1;fontColor=#087D82;" vertex="1" parent="n98">
+          <mxGeometry as="geometry" x="14" y="11" width="702" height="32" />
+        </mxCell>
+        <mxCell id="n100" value="Tarifa versionada; pedidos previos conservan su importe. Sucursales: nombre y&#10;dirección visibles. Hosting, FCM y alternativa functions/ no se representan como&#10;activos." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=18;fontStyle=0;fontColor=#193B5A;" vertex="1" parent="n98">
+          <mxGeometry as="geometry" x="14" y="46" width="702" height="124" />
+        </mxCell>
+        <mxCell id="n101" value="Android discontinuo: acceso directo existente. Ámbar: componente preparado, pendiente de activar. Las conexiones SDK acceden a Firebase directamente." style="whiteSpace=wrap;html=0;fontFamily=Arial;fontColor=#193B5A;fontSize=20;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacing=0;fontSize=16;fontStyle=0;fontColor=#57718C;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="1784" width="2280" height="25" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

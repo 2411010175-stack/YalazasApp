@@ -4,9 +4,15 @@
 
 La cancelación de un pedido **pendiente** devuelve exactamente `inventoryUsage`. Si ya pasó a preparación, la cancelación administrativa no devuelve insumos consumidos. Las comandas de mesa siguen confirmando el pago al entregarse. Las ventas POS registran el pago como confirmado por administración. La carta mantiene el cálculo de disponibilidad existente.
 
+Mientras la API no está activada, el mesero conserva un ID por comanda y la app Android
+descuenta sus insumos en una transacción de Firestore junto con el pedido. Al reintentar,
+el mismo ID evita volver a descontar. Esta ruta temporal requiere publicar las reglas
+locales `firestore.rules` y no ofrece el recálculo confiable de recetas de `OrderApi`.
+El borrador del mesero se guarda localmente.
+
 ## Estado de activación
 
-El código está preparado, **pero no hay un servidor publicado**. Con `ORDER_API_URL` y `VITE_ORDER_API_URL` vacíos, Android y el panel web conservan el flujo anterior: comprueban stock, pero no lo descuentan. `firestore.rules` tampoco se ha sustituido. No publiques aún `firestore.atomic.rules`: rechaza las creaciones directas y las versiones antiguas de la app dejarían de poder registrar pedidos.
+El código está preparado, **pero no hay un servidor publicado**. Con `ORDER_API_URL` y `VITE_ORDER_API_URL` vacíos, Android descuenta stock solo en comandas de mesa, con las reglas locales nuevas; cliente y POS web comprueban stock, pero no lo descuentan. Las reglas aún deben publicarse para activar esta ruta temporal. No publiques aún `firestore.atomic.rules`: rechaza las creaciones directas y las versiones antiguas de la app dejarían de poder registrar pedidos.
 
 ## Preparar el servidor
 

@@ -1,0 +1,91 @@
+@startuml
+' Vista de procesos 4+1 expresada como flujo de actividades.
+title Yalaza's - Vista de procesos como diagrama de flujo
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF2F6
+skinparam activityBorderColor #526879
+skinparam ArrowColor #526879
+skinparam noteBackgroundColor #FFF8E7
+
+start
+:Usuario autenticado selecciona\nproductos y canal;
+
+if (Comanda MESA?) then (Sí)
+  :Mesero selecciona mesa;
+  :Guardar borrador y generar\nID estable al confirmar;
+  while (Sin conexión validada?) is (Sí)
+    :Conservar comanda local\ny mostrar Reintentar;
+    :Esperar recuperación de red\no reapertura de la pantalla;
+  endwhile (No)
+  :Consultar el mismo ID\nen el servidor;
+else (DELIVERY)
+  :Cliente configura dirección,\nsalsas y método de pago;
+endif
+
+if (Comanda ya registrada\ncon el mismo ID?) then (Sí)
+  :Recuperar confirmación\nsin segundo descuento;
+else (No)
+  :Construir SolicitudPedido\ncon ConstructorPedido;
+  :Validar sesión, artículos,\nrecetas, total y disponibilidad;
+  if (Datos y stock válidos?) then (Sí)
+    if (OrderApi activa?) then (Sí)
+      :Servidor recalcula y confirma\npedido más inventario en transacción;
+    else (No)
+      if (Servicio MESA?) then (Sí)
+        :Transacción Firestore:\ncrear pedido y descontar insumos;
+      else (DELIVERY)
+        :Registrar pedido directo\ncon comprobación de stock;
+        note right
+          Sin API, este canal aún no descuenta stock.
+        end note
+      endif
+    endif
+    if (Escritura confirmada?) then (Sí)
+    else (No)
+      :Mostrar error y conservar\nborrador e ID si corresponde;
+      stop
+    endif
+  else (No)
+    :Mostrar causa y permitir\ncorregir la solicitud;
+    stop
+  endif
+endif
+
+:Pedido PENDIENTE confirmado;\nlimpiar borrador si es MESA;
+:Listeners actualizan\ncocina y seguimiento;
+:Cocinero aplica State:\nEN_PROCESO y luego LISTO_PARA_ENTREGA;
+
+if (Entrega en MESA?) then (Sí)
+  :Mesero comprueba el dinero\ny selecciona método de pago;
+  :Confirmar PAGADO\ny ENTREGADO en transacción;
+else (DELIVERY)
+  :Repartidor toma pedido listo;\nse asigna y pasa a EN_CAMINO;
+  :Publicar ubicación GPS\ndurante la entrega;
+  if (Pago EFECTIVO?) then (Sí)
+    :Repartidor confirma\ndinero recibido;
+  else (Digital)
+    :Revisión de comprobante\npor administrador en flujo separado;
+    note right
+      La revisión de pago es independiente de la preparación.
+      La regla actual no exige APROBADO para finalizar delivery.
+      No se representa aquí una barrera de pago inexistente.
+    end note
+  endif
+  :Repartidor asignado\nconfirma ENTREGADO;
+endif
+
+:Notificar cambios por listeners;\nretirar suscripciones al salir;
+stop
+
+legend bottom
+  Alcance del flujo: MESA y DELIVERY; el retiro/POS conserva su flujo específico.
+  La espera de red representa callbacks y acciones del usuario, no bloqueo de la UI.
+  Cada transición lee el estado vigente y se autoriza con State y firestore.rules.
+  Si hay conflicto transaccional, el SDK reevalúa; un error final conserva la identidad.
+  OrderApi está preparada y sin URL activa en la configuración actual.
+  La ejecución concurrente entre dispositivos se detalla en el complemento 04d.
+endlegend
+@enduml

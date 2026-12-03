@@ -1,0 +1,87 @@
+@startuml
+' Vista de actividades UML por roles; no es BPMN 2.0 ejecutable.
+title Yalaza's - Flujo principal de salón y delivery por roles
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF2F6
+skinparam activityBorderColor #526879
+skinparam ArrowColor #526879
+skinparam noteBackgroundColor #FFF8E7
+
+|Cliente o mesero|
+start
+:Seleccionar productos y canal;
+if (Servicio en mesa?) then (Sí)
+  |Mesero|
+  :Seleccionar mesa habilitada;
+  :Completar y persistir borrador;
+  if (Red disponible?) then (Sí)
+  else (No)
+    :Conservar borrador y solicitudId;
+    :Recuperar conexión;
+    :Conciliar pedido antes de reintentar;
+  endif
+else (No)
+  |Cliente|
+  :Configurar delivery;
+  :Seleccionar método de pago;
+endif
+
+|Sistema|
+:Validar productos, receta,\nexistencias y total;
+if (Pedido válido?) then (Sí)
+  :Registrar pedido PENDIENTE;
+else (No)
+  :Mostrar causa de rechazo;
+  stop
+endif
+
+note right
+  Sin OrderApi activa:
+  MESA guarda pedido y descuenta stock en transacción.
+  Cliente y POS web solo comprueban stock.
+end note
+
+|Cocinero|
+:Iniciar preparación\nEN_PROCESO;
+:Preparar comanda;
+:Marcar LISTO_PARA_ENTREGA;
+
+if (Pedido MESA?) then (Sí)
+  |Mesero|
+  :Comprobar dinero recibido;
+  :Seleccionar método de pago;
+  :Confirmar PAGADO y ENTREGADO;
+else (No)
+    |Repartidor|
+    :Tomar pedido listo y asignarse;
+    :Cambiar a EN_CAMINO;
+    :Compartir ubicación del pedido;
+    if (Pago en efectivo?) then (Sí)
+      :Recibir y confirmar efectivo;
+    else (No)
+      |Administrador|
+      :Revisar comprobante y\ncomprobar ingreso real;
+      if (Comprobante aprobado?) then (Sí)
+        :Marcar APROBADO y PAGADO;
+      else (No)
+        :Marcar RECHAZADO y pedir otra imagen;
+      endif
+      |Repartidor|
+    endif
+    :Confirmar entrega asignada\nENTREGADO;
+endif
+
+|Sistema|
+:Publicar cambios mediante\nSnapshot Listeners;
+stop
+
+legend bottom
+  Diagrama de actividades UML con carriles.
+  Alcance: MESA y DELIVERY. Cancelación y reapertura están en el diagrama de estados.
+  La revisión digital no es una condición obligatoria de entrega en las reglas actuales.
+  Puede ocurrir antes o después de las tareas de reparto; se muestra para indicar responsable.
+endlegend
+@enduml

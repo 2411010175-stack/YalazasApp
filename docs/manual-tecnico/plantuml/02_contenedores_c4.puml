@@ -1,0 +1,60 @@
+@startuml
+' Vista 4.2. Los contenedores preparados se distinguen por color y trazo.
+!pragma layout smetana
+title Yalaza's - Vista de contenedores C4 nivel 2
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam ArrowColor #526879
+skinparam rectangleBackgroundColor #EDF2F6
+skinparam rectangleBorderColor #526879
+skinparam noteBackgroundColor #FFF8E7
+
+package "Clientes de Yalaza's" {
+  rectangle "App Android\nKotlin, XML, Fragments\n\nCliente, mesero, cocina,\nrepartidor y administrador" as android #FDE6EF
+  rectangle "Dashboard web\nReact, TypeScript y Bootstrap\n\nAdministración" as web #FDE6EF
+}
+
+package "Servicios Firebase" {
+  rectangle "Authentication\nIdentidad y sesión" as auth
+  database "Cloud Firestore\nPedidos, perfiles, catálogo,\ninsumos y configuración\n\nSecurity Rules para SDK cliente" as db
+}
+
+rectangle "Cloudinary\nFotos públicas de productos\ny miniaturas" as cloudinary
+rectangle "OpenStreetMap y OSRM\nMapa y ruta estimada" as mapas
+
+rectangle "OrderApi\nNode.js y Firebase Admin SDK\n\nPreparada sin URL activa\nCreación y cancelación atómicas" as api #FFF0D8
+rectangle "functions/index.js\nCuatro funciones callable\nde imágenes\n\nDiseño anterior inactivo" as funciones #FFF0D8
+
+android --> auth : Firebase Android SDK
+web --> auth : Firebase JS SDK modular
+android --> db : Repositorios, transacciones\ny addSnapshotListener
+web --> db : repository.ts\ny onSnapshot
+android --> cloudinary : HTTPS\npreset unsigned para productos
+web --> cloudinary : HTTPS\npreset unsigned para productos
+android --> mapas : HTTPS
+
+android ..> api : Al configurar ORDER_API_URL
+web ..> api : Al configurar VITE_ORDER_API_URL
+api ..> auth : Verifica ID token con Admin SDK
+api ..> db : Pedido y consumo en\nuna transacción de servidor
+
+note bottom of db
+  Roles actuales: users/{uid}.role y active.
+  Los comprobantes privados son Blob JPEG en Firestore.
+  No están integrados Custom Claims ni FCM.
+end note
+note bottom of api
+  Sin API: el mesero tiene descuento transaccional temporal.
+  Cliente y POS web solo comprueban existencias.
+  Admin SDK aplica su propia autorización.
+end note
+legend bottom left
+  Trazo continuo: integración del flujo actual.
+  Trazo discontinuo y tono cálido: componente preparado o inactivo.
+endlegend
+@enduml

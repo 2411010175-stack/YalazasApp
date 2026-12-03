@@ -9,6 +9,7 @@ import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.firestore.FirebaseFirestoreException
 import com.yalazas.app.repositorio.CuentaDesactivadaException
 import com.yalazas.app.repositorio.RepositorioAutenticacion
 import kotlinx.coroutines.launch
@@ -38,7 +39,7 @@ class ModeloVistaAutenticacion : ViewModel() {
         viewModelScope.launch {
             try {
                 if (repository.currentProfile == null) {
-                    repository.obtenerPerfilUsuario(user.uid)
+                    repository.obtenerPerfilUsuario(user.uid).getOrThrow()
                 }
 
                 if (repository.currentProfile?.active == false) {
@@ -51,7 +52,8 @@ class ModeloVistaAutenticacion : ViewModel() {
                     _estadoAutenticacion.value = EstadoAutenticacion.Exito(user)
                 }
             } catch (e: Exception) {
-                _estadoAutenticacion.value = EstadoAutenticacion.Error("No se pudo restaurar la sesión. Intenta iniciar sesión de nuevo.")
+                val tipo = tipoErrorPerfil(e)
+                _estadoAutenticacion.value = EstadoAutenticacion.Error(tipo.mensaje, tipo)
             }
         }
     }
@@ -72,6 +74,7 @@ class ModeloVistaAutenticacion : ViewModel() {
                 val tipo = when (error) {
                     is CuentaDesactivadaException -> TipoErrorIngreso.CUENTA_DESACTIVADA
                     is FirebaseNetworkException -> TipoErrorIngreso.SIN_CONEXION
+                    is FirebaseFirestoreException -> tipoErrorPerfil(error)
                     is FirebaseAuthException -> {
                         val clasificado = TipoErrorIngreso.desdeCodigo(error.errorCode)
                         if (clasificado != TipoErrorIngreso.GENERAL) clasificado
@@ -85,6 +88,13 @@ class ModeloVistaAutenticacion : ViewModel() {
             }
         }
     }
+
+    private fun tipoErrorPerfil(error: Exception): TipoErrorIngreso =
+        if (error is FirebaseFirestoreException && error.code in setOf(
+                FirebaseFirestoreException.Code.UNAVAILABLE,
+                FirebaseFirestoreException.Code.DEADLINE_EXCEEDED
+            )) TipoErrorIngreso.SIN_CONEXION
+        else TipoErrorIngreso.PERFIL_NO_VERIFICADO
 
     /** Evita que una alerta ya mostrada vuelva a abrirse al recrear la pantalla. */
     fun limpiarError() {

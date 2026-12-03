@@ -1,0 +1,109 @@
+GUÍA PARA EXPLICAR LAS VISTAS AMPLIADAS DE YALAZA'S
+Versión 1.0.3 - 26/11/2026
+
+La vista lógica principal utiliza el motor predeterminado de PlantUML y declara
+las clases antes de sus relaciones. Se mantiene el contenido funcional de 1.0.2.
+
+VISTA LÓGICA
+La figura principal contiene ocho bloques. Las flechas de dependencia indican
+colaboración; las herencias e implementaciones muestran contratos y especializaciones.
+Las composiciones Order-OrderItem y RecetaProducto-IngredienteReceta describen
+elementos contenidos en un objeto. Una referencia por ID no crea una clave foránea.
+
+1. Identidad y permisos
+UserProfile conserva UID, rol y active. Role reconoce CLIENTE, MESERO, COCINERO,
+REPARTIDOR y ADMIN, cuyo valor persistido normal es ADMINISTRADOR. Las reglas también
+aceptan el alias ADMIN. Authentication identifica; el perfil y las reglas autorizan.
+No hay Custom Claims de rol integrados. Ocultar una opción no concede seguridad.
+
+2. Catálogo y carrito
+Product define el plato base: precio, disponibilidad manual, categoría, foto y salsas.
+ArticuloCarrito representa la variante con cantidad, salsas y notas. RepositorioCarrito
+publica cambios con LiveData y agrupa solo variantes con iguales salsas y notas.
+Su contenido vive en memoria; es distinto del borrador persistido del mesero.
+PromocionProducto conserva una oferta separada y obtiene una copia calculada del producto.
+
+3. Decorator
+ProductoConfigurado define descripción, precio y ahorro. ProductoBase adapta Product.
+DecoradorProducto envuelve otro ProductoConfigurado. DecoradorOferta aplica el precio
+de oferta y DecoradorSalsas agrega texto y recargo. DecoradoresProducto compone la cadena.
+Cada salsa extra cuesta S/ 1. Con un producto de S/ 15 y una salsa incluida, elegir dos
+salsas produce S/ 16 por unidad; dos unidades cuestan S/ 32. Product permanece intacto.
+
+4. Builder y registro
+ConstructorPedido recibe el perfil y configura artículos, entrega, mesa, comentario y
+pago. construir produce SolicitudPedido: es la entrada al checkout, distinta de Order.
+RepositorioPedidos valida la solicitud, elige API o ruta directa y registra campos.
+Order guarda líneas OrderItem con nombre, cantidad y subtotal de la compra. Cambiar
+el catálogo posteriormente no recalcula de manera automática ese importe histórico.
+
+5. Recetas y disponibilidad
+RecetaProducto relaciona el producto con IngredienteReceta y salsas elegibles.
+IngredienteReceta referencia Insumo por ingredientId. Las unidades base son u, g y ml;
+las salsas siempre usan ml. CalculadoraInsumos comprueba receta completa, demanda y
+opciones. min(floor(stock/consumo)) estima rendimiento; además aplica el umbral de pausa.
+Un producto habilitado no se muestra si no tiene receta válida o no alcanza el stock.
+El amarillo avisa; el rojo puede pausar aunque físicamente quede alguna fracción.
+RepositorioProductos combina productos, promociones, recetas e insumos en el Flow.
+awaitClose elimina las escuchas al cancelar la recolección. La carta cliente todavía
+lee products completos: la proyección compacta está preparada, no activada en esa vista.
+
+6. Strategy y tarifa versionada
+EstrategiaTarifaEntrega declara calcular. TarifaPorDistancia usa ConfiguracionTarifaEntrega;
+TarifaRetiroEnLocal devuelve cero. La política guarda céntimos, metros y versión.
+RepositorioTarifasEntrega publica la configuración y el historial en una transacción.
+Con la política inicial, S/ 3 cubre hasta 1.5 km y cada km adicional iniciado cuesta S/ 1:
+2.1 km cuesta S/ 4 y 2.6 km cuesta S/ 5. El admin puede cambiar esos valores. Si cambia
+la versión mientras se confirma, debe revisarse el total antes de aceptar la compra.
+
+7. State y cobro separado
+EstadoPedido decide opciones por rol usando OrderStatus. Sus estados concretos son
+Pendiente, EnProceso, Listo, EnCamino, Entregado y Cancelado. Order conserva status como
+String. RepositorioEstadosPedido lee el documento vigente y aplica la política en
+transacción; firestore.rules vuelve a autorizar la operación en servidor.
+El cliente cancela solo su pedido PENDIENTE; cocina prepara y marca listo; el repartidor
+toma un listo y finaliza solo su entrega asignada; el mesero entrega MESA tras comprobar
+el dinero y seleccionar el método de pago. Administración tiene sus guardas adicionales.
+paymentStatus y paymentProofStatus son diferentes de status. RepositorioImagenes guarda
+el JPEG privado, hasta 700 KiB, en la subcolección del pedido. Solo dueño y administrador
+lo leen. Aprobar una imagen no mueve la etapa de cocina. La regla de entrega digital
+actual no exige APROBADO: no debe explicarse un bloqueo por pago previo inexistente.
+
+8. Repository Facade Singleton
+RepositorioPedidos es fachada del checkout y adaptador de persistencia. Otros repositorios
+concentran productos, estados, imágenes o tarifas. ServiciosFirebase reutiliza Auth y
+Firestore mediante objeto Kotlin e inicialización lazy. La separación es parcial: varios
+modelos conocen Firebase y algunas vistas acceden al SDK. No hay Clean Architecture
+completa ni una FabricaPanelesUsuario con Factory Method.
+
+LÍMITE CRÍTICO DEL INVENTARIO
+Sin OrderApi activa, MESA descuenta stock y registra pedido en una transacción temporal
+de Android. Cliente y POS web solo comprueban existencias. La API preparada recalcula
+y descuenta para todos los canales, pero las URL locales actuales siguen vacías.
+La ruta temporal no ofrece igual confianza frente a una cuenta de mesero modificada.
+
+RECORRIDO ORAL SUGERIDO
+Identificamos al usuario y su rol. Elige Product y configura una variante con decoradores.
+Builder construye la solicitud. La fachada valida receta, disponibilidad, total y canal
+y registra el pedido. Cocina y reparto avanzan con State. Strategy calcula la entrega;
+la revisión del pago es independiente. Los repositorios comparten ServiciosFirebase y
+Observer actualiza las pantallas al cambiar los documentos.
+
+VISTA DE PROCESOS
+04_procesos_flujo.puml usa inicio, acciones, decisiones y finales. Incluye conexión,
+ID estable, conciliación, validación, selección de API/ruta directa, cocina y entrega.
+La espera representa callbacks y acciones del usuario, no bloqueo del hilo principal.
+La concurrencia entre dispositivos y suscripciones está en el complemento 04d.
+
+VISTA FÍSICA
+05 incluye teléfono Android, equipo administrativo, servicios Firebase, Cloudinary,
+OSM/OSRM y alojamiento pendiente de OrderApi. Se retiraron el PC de desarrollo,
+los emuladores, la UI del emulador y los túneles ADB. El trazo discontinuo marca
+componentes pendientes y no equivale a un despliegue confirmado.
+
+FUENTES
+UserProfile.kt; Role.kt; Product.kt; ArticuloCarrito.kt; DecoradoresProducto.kt;
+Order.kt; OrderStatus.kt; EstadoPedido.kt; Insumo.kt; ConstructorPedido.kt;
+RepositorioPedidos.kt; RepositorioEstadosPedido.kt; RepositorioProductos.kt;
+RepositorioImagenes.kt; ServiciosFirebase.kt; EstrategiaTarifaEntrega.kt;
+RepositorioTarifasEntrega.kt; firestore.rules.

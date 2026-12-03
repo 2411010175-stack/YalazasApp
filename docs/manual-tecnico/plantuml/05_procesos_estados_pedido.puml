@@ -1,0 +1,55 @@
+@startuml
+' Complemento 4.4. Estados canónicos; pago separado de la preparación.
+!pragma layout smetana
+title Yalaza's - Ciclo de vida del pedido y patrón State
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #526879
+skinparam stateBackgroundColor #EDF2F6
+skinparam stateBorderColor #526879
+skinparam noteBackgroundColor #FFF8E7
+
+state "PENDIENTE" as pendiente #FFF0CB
+state "EN_PROCESO" as cocina #FDE6EF
+state "LISTO_PARA_ENTREGA" as listo #EEF8D8
+state "EN_CAMINO" as camino #E5F0FB
+state "ENTREGADO" as entregado #DDEFD9
+state "CANCELADO" as cancelado #F2E6E6
+
+[*] --> pendiente : Registro confirmado
+pendiente --> cocina : COCINERO inicia preparación
+cocina --> listo : COCINERO marca listo
+listo --> cocina : COCINERO reabre\nantes de recogida
+listo --> camino : REPARTIDOR recoge delivery\ny queda asignado
+camino --> entregado : REPARTIDOR asignado\nconfirma entrega
+listo --> entregado : MESERO confirma pago\ny entrega en MESA
+
+pendiente --> cancelado : CLIENTE: pedido propio no MESA\no ADMINISTRADOR
+cocina --> cancelado : ADMINISTRADOR
+listo --> cancelado : ADMINISTRADOR
+camino --> cancelado : ADMINISTRADOR
+
+entregado --> [*]
+cancelado --> [*]
+
+note right of pendiente
+  EstadoPedido.opciones y permite:
+  comportamiento disponible por rol.
+  RepositorioEstadosPedido:
+  lectura y escritura transaccionales.
+  firestore.rules: autorización en servidor.
+end note
+note bottom of listo
+  Administración también puede avanzar estados secuenciales
+  de pedidos que no son MESA, según repositorio y reglas.
+  EN_PREPARACION y LISTO son etiquetas, no claves persistidas.
+end note
+note bottom of entregado
+  paymentStatus y paymentProofStatus son estados de pago separados.
+  En efectivo el repartidor confirma el cobro de su entrega.
+  El administrador revisa comprobantes digitales manualmente.
+  La regla actual de entrega digital no exige APROBADO.
+end note
+@enduml

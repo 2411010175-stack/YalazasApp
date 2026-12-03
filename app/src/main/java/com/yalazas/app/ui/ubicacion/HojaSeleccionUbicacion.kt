@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.ubicacion
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.Manifest
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
@@ -20,7 +21,6 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.AppCompatImageView
@@ -98,11 +98,11 @@ class HojaSeleccionUbicacion : BottomSheetDialogFragment() {
         if (fineGranted || coarseGranted) {
             moverAUbicacionActual()
         } else {
-            Toast.makeText(
-                requireContext(),
+            AvisosYalazas.mostrar(
+                this@HojaSeleccionUbicacion,
                 "Permiso de ubicación no otorgado. Puedes mover el mapa manualmente.",
-                Toast.LENGTH_SHORT
-            ).show()
+                AvisosYalazas.CORTO
+            )
         }
     }
 
@@ -270,7 +270,7 @@ class HojaSeleccionUbicacion : BottomSheetDialogFragment() {
     private fun buscarDireccion(query: String) {
         val cleanQuery = query.trim()
         if (cleanQuery.isBlank()) {
-            Toast.makeText(requireContext(), "Escribe una calle, avenida o lugar para buscar", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaSeleccionUbicacion, "Escribe una calle, avenida o lugar para buscar", AvisosYalazas.CORTO)
             return
         }
 
@@ -307,13 +307,13 @@ class HojaSeleccionUbicacion : BottomSheetDialogFragment() {
             if (searchResult != null) {
                 val point = GeoPoint(searchResult.latitude, searchResult.longitude)
                 mapView?.controller?.animateTo(point, 18.0, 700L)
-                Toast.makeText(requireContext(), "📍 Ubicado: ${searchResult.featureName ?: cleanQuery}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaSeleccionUbicacion, "📍 Ubicado: ${searchResult.featureName ?: cleanQuery}", AvisosYalazas.CORTO)
             } else {
-                Toast.makeText(
-                    requireContext(),
+                AvisosYalazas.mostrar(
+                    this@HojaSeleccionUbicacion,
                     "No encontramos '$cleanQuery'. Puedes mover el mapa libremente.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    AvisosYalazas.CORTO
+                )
             }
         }
     }
@@ -321,7 +321,7 @@ class HojaSeleccionUbicacion : BottomSheetDialogFragment() {
     private fun moverAUbicacionPredefinida(lat: Double, lng: Double, name: String) {
         val point = GeoPoint(lat, lng)
         mapView?.controller?.animateTo(point, 17.5, 600L)
-        Toast.makeText(requireContext(), "Moviendo a $name 🛵", Toast.LENGTH_SHORT).show()
+        AvisosYalazas.mostrar(this@HojaSeleccionUbicacion, "Moviendo a $name 🛵", AvisosYalazas.CORTO)
     }
 
     private fun configurarMapa() {
@@ -535,7 +535,7 @@ class HojaSeleccionUbicacion : BottomSheetDialogFragment() {
                 pbGeocoding.visibility = View.GONE
                 if (location != null) {
                     mapView?.controller?.animateTo(GeoPoint(location.latitude, location.longitude), 18.0, 700L)
-                    Toast.makeText(requireContext(), "📍 Centrado en tu ubicación actual", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@HojaSeleccionUbicacion, "📍 Centrado en tu ubicación actual", AvisosYalazas.CORTO)
                 }
             }
             .addOnFailureListener {

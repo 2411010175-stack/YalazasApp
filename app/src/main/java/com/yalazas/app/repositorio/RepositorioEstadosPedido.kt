@@ -97,6 +97,26 @@ object RepositorioEstadosPedido {
             if (pedido.getString("serviceType") == "MESA" && destino != OrderStatus.CANCELADO) {
                 throw IllegalStateException("La entrega de mesa debe confirmarla un mesero con el pago.")
             }
+            val devolverInsumos = pedido.getString("serviceType") == "MESA" &&
+                anterior == OrderStatus.PENDIENTE && destino == OrderStatus.CANCELADO &&
+                pedido.getLong("inventoryVersion") == 1L && pedido.getBoolean("inventoryRestored") != true
+            val consumo = if (devolverInsumos) {
+                (pedido.get("inventoryUsage") as? Map<*, *>)?.entries?.associate { (id, cantidad) ->
+                    require(id is String && id.isNotBlank() && cantidad is Number &&
+                        cantidad.toDouble().isFinite() && cantidad.toDouble() > 0.0) {
+                        "El consumo registrado no es válido."
+                    }
+                    id to cantidad.toDouble()
+                } ?: error("La comanda no tiene consumo registrado.")
+            } else emptyMap()
+            require(consumo.size <= 15) { "La comanda tiene demasiados insumos para devolver." }
+            val saldos = consumo.map { (id, cantidad) ->
+                val ref = db.collection("ingredients").document(id)
+                val insumo = tx.get(ref)
+                val stock = insumo.getDouble("stock") ?: error("Falta el insumo $id.")
+                require(stock.isFinite() && (stock + cantidad).isFinite()) { "Saldo inválido para $id." }
+                ref to (stock + cantidad)
+            }
             val registro = AuditLog(
                 id = auditoriaRef.id,
                 usuarioAfectadoId = pedido.getString("userId").orEmpty().ifBlank { pedidoId },
@@ -105,10 +125,13 @@ object RepositorioEstadosPedido {
                 rolAnterior = anterior.key,
                 rolNuevo = destino.key
             )
-            tx.update(pedidoRef, mapOf(
+            saldos.forEach { (ref, stock) -> tx.update(ref, "stock", stock) }
+            val cambiosPedido = mutableMapOf<String, Any>(
                 "status" to destino.key,
                 "updatedAt" to System.currentTimeMillis()
-            ))
+            )
+            if (devolverInsumos) cambiosPedido["inventoryRestored"] = true
+            tx.update(pedidoRef, cambiosPedido)
             tx.set(auditoriaRef, registro)
         }.addOnSuccessListener { onResult(Result.success(Unit)) }
             .addOnFailureListener { onResult(Result.failure(it)) }
@@ -233,6 +256,7 @@ object RepositorioEstadosPedido {
         return perfil
     }
 
+    /** State evalúa el estado leído en esta transacción; las reglas repiten el control en servidor. */
     private fun exigirTransicion(pedido: DocumentSnapshot, destino: OrderStatus, rol: Role): OrderStatus {
         val actual = OrderStatus.values().firstOrNull { it.key == pedido.getString("status") }
             ?: throw IllegalStateException("El pedido no tiene un estado válido.")

@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.cart
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.graphics.Color
@@ -13,7 +14,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.core.content.ContextCompat
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -328,7 +328,7 @@ class HojaConfirmacionPedido : BottomSheetDialogFragment() {
             alCambiar = { configuracion, confirmada ->
                 if (this.view == null) return@escuchar
                 if (tarifaConfirmada && confirmada && politicaTarifa.version != configuracion.version) {
-                    Toast.makeText(requireContext(), "La tarifa cambió. Revisa el nuevo total.", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "La tarifa cambió. Revisa el nuevo total.", AvisosYalazas.LARGO)
                 }
                 politicaTarifa = configuracion
                 tarifaConfirmada = confirmada
@@ -338,7 +338,7 @@ class HojaConfirmacionPedido : BottomSheetDialogFragment() {
                 if (this.view == null) return@escuchar
                 tarifaConfirmada = false
                 recalcularTotalesYActualizarVista()
-                Toast.makeText(requireContext(), "No se pudo consultar la tarifa de reparto.", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "No se pudo consultar la tarifa de reparto.", AvisosYalazas.LARGO)
             }
         )
 
@@ -412,37 +412,37 @@ class HojaConfirmacionPedido : BottomSheetDialogFragment() {
         // Copy actions to clipboard using Facade
         btnCopyYape.setOnClickListener {
             val msg = FachadaPagos.copiarAlPortapapeles(requireContext(), "Yape Yalazas", tvYapeNumber.text.toString(), "¡Número Yape copiado al portapapeles! 📱")
-            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaConfirmacionPedido, msg, AvisosYalazas.CORTO)
         }
         btnCopyPlin.setOnClickListener {
             val msg = FachadaPagos.copiarAlPortapapeles(requireContext(), "Plin Yalazas", tvPlinNumber.text.toString(), "¡Número Plin copiado al portapapeles! 🔵")
-            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaConfirmacionPedido, msg, AvisosYalazas.CORTO)
         }
         btnCopyBcp.setOnClickListener {
             val msg = FachadaPagos.copiarAlPortapapeles(requireContext(), "BCP Yalazas", tvBcpNumber.text.toString(), "¡Número de cuenta BCP copiado! 🏦")
-            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaConfirmacionPedido, msg, AvisosYalazas.CORTO)
         }
         btnCopyInterbank.setOnClickListener {
             val msg = FachadaPagos.copiarAlPortapapeles(requireContext(), "Interbank Yalazas", tvInterbankNumber.text.toString(), "¡Número de cuenta Interbank copiado! 🏦")
-            Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@HojaConfirmacionPedido, msg, AvisosYalazas.CORTO)
         }
 
         // Construye el pedido por etapas y comprueba el total mostrado antes de registrarlo.
         btnSubmit.setOnClickListener {
             if (isDelivery && !tarifaConfirmada) {
-                Toast.makeText(requireContext(), "Espera a que se confirme la tarifa de reparto.", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "Espera a que se confirme la tarifa de reparto.", AvisosYalazas.CORTO)
                 return@setOnClickListener
             }
             val currentItems = RepositorioCarrito.items.value ?: emptyList()
             if (currentItems.isEmpty()) {
-                Toast.makeText(requireContext(), "Tu carrito está vacío", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "Tu carrito está vacío", AvisosYalazas.CORTO)
                 dismiss()
                 return@setOnClickListener
             }
 
             val profile = RepositorioAutenticacion.currentProfile
             if (profile == null) {
-                Toast.makeText(requireContext(), "Inicia sesión para realizar tu pedido", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "Inicia sesión para realizar tu pedido", AvisosYalazas.CORTO)
                 dismiss()
                 return@setOnClickListener
             }
@@ -472,23 +472,23 @@ class HojaConfirmacionPedido : BottomSheetDialogFragment() {
             // Si el carrito cambió mientras estaba abierta esta hoja, se actualiza el total
             // y se pide una nueva revisión antes de enviar el pedido.
             if (!solicitud.totalAmount.isFinite()) {
-                Toast.makeText(requireContext(), "El total del pedido no es válido.", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "El total del pedido no es válido.", AvisosYalazas.CORTO)
                 return@setOnClickListener
             }
             if (abs(solicitud.totalAmount - finalTotal) > 0.01) {
                 cartSubtotal = currentItems.sumOf { it.subtotal }
                 tvSubtotal.text = "S/ ${String.format(Locale.US, "%.2f", cartSubtotal)}"
                 recalcularTotalesYActualizarVista()
-                Toast.makeText(requireContext(), "El total cambió. Revísalo antes de enviar el pedido.", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@HojaConfirmacionPedido, "El total cambió. Revísalo antes de enviar el pedido.", AvisosYalazas.LARGO)
                 return@setOnClickListener
             }
 
             if (selectedPaymentMethod == "EFECTIVO" && solicitud.paymentAmount < solicitud.totalAmount) {
-                Toast.makeText(
-                    requireContext(),
+                AvisosYalazas.mostrar(
+                    this@HojaConfirmacionPedido,
                     "El monto en efectivo debe ser al menos el total (S/ ${String.format(Locale.US, "%.2f", solicitud.totalAmount)})",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    AvisosYalazas.CORTO
+                )
                 return@setOnClickListener
             }
 
@@ -519,11 +519,8 @@ class HojaConfirmacionPedido : BottomSheetDialogFragment() {
                     btnSubmit.isEnabled = !isDelivery || tarifaConfirmada
                     btnSubmit.text = "Enviar Pedido a Cocina 🚀"
                     pbLoading.visibility = View.GONE
-                    Toast.makeText(
-                        requireContext(),
-                        "No se pudo registrar el pedido: ${error.localizedMessage ?: "Inténtalo de nuevo"}",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    // Conserva el formulario; una falta de stock exige lectura y confirmación.
+                    AvisosYalazas.errorPedido(this@HojaConfirmacionPedido, error)
                 }
             }
         }

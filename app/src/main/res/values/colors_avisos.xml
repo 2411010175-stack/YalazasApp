@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aviso_fondo">#101411</color>
+    <color name="aviso_superficie">#1B231F</color>
+    <color name="aviso_borde">#3A4C41</color>
+    <color name="aviso_texto_secundario">#C4D0C8</color>
+    <color name="aviso_lima">#9FD600</color>
+    <color name="aviso_rosa">#F47DA5</color>
+    <color name="aviso_oro">#FFD54F</color>
+    <color name="aviso_error">#FF9198</color>
+</resources>

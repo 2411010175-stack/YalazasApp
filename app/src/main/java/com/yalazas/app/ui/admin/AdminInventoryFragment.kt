@@ -1,19 +1,19 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.firestore.ListenerRegistration
@@ -86,11 +86,11 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
 
         ingredientsListener = RepositorioInsumos.escucharInsumos(
             { insumos = it.associateBy(Insumo::id); filtrarProductos(currentSearchQuery) },
-            { if (isAdded) Toast.makeText(requireContext(), "No se pudieron cargar insumos", Toast.LENGTH_SHORT).show() }
+            { if (isAdded) AvisosYalazas.mostrar(this@AdminInventoryFragment, "No se pudieron cargar insumos", AvisosYalazas.CORTO) }
         )
         recipesListener = RepositorioInsumos.escucharRecetas(
             { recetas = it.associateBy(RecetaProducto::productId); filtrarProductos(currentSearchQuery) },
-            { if (isAdded) Toast.makeText(requireContext(), "No se pudieron cargar recetas", Toast.LENGTH_SHORT).show() }
+            { if (isAdded) AvisosYalazas.mostrar(this@AdminInventoryFragment, "No se pudieron cargar recetas", AvisosYalazas.CORTO) }
         )
 
         // 4. Búsqueda en tiempo real
@@ -120,7 +120,7 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
     private fun showNewOfferDialog() {
         val contenido = LayoutInflater.from(requireContext())
             .inflate(R.layout.dialogo_opciones_oferta, null)
-        val dialogo = MaterialAlertDialogBuilder(requireContext())
+        val dialogo = ConstructorDialogoYalazas(requireContext())
             .setView(contenido)
             .create()
         dialogo.window?.setBackgroundDrawableResource(android.R.color.transparent)
@@ -141,7 +141,7 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
     private fun showSelectProductForOfferDialog() {
         val productosBase = allProducts.filterNot { it.isOffer }
         if (productosBase.isEmpty()) {
-            Toast.makeText(requireContext(), "No hay productos registrados en la carta", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminInventoryFragment, "No hay productos registrados en la carta", AvisosYalazas.CORTO)
             return
         }
 
@@ -155,7 +155,7 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
             "${product.name} — $status"
         }.toTypedArray()
 
-        MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setTitle("Selecciona el producto para la oferta")
             .setItems(productNames) { _, which ->
                 mostrarEditorPromocion(productosBase[which])
@@ -181,7 +181,7 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
             campoEtiqueta.setText(promocionActual.offerTag)
         }
 
-        val constructor = MaterialAlertDialogBuilder(requireContext())
+        val constructor = ConstructorDialogoYalazas(requireContext())
             .setTitle("Oferta para producto existente")
             .setView(contenido)
             .setPositiveButton("Guardar oferta", null)
@@ -201,11 +201,11 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
                 RepositorioPromociones.guardar(producto, precio, campoEtiqueta.text.toString()) { resultado ->
                     if (!isAdded) return@guardar
                     resultado.onSuccess {
-                        Toast.makeText(requireContext(), "Oferta guardada sin cambiar el producto base", Toast.LENGTH_SHORT).show()
+                        AvisosYalazas.mostrar(this@AdminInventoryFragment, "Oferta guardada sin cambiar el producto base", AvisosYalazas.CORTO)
                         dialogo.dismiss()
                     }.onFailure { error ->
                         botonGuardar.isEnabled = true
-                        Toast.makeText(requireContext(), "No se pudo guardar la oferta: ${error.message}", Toast.LENGTH_LONG).show()
+                        AvisosYalazas.mostrar(this@AdminInventoryFragment, "No se pudo guardar la oferta: ${error.message}", AvisosYalazas.LARGO)
                     }
                 }
             }
@@ -216,11 +216,11 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
                     RepositorioPromociones.quitar(producto.id) { resultado ->
                         if (!isAdded) return@quitar
                         resultado.onSuccess {
-                            Toast.makeText(requireContext(), "Oferta retirada; precio regular restaurado", Toast.LENGTH_SHORT).show()
+                            AvisosYalazas.mostrar(this@AdminInventoryFragment, "Oferta retirada; precio regular restaurado", AvisosYalazas.CORTO)
                             dialogo.dismiss()
                         }.onFailure { error ->
                             botonQuitar.isEnabled = true
-                            Toast.makeText(requireContext(), "No se pudo quitar la oferta: ${error.message}", Toast.LENGTH_LONG).show()
+                            AvisosYalazas.mostrar(this@AdminInventoryFragment, "No se pudo quitar la oferta: ${error.message}", AvisosYalazas.LARGO)
                         }
                     }
                 }
@@ -235,14 +235,15 @@ class AdminInventoryFragment : Fragment(R.layout.fragment_admin_inventory) {
         productsListener?.remove()
         productsListener = db.collection("products")
             .addSnapshotListener { snapshot, error ->
+                if (this@AdminInventoryFragment.view == null) return@addSnapshotListener
                 progressBar.visibility = View.GONE
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar inventario: ${error.message}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@AdminInventoryFragment, "Error al cargar inventario: ${error.message}", AvisosYalazas.LARGO)
                     return@addSnapshotListener
                 }
 
                 if (snapshot != null) {
-                    allProducts = snapshot.toObjects(Product::class.java)
+                    allProducts = snapshot.documents.mapNotNull(Product::desdeSnapshot)
                     tvProductsCount.text = "${allProducts.size} productos"
                     filtrarProductos(currentSearchQuery)
                 }

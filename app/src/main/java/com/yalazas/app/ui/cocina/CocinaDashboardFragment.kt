@@ -12,7 +12,9 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
+import com.yalazas.app.ui.dialogos.AvisosYalazas
+import com.yalazas.app.ui.dialogos.TipoAviso
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.firestore.ListenerRegistration
 import com.yalazas.app.R
@@ -265,35 +267,17 @@ class CocinaDashboardFragment : Fragment(R.layout.fragment_cocina) {
         contenido.mensajeConfirmacionCocina.text = mensaje
         contenido.detalleConfirmacionCocina.text = detalle
         contenido.iconoConfirmacionCocina.setImageResource(icono)
-        val dialogo = MaterialAlertDialogBuilder(requireContext(), R.style.Cocina_Dialogo)
+        ConstructorDialogoYalazas(requireContext(), R.style.Cocina_Dialogo)
             .setView(contenido.root)
             .setNegativeButton("Cancelar", null)
             .setPositiveButton(textoAccion) { _, _ -> alConfirmar() }
             .show()
-        dialogo.getButton(android.content.DialogInterface.BUTTON_POSITIVE)
-            .setTextColor(ContextCompat.getColor(requireContext(), R.color.cocina_nav_active))
-        dialogo.getButton(android.content.DialogInterface.BUTTON_NEGATIVE)
-            .setTextColor(ContextCompat.getColor(requireContext(), R.color.cocina_text_secondary))
     }
 
     /** Aviso breve encima de la navegación, con un color distinto para errores. */
     private fun mostrarAviso(mensaje: String, error: Boolean = false) {
         if (_binding == null) return
-        Snackbar.make(binding.root, mensaje, Snackbar.LENGTH_LONG).apply {
-            setAnchorView(binding.navCocina)
-            setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
-            view.background = ContextCompat.getDrawable(
-                requireContext(),
-                if (error) R.drawable.bg_cocina_aviso_error else R.drawable.bg_cocina_aviso
-            )
-            (view.layoutParams as? ViewGroup.MarginLayoutParams)?.let { margenes ->
-                val espacio = (16 * resources.displayMetrics.density).toInt()
-                margenes.marginStart = espacio
-                margenes.marginEnd = espacio
-                view.layoutParams = margenes
-            }
-            show()
-        }
+        AvisosYalazas.mostrar(this, mensaje, tipo = if (error) TipoAviso.ERROR else TipoAviso.EXITO)
     }
 
     private fun sonarComanda() {

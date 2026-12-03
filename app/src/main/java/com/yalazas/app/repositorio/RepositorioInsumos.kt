@@ -1,6 +1,7 @@
 package com.yalazas.app.repositorio
 
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.SetOptions
 import com.yalazas.app.model.Insumo
@@ -13,17 +14,25 @@ object RepositorioInsumos {
     private val insumos = db.collection("ingredients")
     private val recetas = db.collection("recipes")
 
-    fun escucharInsumos(alCambiar: (List<Insumo>) -> Unit, alError: (Exception) -> Unit): ListenerRegistration =
-        insumos.addSnapshotListener { snapshot, error ->
+    fun escucharInsumos(alCambiar: (List<Insumo>) -> Unit, alError: (Exception) -> Unit,
+                       soloServidor: Boolean = false): ListenerRegistration =
+        insumos.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
             if (error != null) alError(error)
+            else if (soloServidor && snapshot != null &&
+                (snapshot.metadata.isFromCache || snapshot.metadata.hasPendingWrites()))
+                alError(IllegalStateException("No se pudieron confirmar los insumos con Firebase."))
             else if (snapshot != null) alCambiar(snapshot.documents.mapNotNull { doc ->
                 doc.toObject(Insumo::class.java)?.apply { id = doc.id }
             })
         }
 
-    fun escucharRecetas(alCambiar: (List<RecetaProducto>) -> Unit, alError: (Exception) -> Unit): ListenerRegistration =
-        recetas.addSnapshotListener { snapshot, error ->
+    fun escucharRecetas(alCambiar: (List<RecetaProducto>) -> Unit, alError: (Exception) -> Unit,
+                       soloServidor: Boolean = false): ListenerRegistration =
+        recetas.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
             if (error != null) alError(error)
+            else if (soloServidor && snapshot != null &&
+                (snapshot.metadata.isFromCache || snapshot.metadata.hasPendingWrites()))
+                alError(IllegalStateException("No se pudieron confirmar las recetas con Firebase."))
             else if (snapshot != null) alCambiar(snapshot.documents.mapNotNull { doc ->
                 doc.toObject(RecetaProducto::class.java)?.apply { productId = doc.id }
             })

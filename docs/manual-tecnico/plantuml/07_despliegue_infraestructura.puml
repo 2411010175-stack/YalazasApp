@@ -1,0 +1,75 @@
+@startuml
+' Vista 4.5. Incluye nube, destinos pendientes y prueba local en teléfono.
+!pragma layout smetana
+title Yalaza's - Vista física y despliegue
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam ArrowColor #526879
+skinparam nodeBackgroundColor #EDF2F6
+skinparam noteBackgroundColor #FFF8E7
+
+node "Teléfono Android" as telefono {
+  artifact "com.yalazas.app\nAPK o App Bundle" as app
+  artifact "Borrador local por UID\nSharedPreferences" as borrador
+  app --> borrador : Guarda y recupera
+}
+
+node "Equipo del administrador" as equipo {
+  artifact "Navegador\nReact compilado" as navegador
+}
+
+cloud "Firebase / Google Cloud" as nube {
+  node "Firebase Authentication" as auth
+  database "Cloud Firestore\nPedidos y configuración\nSecurity Rules" as db
+  node "Firebase Storage\nReglas conservadas\nNo usado para las subidas actuales" as storage #FFF0D8
+  node "Firebase Hosting\nPor configurar en firebase.json" as hosting #FFF0D8
+  node "Cloud Functions\nDiseño anterior inactivo" as functions #FFF0D8
+}
+
+cloud "Cloudinary CDN\nFotos públicas y miniaturas" as cdn
+cloud "OSM y OSRM\nMapa y ruta aproximada" as rutas
+node "Servidor HTTPS de OrderApi\nAlojamiento pendiente" as api #FFF0D8
+
+node "PC de desarrollo - solo pruebas" as pc {
+  node "Authentication Emulator\n127.0.0.1:9099" as authLocal
+  database "Firestore Emulator\n127.0.0.1:8080" as dbLocal
+  artifact "Emulator UI\n127.0.0.1:4000" as uiLocal
+}
+
+app --> auth : SDK sobre TLS
+app --> db : SDK sobre TLS
+navegador --> auth : Firebase JS SDK
+navegador --> db : Firebase JS SDK
+app --> cdn : HTTPS
+navegador --> cdn : HTTPS
+app --> rutas : HTTPS
+
+navegador ..> hosting : HTTPS al publicarlo
+app ..> api : URL de API al activarla
+navegador ..> api : URL de API al activarla
+api ..> auth : Verifica token
+api ..> db : Admin SDK con autorización propia
+
+app ..> authLocal : Debug: adb reverse 9099
+app ..> dbLocal : Debug: adb reverse 8080
+
+note bottom of pc
+  firebase.disponibilidad.json configura los emuladores.
+  -PfirebaseEmulators=true activa la APK de ensayo.
+  Release fuerza USE_FIREBASE_EMULATORS=false.
+  La prueba no certifica las reglas publicadas en la nube.
+end note
+note bottom of hosting
+  El repositorio aún no configura Hosting ni CI/CD.
+  Las Functions existentes no se invocan desde el flujo vigente.
+  FCM, Crashlytics y Performance no están integrados.
+end note
+legend bottom left
+  Trazo discontinuo: destino pendiente o alternativa de pruebas.
+  El SDK administra la conexión de tiempo real; no hay un servidor WSS propio.
+endlegend
+@enduml

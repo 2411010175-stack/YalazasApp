@@ -1,0 +1,69 @@
+MODELO 4+1 DE YALAZA'S
+Fecha: 26/11/2026
+
+CINCO VISTAS PRINCIPALES
+01_escenarios_casos_uso.puml     Vista +1: actores, casos de uso y escenarios
+02_logica_modelo_dominio.puml   Vista lógica: clases y responsabilidades
+03_desarrollo_paquetes.puml     Vista de desarrollo: módulos y dependencias
+04_procesos_flujo.puml          Vista de procesos: acciones y decisiones
+05_fisica_despliegue.puml       Vista física: dispositivos, nodos y despliegue
+
+La vista lógica describe abstracciones funcionales y objetos del dominio.
+La vista de desarrollo describe la organización estática del código.
+La vista de procesos trata concurrencia, ejecución y comunicación asíncrona.
+La vista física asigna el software a dispositivos y servicios de infraestructura.
+La vista +1 utiliza escenarios para relacionar y comprobar las otras cuatro vistas.
+
+ESCENARIOS DE TRAZABILIDAD
+S1. Cliente consulta carta, configura pedido y sigue su entrega.
+S2. Mesero pierde conexión, conserva borrador e ID y concilia al reconectar.
+S3. Cocina cambia estados y el cliente no cancela después de PENDIENTE.
+S4. Repartidor asignado comparte ubicación y confirma entrega/efectivo.
+S5. Administrador revisa evidencia privada y valida el pago digital.
+
+COMPLEMENTOS
+complementos/04a_secuencia_mesero.puml  Detalle del escenario S2
+complementos/04b_estados_pedido.puml    Comportamiento State de S3 y S4
+complementos/04c_actividades_roles.puml Flujo por roles de salón y delivery
+complementos/02a_datos_firestore.puml  Persistencia del modelo lógico
+complementos/02b_detalle_politicas_dominio.puml Clases y patrones de negocio en detalle
+complementos/02c_resumen_dominio.puml Modelo resumido para una explicación inicial
+complementos/04d_procesos_concurrencia.puml Comunicación asíncrona entre procesos
+
+complementos/04e_flujo_registro_detallado.puml Registro y decisiones en detalle
+complementos/04f_flujo_registro_manual.puml Primer tramo del flujo del manual
+complementos/04g_flujo_entrega_manual.puml Segundo tramo del flujo del manual
+complementos/05a_despliegue_resumen_manual.puml Resumen físico para impresión
+
+GUIA_EXPLICACION_VISTAS.txt desarrolla los ocho bloques de la vista lógica,
+sus relaciones y patrones y un recorrido oral sugerido.
+La vista física excluye el entorno de pruebas y los emuladores.
+
+Los complementos no crean vistas adicionales. La secuencia y la actividad
+son notación UML; la actividad por carriles no es BPMN 2.0 ejecutable.
+
+USO EN PLANTUML
+Abrir un archivo, copiar desde @startuml hasta @enduml y pegar el contenido
+en un editor PlantUML. Generar y descargar SVG o PNG. Cada archivo es independiente
+y no requiere !include remoto. La vista lógica principal usa el motor predeterminado
+de PlantUML. Los otros diagramas estructurales mantienen Smetana.
+
+COMPATIBILIDAD CON PLANTUML ONLINE
+La vista 02 declara primero todas las clases y después sus relaciones; no fuerza
+!pragma layout smetana. Se comprobó la generación local PNG/SVG y la respuesta SVG
+correcta del servidor oficial https://www.plantuml.com/plantuml/.
+Reemplazar TODO el contenido del editor por el archivo completo, desde @startuml
+hasta @enduml, sin añadir las marcas de bloque de Markdown.
+Para leer las clases con zoom se recomienda SVG. El paquete v1.0.3 incluye la
+imagen de la vista lógica en las carpetas imagenes/ como PNG y SVG.
+
+ALCANCE DEL PROYECTO
+No se agregan componentes inexistentes: roles en users/{uid}, MVVM parcial,
+sin Hilt, Custom Claims ni FCM integrados. OrderApi está preparada y sin URL
+activa en los clientes; Hosting está por configurar y Functions es un diseño
+anterior inactivo. Los diagramas marcan esas condiciones.
+
+REFERENCIA DEL MODELO
+Philippe Kruchten. Architectural Blueprints: The 4+1 View Model of Software
+Architecture. IEEE Software, 1995.
+https://arxiv.org/abs/2006.04975

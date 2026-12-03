@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingStart="24dp" android:paddingEnd="24dp"
+    android:paddingTop="24dp" android:paddingBottom="16dp">
+    <ImageView android:id="@+id/iconoCabeceraAviso"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:padding="12dp" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+        <TextView android:id="@+id/etiquetaCabeceraAviso"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/aviso_marca_yalazas" android:textSize="11sp" android:textStyle="bold"
+            android:letterSpacing="0.08" android:textColor="@color/aviso_lima" />
+        <TextView android:id="@+id/tituloCabeceraAviso"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textSize="20sp" android:textStyle="bold"
+            android:textColor="@color/white" />
+        <TextView android:id="@+id/subtituloCabeceraAviso"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textSize="13sp"
+            android:textColor="@color/aviso_texto_secundario" android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

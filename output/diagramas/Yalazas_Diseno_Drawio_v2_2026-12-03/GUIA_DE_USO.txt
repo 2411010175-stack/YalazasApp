@@ -1,0 +1,89 @@
+YALAZA’S — ARQUITECTURA Y MODELO 4+1 · DISEÑO v2
+Fecha de contraste del código: 03/12/2026.
+
+ARCHIVO PRINCIPAL
+Yalazas_Arquitectura_y_Modelo_4mas1.drawio
+Contiene ocho pestañas. Cajas, textos, clases, grupos y conexiones son objetos
+editables; no son imágenes pegadas dentro del archivo.
+
+CÓMO EDITAR EN DRAW.IO
+1. Abre https://app.diagrams.net/.
+2. Selecciona Dispositivo y abre el archivo principal.
+   Si ya estás en el editor: Archivo > Abrir desde > Dispositivo.
+3. Cambia de lámina con las pestañas inferiores.
+4. Edita textos con doble clic, mueve grupos y ajusta conectores.
+5. Guarda una copia en tu equipo.
+También están disponibles los ocho archivos individuales en drawio/.
+
+CONTENIDO Y ORDEN SUGERIDO PARA EXPLICAR
+00 Arquitectura completa: clientes, capas, Firebase, servicios y API pendiente.
+05 Vista +1: actores y escenarios; explica quién necesita cada función.
+01 Vista lógica: identidad, catálogo, pedido, inventario, tarifa, pago y datos.
+06 Patrones GoF: Decorator, Strategy, State, Builder, Facade, Singleton y Observer.
+02 Vista de desarrollo: rutas reales y dependencias de Android, web y OrderApi.
+03 Vista de procesos: registro, cocina, pago independiente y entrega por canal.
+07 Recuperación y concurrencia: borrador, ID estable, conciliación y stock.
+04 Vista física: dispositivos, servicios utilizados y alojamiento pendiente.
+
+RELACIÓN CON LAS IMÁGENES ADJUNTAS
+Imagen 1 (desarrollo): lámina 02; recursos Android fuera de java/.
+Imagen 2 (procesos): lámina 03 y ampliación 07; flujo separado por responsabilidades.
+Imagen 3 (física): lámina 04; sin una sección de entorno de pruebas.
+Imagen 4 (escenarios): lámina 05; una fila por rol y asociaciones a sus casos.
+Imagen 5 (lógica): lámina 01; conserva las 39 clases/servicios del esquema base.
+Imagen 6 (arquitectura): lámina 00; reorganiza las capas y corrige el texto ilegible.
+La ampliación State añade las seis subclases reales del pedido.
+
+USO CON LAS HERRAMIENTAS QUE SOLICITASTE
+Draw.io: herramienta utilizada para validar y exportar estas láminas (32.8.0).
+Whimsical: copia el contenido de compatibilidad/Flujo_pedido_Whimsical.mmd y
+pégalo en un tablero. Hay un segundo archivo para la recuperación de conexión.
+Su documentación indica que convierte Mermaid en objetos editables.
+Lucidchart: compatibilidad/Yalazas_Lucidchart.xml es una exportación de Draw.io.
+Importar documentos permite abrir ese formato. Según su documentación actual,
+las cuentas gratuitas pueden importar/ver y la edición importada requiere pago.
+Modelio: se incluye compatibilidad/Yalazas_Modelio_EMF_UML3.xmi, un modelo
+de intercambio UML con 45 clasificadores, atributos principales, composición,
+generalizaciones, realizaciones y dependencias. En Modelio, usa Import XMI
+sobre el paquete de destino. El XMI intercambia la estructura del modelo;
+la distribución visual se conserva en Draw.io y debe componerse en Modelio.
+El XML y sus referencias internas están verificados. La importación en Modelio
+no se ejecutó: la aplicación no está disponible en este equipo.
+Canva: las ocho imágenes de png/ están listas para añadir a la presentación.
+También se incluyen los SVG vectoriales en svg/. No se editó una cuenta de Canva.
+Android Studio: estas láminas documentan la aplicación; no cambian sus interfaces.
+
+LECTURA DE LA ARQUITECTURA ACTUAL
+Azul: Android y dominio. Verde azulado: web, entrega y servicios externos.
+Morado: identidad, permisos y datos. Ámbar: implementación preparada por activar.
+La API y el alojamiento pendiente se distinguen del flujo vigente.
+Las reglas publicadas y el despliegue no se han verificado en este trabajo.
+
+PUNTOS QUE DEBEN CONSERVARSE AL EXPONER
+- Capas y MVVM parcial; no afirmar Clean Architecture completa ni Hilt/Dagger.
+- Cinco roles de negocio; el administrador tiene Android y web.
+- Rol y cuenta activa se consultan en users/{uid}; no se usan Custom Claims.
+- MESA Android descuenta stock mediante una transacción temporal.
+- Cliente/POS solo comprueban disponibilidad con OrderApi desactivada.
+- Borrador persistido no equivale a aceptar una transacción sin conexión.
+- Aprobar el comprobante registra PAGADO, sin cambiar el estado operativo.
+- Imágenes bancarias privadas en Firestore; Cloudinary para fotos públicas.
+- Mapa OSM y ruta OSRM orientativa; no afirmar integración primaria con Google Maps.
+- Sedes solo cambian nombre/dirección visibles; no dividen inventario ni pedidos.
+- Tickets, notas y reportes se generan en el navegador; son documentos internos.
+- functions/ y Storage conservan una alternativa que no es el flujo actual de imágenes.
+
+VALIDACIÓN Y ARCHIVOS
+PNG y SVG exportados con Draw.io. Ocho láminas revisadas visualmente.
+Sin imágenes incrustadas en los modelos editables. Fuentes de código contrastadas
+con la evidencia SHA-256 de 27 archivos del proyecto.
+La validación de Mermaid comprueba su lectura por Draw.io; la importación en
+Whimsical y Lucidchart no se ejecutó en cuentas externas.
+No se modificó código de la aplicación ni se publicaron servicios.
+
+DOCUMENTACIÓN DE LOS FORMATOS (CONSULTADA PARA ESTA ENTREGA)
+Draw.io: https://www.drawio.com/docs/manual/open-diagram-file/
+Whimsical: https://whimsical.com/learn/boards/mermaid
+Lucidchart: https://help.lucid.co/hc/en-us/articles/16389149809428-Import-files-into-Lucidchart
+Modelio: https://github.com/ModelioOpenSource/Modelio/wiki/Xmi_importing
+Modelio / EMF: https://github.com/ModelioOpenSource/Modelio/wiki/Xmi_config

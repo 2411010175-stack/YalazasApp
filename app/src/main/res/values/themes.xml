@@ -6,6 +6,7 @@
         <item name="android:colorBackground">@color/yalaza_bg</item>
         <item name="colorSurface">@color/yalaza_bg</item>
         <item name="android:textColorPrimary">@color/white</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Yalazas.Dialogo</item>
     </style>
 
     <style name="Theme.Wireframe_1" parent="Base.Theme.Wireframe_1" />

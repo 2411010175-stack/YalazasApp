@@ -1,0 +1,54 @@
+@startuml
+' Modelo 4+1: la vista +1 contiene casos de uso y escenarios significativos.
+!pragma layout smetana
+title Yalaza's - Vista de escenarios y casos de uso (+1)
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam ArrowColor #526879
+skinparam usecaseBackgroundColor #EDF2F6
+skinparam usecaseBorderColor #526879
+skinparam noteBackgroundColor #FFF8E7
+
+actor Cliente as cliente
+actor Mesero as mesero
+actor Cocinero as cocinero
+actor Repartidor as repartidor
+actor "Administrador\nApp móvil y panel web" as admin
+
+rectangle "Sistema Yalaza's" {
+  usecase "Crear y seguir pedido de cliente\nS1: catálogo, compra y rastreo" as pedir
+  usecase "Cancelar pedido propio\nsolo PENDIENTE" as cancelar
+
+  usecase "Registrar comanda de mesa\nS2: mesero pierde conexión" as comanda
+
+  usecase "Preparar comanda y marcar listo\nS3: transición autorizada" as preparar
+  usecase "Recoger y entregar pedido asignado\nS4: reparto y seguimiento" as entregar
+  usecase "Confirmar pago y servir en mesa" as servir
+
+  usecase "Administrar productos, recetas,\nstock, mesas, usuarios y tarifas" as gestionar
+  usecase "Revisar comprobante y validar pago\nS5: autorización y evidencia privada" as revisar
+}
+
+cliente -- pedir
+cliente -- cancelar
+mesero -- comanda
+mesero -- servir
+cocinero -- preparar
+repartidor -- entregar
+admin -- gestionar
+admin -- revisar
+
+legend bottom
+  S1 incluye catálogo, pedido, comprobante y seguimiento del propio cliente.
+  S2 conserva borrador e ID y concilia antes de reintentar.
+  S3 verifica transiciones y evita cancelar después de PENDIENTE.
+  S4 incluye asignación, ubicación y confirmación de efectivo.
+  S5 comprueba revisión administrativa de evidencia privada.
+  Las cuatro vistas explican cómo se realizan estos escenarios.
+  Son cinco roles; el administrador utiliza Android y web.
+endlegend
+@enduml

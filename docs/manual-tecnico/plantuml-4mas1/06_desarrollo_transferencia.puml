@@ -1,0 +1,33 @@
+@startuml
+title Yalaza's - Vista de desarrollo actualizada para transferencia
+top to bottom direction
+skinparam backgroundColor white
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "Android: app/src/main/java/com/yalazas/app" {
+  rectangle "ui/ y Fragments\nDashboards, formularios y navegacion" as A_UI
+  rectangle "modelovista/ModeloVistaMenu\nui/mesero/ModeloVistaMesero" as A_VM
+  rectangle "repositorio/, model/ y utilidades/\nDatos y politicas de negocio" as A_NEGOCIO
+  A_UI --> A_VM
+  A_VM --> A_NEGOCIO
+  A_UI ..> A_NEGOCIO : accesos directos existentes
+}
+package "Panel web: AppWebAdmin/src" {
+  rectangle "App.tsx, pages/ y components/" as W_UI
+  rectangle "repository.ts\nrepositorioComprobantes.ts" as W_REPO
+  rectangle "domain.ts\ndocumentosVenta.ts\npdfVentas.ts" as W_MODELO
+  W_UI --> W_REPO
+  W_UI --> W_MODELO
+  W_REPO --> W_MODELO
+}
+package "OrderApi (preparada, por activar)" {
+  rectangle "lib/http.js\nTransporte, token y CORS" as API_HTTP
+  rectangle "lib/orderService.js\nCalculo y transaccion" as API_SERVICE
+  API_HTTP --> API_SERVICE
+}
+note bottom of A_VM
+  La organizacion por capas y MVVM es parcial.
+  ModeloVistaMesero esta en ui/mesero, no en modelovista.
+end note
+@enduml

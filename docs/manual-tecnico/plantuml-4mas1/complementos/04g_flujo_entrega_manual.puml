@@ -1,0 +1,33 @@
+@startuml
+title Yalaza's - Preparación y entrega del pedido
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #50697C
+skinparam activity {
+  BackgroundColor #EBF1F5
+  BorderColor #7890A1
+  DiamondBackgroundColor #EBF1F5
+  DiamondBorderColor #7890A1
+  FontColor #172B3A
+}
+start
+:A - Pedido confirmado\nen estado PENDIENTE;
+:Firestore notifica\na las pantallas suscritas;
+:Cocinero aplica State:\nEN_PROCESO;
+:Preparar; marcar\nLISTO_PARA_ENTREGA;
+if (Servicio MESA?) then (Sí)
+  :Mesero comprueba pago\ny selecciona el método;
+  :Confirmar PAGADO\ny ENTREGADO juntos;
+else (DELIVERY)
+  :Repartidor toma el pedido;\nEN_CAMINO y GPS activo;
+  if (Pago EFECTIVO?) then (Sí)
+    :Repartidor confirma\ndinero recibido;
+  else (Digital)
+    :Continuar entrega;\npago digital independiente;
+  endif
+  :Repartidor asignado\nconfirma ENTREGADO;
+endif
+:Pantallas reciben cambios;\nliberar escuchas al salir;
+stop
+@enduml

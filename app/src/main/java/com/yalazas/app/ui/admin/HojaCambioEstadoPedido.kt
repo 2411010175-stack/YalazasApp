@@ -14,7 +14,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.yalazas.app.R
 import com.yalazas.app.model.Order
 import com.yalazas.app.model.OrderStatus
@@ -265,15 +265,15 @@ class HojaCambioEstadoPedido : BottomSheetDialogFragment() {
 
             if (target == OrderStatus.CANCELADO) {
                 // Confirmación de seguridad al cancelar
-                MaterialAlertDialogBuilder(requireContext())
+                ConstructorDialogoYalazas(requireContext())
                     .setTitle("¿Confirmar Cancelación?")
                     .setMessage("¿Estás seguro de cancelar este pedido? Esta acción anulará la orden.")
                     .setIcon(android.R.drawable.ic_dialog_alert)
-                    .setPositiveButton("Sí, Cancelar Pedido") { _, _ ->
+                    .setPositiveButton("Cancelar pedido") { _, _ ->
                         onStatusSelected?.invoke(target.key)
                         dismiss()
                     }
-                    .setNegativeButton("No, Volver", null)
+                    .setNegativeButton("Volver", null)
                     .show()
             } else {
                 onStatusSelected?.invoke(target.key)

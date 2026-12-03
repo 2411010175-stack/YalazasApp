@@ -22,6 +22,10 @@ enum class TipoErrorIngreso(val titulo: String, val mensaje: String) {
         "Sin conexión",
         "No pudimos conectar con el servicio. Revisa tu conexión a Internet e inténtalo de nuevo."
     ),
+    PERFIL_NO_VERIFICADO(
+        "No se pudo verificar la cuenta",
+        "No pudimos consultar tu perfil y permisos. Inténtalo de nuevo o comunica el problema al administrador."
+    ),
     GENERAL(
         "No se pudo ingresar",
         "No pudimos iniciar sesión en este momento. Inténtalo de nuevo."

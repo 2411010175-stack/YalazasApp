@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.cart
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.os.Bundle
@@ -8,7 +9,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ProgressBar
-import android.widget.Toast
 import androidx.appcompat.widget.AppCompatImageButton
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -166,17 +166,17 @@ class HojaCompletarPerfil : BottomSheetDialogFragment() {
                         btnSave.isEnabled = true
                         btnSave.text = "Guardar y Continuar Pedido 🚀"
                         pbLoading.visibility = View.GONE
-                        Toast.makeText(
-                            requireContext(),
+                        AvisosYalazas.mostrar(
+                            this@HojaCompletarPerfil,
                             result.exceptionOrNull()?.localizedMessage ?: "Error al guardar tus datos",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                            AvisosYalazas.CORTO
+                        )
                     }
                 } catch (e: Exception) {
                     btnSave.isEnabled = true
                     btnSave.text = "Guardar y Continuar Pedido 🚀"
                     pbLoading.visibility = View.GONE
-                    Toast.makeText(requireContext(), "Error: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@HojaCompletarPerfil, "Error: ${e.localizedMessage}", AvisosYalazas.CORTO)
                 }
             }
         }

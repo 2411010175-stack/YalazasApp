@@ -1,5 +1,7 @@
 package com.yalazas.app.ui.tracking
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
+import com.yalazas.app.ui.dialogos.TipoAviso
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import android.os.Handler
@@ -7,13 +9,12 @@ import android.os.Looper
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.firebase.firestore.ListenerRegistration
 import com.yalazas.app.MainActivity
 import com.yalazas.app.R
@@ -57,14 +58,16 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
         pedidoParaComprobante = null
         if (uri != null && pedidoId != null && isAdded) {
             subiendoComprobante = true
-            Toast.makeText(requireContext(), "Subiendo comprobante...", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@TrackingFragment, "Subiendo comprobante...", AvisosYalazas.CORTO)
             RepositorioImagenes.subirComprobante(pedidoId, requireContext().contentResolver, uri) { resultado ->
                 subiendoComprobante = false
                 if (!isAdded || view == null) return@subirComprobante
                 resultado.onSuccess {
-                    Toast.makeText(requireContext(), "Comprobante enviado a administración", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@TrackingFragment,
+                        "Administración revisará tu comprobante. Puedes consultar el resultado en el estado de tu pedido.",
+                        tipo = TipoAviso.EXITO, titulo = "Comprobante enviado")
                 }.onFailure { error ->
-                    Toast.makeText(requireContext(), error.localizedMessage ?: "No se pudo subir el comprobante", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@TrackingFragment, error.localizedMessage ?: "No se pudo subir el comprobante", AvisosYalazas.LARGO)
                 }
             }
         }
@@ -90,7 +93,7 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
             },
             onUploadProofClick = { order ->
                 if (subiendoComprobante) {
-                    Toast.makeText(requireContext(), "Espera a que termine la subida actual", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@TrackingFragment, "Espera a que termine la subida actual", AvisosYalazas.CORTO)
                 } else {
                     pedidoParaComprobante = order.id
                     elegirComprobante.launch("image/*")
@@ -146,7 +149,7 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
                 progressBar.visibility = View.GONE
 
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar pedidos: ${error.message}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@TrackingFragment, "Error al cargar pedidos: ${error.message}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 
@@ -218,7 +221,7 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
     private fun confirmarCancelacionCliente(order: Order) {
         // REGLA DE NEGOCIO: Validar nuevamente que el pedido esté en PENDIENTE
         if (!OrderStatus.puedeCancelarCliente(order.status)) {
-            MaterialAlertDialogBuilder(requireContext())
+            ConstructorDialogoYalazas(requireContext())
                 .setTitle("Cancelación no disponible")
                 .setMessage("Tu pedido ya ingresó a preparación en cocina o se encuentra en camino, por lo que no es posible cancelarlo.")
                 .setIcon(android.R.drawable.ic_dialog_info)
@@ -227,14 +230,14 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
             return
         }
 
-        MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setTitle("¿Cancelar este pedido?")
             .setMessage("¿Estás seguro de cancelar tu orden? Una vez cancelada no se procesará en cocina ni se enviará.")
             .setIcon(android.R.drawable.ic_dialog_alert)
-            .setPositiveButton("Sí, Cancelar Pedido") { _, _ ->
+            .setPositiveButton("Cancelar pedido") { _, _ ->
                 cancelarPedido(order)
             }
-            .setNegativeButton("No, Mantener Pedido", null)
+            .setNegativeButton("Mantener pedido", null)
             .show()
     }
 
@@ -245,9 +248,9 @@ class TrackingFragment : Fragment(R.layout.fragment_tracking) {
             if (!isAdded || view == null) return@cancelarPedidoPropio
             progressBar.visibility = View.GONE
             result.onSuccess {
-                Toast.makeText(requireContext(), "Tu pedido ha sido cancelado", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@TrackingFragment, "Tu pedido ha sido cancelado", AvisosYalazas.LARGO)
             }.onFailure { error ->
-                Toast.makeText(requireContext(), "Error al cancelar pedido: ${error.message}", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@TrackingFragment, "Error al cancelar pedido: ${error.message}", AvisosYalazas.CORTO)
             }
         }
     }

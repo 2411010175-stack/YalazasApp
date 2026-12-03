@@ -16,7 +16,7 @@
         <item name="iconTint">@color/cocina_nav_colors</item>
     </style>
 
-    <style name="Cocina.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+    <style name="Cocina.Dialogo" parent="ThemeOverlay.Yalazas.Dialogo">
         <item name="colorSurface">@color/cocina_surface</item>
         <item name="colorPrimary">@color/cocina_nav_active</item>
     </style>

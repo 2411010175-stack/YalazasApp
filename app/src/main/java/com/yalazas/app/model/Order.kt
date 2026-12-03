@@ -37,7 +37,11 @@ data class Order(
     val waiterId: String = "",
     val waiterName: String = "",
     val paymentVerifiedBy: String = "",
-    val paymentVerifiedAt: Timestamp? = null
+    val paymentVerifiedAt: Timestamp? = null,
+    /** Consumo registrado al crear el pedido; permite devolverlo una sola vez si se anula antes de cocinar. */
+    val inventoryVersion: Int = 0,
+    val inventoryUsage: Map<String, Double> = emptyMap(),
+    val inventoryRestored: Boolean = false
 )
 
 /** Artículo del pedido que también se puede enviar entre pantallas mediante Parcelable. */

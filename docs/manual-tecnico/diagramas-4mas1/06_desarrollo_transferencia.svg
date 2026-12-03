@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="1100" viewBox="0 0 2880 1100">
+<rect width="2880" height="1100" fill="white"/>
+<text x="70" y="69.3" text-anchor="start" font-family="Arial" font-size="58" font-weight="bold" fill="#34495e">Android</text>
+<text x="1550" y="69.3" text-anchor="start" font-family="Arial" font-size="58" font-weight="bold" fill="#34495e">Panel web</text>
+<rect x="70" y="120" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="695" y="199.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">ui/ y Fragments</text>
+<text x="695" y="252.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">Dashboards, formularios y navegación</text>
+<rect x="70" y="395" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="695" y="474.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">modelovista/ModeloVistaMenu</text>
+<text x="695" y="527.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">ui/mesero/ModeloVistaMesero</text>
+<rect x="70" y="670" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="695" y="749.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">repositorio/, model/ y utilidades/</text>
+<text x="695" y="802.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">Datos, State, Builder, Strategy y Decorator</text>
+<rect x="1550" y="120" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="2175" y="199.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">App.tsx, pages/ y components/</text>
+<text x="2175" y="252.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">Pantallas, navegación y documentos</text>
+<rect x="1550" y="395" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="2175" y="474.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">repository.ts y repositorioComprobantes.ts</text>
+<text x="2175" y="527.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">Operaciones y escuchas de Firestore</text>
+<rect x="1550" y="670" width="1250" height="190" fill="#edf3fb" stroke="#71849a" stroke-width="3"/>
+<text x="2175" y="749.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="bold" fill="#34495e">domain.ts, documentosVenta.ts, pdfVentas.ts</text>
+<text x="2175" y="802.4" text-anchor="middle" font-family="Arial" font-size="44" font-weight="normal" fill="#34495e">Modelos, cálculos y generación de archivos</text>
+<path d="M695,310 v75" stroke="#3475bc" stroke-width="4"/><path d="M685,372 L705,372 L695,390 Z" fill="#3475bc"/>
+<path d="M695,585 v75" stroke="#3475bc" stroke-width="4"/><path d="M685,647 L705,647 L695,665 Z" fill="#3475bc"/>
+<path d="M2175,310 v75" stroke="#3475bc" stroke-width="4"/><path d="M2165,372 L2185,372 L2175,390 Z" fill="#3475bc"/>
+<path d="M2175,585 v75" stroke="#3475bc" stroke-width="4"/><path d="M2165,647 L2185,647 L2175,665 Z" fill="#3475bc"/>
+<text x="70" y="962.3" text-anchor="start" font-family="Arial" font-size="38" font-weight="normal" fill="#34495e">MVVM parcial: hay accesos directos desde UI. OrderApi separa lib/http.js y lib/orderService.js.</text>
+<text x="70" y="1022.3" text-anchor="start" font-family="Arial" font-size="38" font-weight="normal" fill="#34495e">Las rutas Android parten de app/src/main/java/com/yalazas/app/.</text>
+</svg>

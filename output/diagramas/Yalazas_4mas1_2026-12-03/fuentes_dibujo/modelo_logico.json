@@ -1,0 +1,95 @@
+[
+  {
+    "bloque": "A",
+    "titulo": "Identidad y autorización",
+    "clases": [
+      "UserProfile",
+      "Role"
+    ]
+  },
+  {
+    "bloque": "B",
+    "titulo": "Catálogo y variantes del carrito",
+    "clases": [
+      "Product",
+      "TarjetaCatalogo",
+      "ArticuloCarrito",
+      "PromocionProducto",
+      "RepositorioCarrito"
+    ]
+  },
+  {
+    "bloque": "C",
+    "titulo": "Complementos y promociones",
+    "clases": [
+      "ProductoConfigurado",
+      "DecoradorProducto",
+      "ProductoBase",
+      "DecoradorOferta",
+      "DecoradorSalsas",
+      "DecoradoresProducto"
+    ]
+  },
+  {
+    "bloque": "D",
+    "titulo": "Construcción y registro del pedido",
+    "clases": [
+      "ConstructorPedido",
+      "SolicitudPedido",
+      "Order",
+      "OrderItem",
+      "RepositorioPedidos"
+    ]
+  },
+  {
+    "bloque": "E",
+    "titulo": "Receta, insumos y disponibilidad",
+    "clases": [
+      "Insumo",
+      "RecetaProducto",
+      "IngredienteReceta",
+      "CalculadoraInsumos",
+      "RepositorioProductos"
+    ]
+  },
+  {
+    "bloque": "F",
+    "titulo": "Entrega y tarifa versionada",
+    "clases": [
+      "EstrategiaTarifaEntrega",
+      "ConfiguracionTarifaEntrega",
+      "TarifaPorDistancia",
+      "TarifaRetiroEnLocal",
+      "RepositorioTarifasEntrega"
+    ]
+  },
+  {
+    "bloque": "G",
+    "titulo": "Ciclo de vida del pedido",
+    "clases": [
+      "EstadoPedido",
+      "OrderStatus",
+      "RepositorioEstadosPedido"
+    ]
+  },
+  {
+    "bloque": "H",
+    "titulo": "Pago privado y seguimiento",
+    "clases": [
+      "RepositorioImagenes",
+      "UbicacionRepartidor",
+      "RepositorioUbicacionRepartidor",
+      "RepositorioRutaEstimada"
+    ]
+  },
+  {
+    "bloque": "I",
+    "titulo": "Repositorios e infraestructura compartida",
+    "clases": [
+      "ServiciosFirebase",
+      "RepositorioMesas",
+      "RepositorioSucursales",
+      "RepositorioPromociones"
+    ]
+  }
+]

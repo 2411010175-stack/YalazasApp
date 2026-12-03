@@ -9,7 +9,9 @@ const {
 } = require('@firebase/rules-unit-testing');
 const {
   collection,
+  documentId,
   Bytes,
+  increment,
   deleteDoc,
   doc,
   getDoc,
@@ -95,32 +97,129 @@ test('permisos de perfiles, productos, promociones y pedidos', async () => {
     const blocked = env.authenticatedContext('blocked').firestore();
     const anonymous = env.unauthenticatedContext().firestore();
 
+    const sucursales = doc(admin, 'settings', 'branches');
+    await assertFails(setDoc(doc(customer, 'settings', 'branches'), {
+      branches: [{ id: 'falsa', name: 'Falsa', address: 'Calle 1' }], activeId: 'falsa', updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(setDoc(sucursales, {
+      branches: [{ id: 'san-antonio', name: 'San Antonio', address: 'Av. Principal 1' }],
+      activeId: 'san-antonio', updatedAt: serverTimestamp()
+    }));
+    await assertSucceeds(getDoc(sucursales));
+    await assertFails(getDoc(doc(customer, 'settings', 'branches')));
+
     await assertSucceeds(getDoc(doc(anonymous, 'products', 'p1')));
     await assertFails(setDoc(doc(customer, 'products', 'p2'), { name: 'Falso' }));
     await assertSucceeds(setDoc(doc(admin, 'products', 'p2'), { name: 'Oferta' }));
     await assertFails(setDoc(doc(customer, 'catalog_cards', 'p2'), { name: 'Falso' }));
     await assertSucceeds(setDoc(doc(admin, 'catalog_cards', 'p2'), { name: 'Oferta' }));
     await assertSucceeds(getDoc(doc(anonymous, 'catalog_cards', 'p2')));
+    await assertSucceeds(updateDoc(doc(admin, 'products', 'p2'), {
+      isAvailable: false, available: false
+    }));
+    await assertSucceeds(updateDoc(doc(admin, 'catalog_cards', 'p2'), {
+      isAvailable: false, available: false
+    }));
+    await assertSucceeds(getDocs(query(collection(customer, 'products'), where('isAvailable', '==', false))));
+    await assertSucceeds(getDocs(query(collection(customer, 'products'), where('available', '==', false))));
+    assert.equal((await getDoc(doc(customer, 'catalog_cards', 'p2'))).data().isAvailable, false);
 
     // Solo administración cambia las mesas; el mesero conserva las cinco iniciales hasta configurarlas.
     const salon = (db) => doc(db, 'settings', 'salon');
+    const insumoMesa = (db) => doc(db, 'ingredients', 'mesa_stock');
+    await assertSucceeds(setDoc(insumoMesa(admin), {
+      id: 'mesa_stock', name: 'Alitas', unit: 'u', stock: 100,
+      lowThreshold: 20, pauseThreshold: 5
+    }));
     const comanda = (numero) => ({
       ...order('waiter', false), serviceType: 'MESA', tableNumber: numero,
       paymentMethod: 'POR_DEFINIR', paymentAmount: 0, paymentChange: 0,
-      waiterId: 'waiter', waiterName: 'Mesero', paymentVerifiedBy: ''
+      waiterId: 'waiter', waiterName: 'Mesero', paymentVerifiedBy: '',
+      inventoryVersion: 1, inventoryUsage: { mesa_stock: 5 }, inventoryRestored: false
     });
+    const crearComanda = (id, numero) => {
+      const lote = writeBatch(waiter);
+      lote.set(doc(waiter, 'orders', id), comanda(numero));
+      lote.update(insumoMesa(waiter), { stock: increment(-5), lastConsumedOrderId: id });
+      return lote.commit();
+    };
+    const mesaInicial = '11111111111111111111111111111111';
+    const mesaInexistente = '22222222222222222222222222222222';
+    const mesaRetirada = '33333333333333333333333333333333';
+    const mesaNueva = '44444444444444444444444444444444';
+    const soloPedido = '55555555555555555555555555555555';
+    const soloStock = '66666666666666666666666666666666';
     await assertSucceeds(getDoc(salon(waiter)));
     await assertFails(getDoc(salon(customer)));
-    await assertSucceeds(setDoc(doc(waiter, 'orders', 'mesa-inicial'), comanda(1)));
-    await assertFails(setDoc(doc(waiter, 'orders', 'mesa-inexistente'), comanda(6)));
+    await assertFails(setDoc(doc(waiter, 'orders', soloPedido), comanda(1)));
+    await assertFails(updateDoc(insumoMesa(waiter), { stock: 95, lastConsumedOrderId: soloStock }));
+    await assertSucceeds(crearComanda(mesaInicial, 1));
+    assert.equal((await getDoc(insumoMesa(admin))).data().stock, 95);
+    await assertFails(crearComanda(mesaInicial, 1));
+    assert.equal((await getDoc(insumoMesa(admin))).data().stock, 95);
+    await assertSucceeds(getDocs(query(collection(waiter, 'orders'),
+      where('serviceType', '==', 'MESA'), where(documentId(), '==', mesaInicial))));
+    const ausente = await assertSucceeds(getDoc(doc(waiter, 'orders', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')));
+    assert.equal(ausente.exists(), false);
+    await assertFails(getDoc(doc(customer, 'orders', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')));
+    await assertFails(getDoc(doc(waiter, 'orders', 'pickup')));
+    await assertFails(setDoc(doc(waiter, 'orders', mesaInicial), comanda(1)));
+    await assertFails(crearComanda(mesaInexistente, 6));
     await assertSucceeds(setDoc(salon(admin), {
       tableNumbers: [1, 2, 6], updatedAt: serverTimestamp()
     }));
     await assertFails(updateDoc(salon(waiter), { tableNumbers: [1, 2, 3] }));
     await assertFails(updateDoc(salon(customer), { tableNumbers: [1, 2, 3] }));
     await assertSucceeds(getDoc(salon(waiter)));
-    await assertFails(setDoc(doc(waiter, 'orders', 'mesa-retirada'), comanda(3)));
-    await assertSucceeds(setDoc(doc(waiter, 'orders', 'mesa-nueva'), comanda(6)));
+    await assertFails(crearComanda(mesaRetirada, 3));
+    await assertSucceeds(crearComanda(mesaNueva, 6));
+    assert.equal((await getDoc(insumoMesa(admin))).data().stock, 90);
+    await assertFails(updateDoc(doc(admin, 'orders', mesaInicial), {
+      status: 'CANCELADO', updatedAt: Date.now()
+    }));
+    await assertSucceeds(runTransaction(admin, async tx => {
+      const pedido = doc(admin, 'orders', mesaInicial);
+      const insumo = insumoMesa(admin);
+      const actual = await tx.get(insumo);
+      tx.update(insumo, { stock: actual.data().stock + 5 });
+      tx.update(pedido, { status: 'CANCELADO', updatedAt: Date.now(), inventoryRestored: true });
+    }));
+    assert.equal((await getDoc(insumoMesa(admin))).data().stock, 95);
+    assert.equal((await getDoc(doc(admin, 'orders', mesaInicial))).data().inventoryRestored, true);
+    const concurrente = doc(admin, 'ingredients', 'mesa_concurrente');
+    await assertSucceeds(setDoc(concurrente, {
+      id: 'mesa_concurrente', name: 'Últimas alitas', unit: 'u', stock: 6,
+      lowThreshold: 5, pauseThreshold: 1
+    }));
+    const competir = (id) => runTransaction(waiter, async tx => {
+      const pedido = doc(waiter, 'orders', id);
+      const insumo = doc(waiter, 'ingredients', 'mesa_concurrente');
+      const anterior = await tx.get(pedido);
+      const actual = await tx.get(insumo);
+      if (anterior.exists() || actual.data().stock < 5) throw new Error('Stock agotado');
+      tx.update(insumo, { stock: actual.data().stock - 5, lastConsumedOrderId: id });
+      tx.set(pedido, { ...comanda(1), inventoryUsage: { mesa_concurrente: 5 } });
+    });
+    const competencia = await Promise.allSettled([
+      competir('77777777777777777777777777777777'),
+      competir('88888888888888888888888888888888')
+    ]);
+    assert.equal(competencia.filter(x => x.status === 'fulfilled').length, 1);
+    assert.equal((await getDoc(concurrente)).data().stock, 1);
+    const fraccion = doc(admin, 'ingredients', 'mesa_fraccion');
+    await assertSucceeds(setDoc(fraccion, {
+      id: 'mesa_fraccion', name: 'Salsa', unit: 'ml', stock: 1,
+      lowThreshold: 0.5, pauseThreshold: 0
+    }));
+    const loteFraccion = writeBatch(waiter);
+    loteFraccion.set(doc(waiter, 'orders', '99999999999999999999999999999999'), {
+      ...comanda(1), inventoryUsage: { mesa_fraccion: 0.3 }
+    });
+    loteFraccion.update(doc(waiter, 'ingredients', 'mesa_fraccion'), {
+      stock: 0.7, lastConsumedOrderId: '99999999999999999999999999999999'
+    });
+    await assertSucceeds(loteFraccion.commit());
+    assert.ok(Math.abs((await getDoc(fraccion)).data().stock - 0.7) < 0.000001);
     await assertFails(deleteDoc(salon(admin)));
 
     const promocion = { productId: 'p1', offerPrice: 17, offerTag: 'Oferta del día', active: true };

@@ -38,7 +38,7 @@ function computeCart(lines, products, recipes, stocks, promotions) {
   for (const line of lines) {
     const product = products.get(line.productId);
     const recipe = recipes.get(line.productId);
-    if (!product || product.isAvailable !== true || !validRecipe(recipe, product, stocks)) {
+    if (!product || product.isAvailable === false || product.available === false || !validRecipe(recipe, product, stocks)) {
       fail(409, 'Un producto ya no tiene receta o está pausado. Actualiza el pedido.');
     }
     if (!Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 50) fail(400, 'Cantidad inválida.');
@@ -147,6 +147,8 @@ function createOrderService(db, firestore) {
     const recipeRefs = uniqueIds.map(id => db.collection('recipes').doc(id));
     const promoRefs = uniqueIds.map(id => db.collection('promotions').doc(id));
     return db.runTransaction(async tx => {
+      // El ID es la clave de idempotencia: si la respuesta anterior se perdió,
+      // devolver el pedido existente evita descontar los insumos dos veces.
       const [existing, profile, salon, tariffDoc] = await Promise.all([
         tx.get(orderRef), tx.get(profileRef), tx.get(db.collection('settings').doc('salon')),
         tx.get(db.collection('settings').doc('deliveryTariff'))]);
@@ -205,6 +207,8 @@ function createOrderService(db, firestore) {
         inventoryVersion: 1, inventoryUsage: usageObject, inventoryRestored: false,
       };
       for (const [id, amount] of usage) {
+        // Estas escrituras y tx.create(orderRef, order) pertenecen a la misma
+        // transacción: un conflicto de stock obliga a releer y decidir de nuevo.
         tx.update(db.collection('ingredients').doc(id), {stock: Math.max(0, stocks.get(id).stock - amount)});
       }
       tx.create(orderRef, order);

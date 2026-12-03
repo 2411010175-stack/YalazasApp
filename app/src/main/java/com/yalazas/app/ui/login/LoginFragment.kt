@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.yalazas.app.R
 import com.yalazas.app.databinding.FragmentLoginBinding
 import com.yalazas.app.modelovista.EstadoAutenticacion
@@ -138,7 +138,7 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
         contenido.findViewById<TextView>(R.id.tvTituloErrorIngreso).text = tipo.titulo
         contenido.findViewById<TextView>(R.id.tvMensajeErrorIngreso).text = error.message
 
-        val dialogo = MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setView(contenido)
             .setPositiveButton(
                 if (tipo == TipoErrorIngreso.CREDENCIALES) "Intentar de nuevo" else "Entendido"
@@ -149,9 +149,6 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                 }
             }
             .show()
-        dialogo.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(
-            ContextCompat.getColor(requireContext(), R.color.yalaza_pink)
-        )
     }
 
     private fun navigateBasedOnRole() {

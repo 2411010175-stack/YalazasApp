@@ -1,0 +1,83 @@
+@startuml
+' Fuente independiente; UTF-8 y sin includes remotos.
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam titleFontSize 24
+skinparam titleFontColor #173A5E
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #526B83
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam packageBackgroundColor #F6F8FB
+skinparam packageBorderColor #A0AFC0
+skinparam componentBackgroundColor #EDF3FA
+skinparam componentBorderColor #526B83
+skinparam rectangleBackgroundColor #EDF3FA
+skinparam rectangleBorderColor #526B83
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #526B83
+skinparam noteBackgroundColor #FFF8E9
+skinparam noteBorderColor #B89B60
+skinparam noteFontSize 14
+skinparam legendFontSize 14
+skinparam legendBackgroundColor #F6F8FB
+skinparam legendBorderColor #BCC8D4
+skinparam footerFontSize 12
+skinparam footerFontColor #65768A
+footer Yalaza's - código local revisado el 03/12/2026. Un componente preparado no acredita despliegue.
+
+title Yalaza’s - Vista +1: escenarios y casos de uso
+left to right direction
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor #F1F5FA
+skinparam usecaseBorderColor #526B83
+
+actor Cliente as C
+actor Mesero as M
+actor Cocinero as K
+actor Repartidor as R
+actor "Administrador\nAndroid y panel web" as A
+
+rectangle "Sistema Integral de Pedidos y Delivery Yalaza’s" {
+  usecase "S1. Consultar carta disponible\ny configurar productos y salsas" as U1
+  usecase "Confirmar pedido y consultar\nestado, repartidor y mapa" as U2
+  usecase "Cancelar pedido propio\nsolo si está PENDIENTE" as U3
+  usecase "Subir comprobante privado\ny reenviarlo tras rechazo" as U4
+  usecase "S2. Tomar comanda por mesa,\npersistir borrador e ID y conciliar" as U5
+  usecase "Comprobar pago, elegir método\ny servir pedido MESA listo" as U6
+  usecase "S3. Preparar comanda: pasar a\nEN_PROCESO y LISTO_PARA_ENTREGA" as U7
+  usecase "S4. Recoger, asignarse entrega,\ncompartir ubicación y entregar" as U8
+  usecase "Confirmar dinero recibido\ncuando el delivery es EFECTIVO" as U9
+  usecase "S5. Ver imagen bancaria privada\ny aprobar o solicitar otra" as U10
+  usecase "Administrar catálogo, promociones,\nrecetas, insumos y usuarios" as U11
+  usecase "Gestionar mesas, sede visible\ny tarifa versionada de reparto" as U12
+  usecase "Venta directa POS, ventas y filtros;\nticket, nota, PDF y Excel" as U13
+}
+C -- U1
+C -- U2
+C -- U3
+C -- U4
+M -- U5
+M -- U6
+K -- U7
+R -- U8
+R -- U9
+A -- U10
+A -- U11
+A -- U12
+A -- U13
+
+legend bottom
+  **S1:** carta compacta + disponibilidad + Builder/Decorator/Strategy + pedido + rastreo.
+  **S2:** borrador por UID + requestId estable + consulta remota + reintento sin duplicar.
+  **S3:** State + lectura transaccional + RBAC y transiciones en Firestore Rules.
+  **S4:** asignación + tracking/actual + mapa OSM y ruta OSRM orientativa.
+  **S5:** JPEG privado + revisión administrativa transaccional; la comprobación bancaria es manual.
+  Cinco roles de negocio. Android y web son dos canales del administrador.
+endlegend
+@enduml

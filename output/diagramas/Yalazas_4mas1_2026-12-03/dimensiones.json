@@ -1,0 +1,38 @@
+[
+  {
+    "archivo": "01_vista_escenarios.png",
+    "width": 989,
+    "height": 2331,
+    "bytes": 199729
+  },
+  {
+    "archivo": "02_vista_logica.png",
+    "width": 4200,
+    "height": 3700,
+    "bytes": 586253
+  },
+  {
+    "archivo": "03_vista_desarrollo.png",
+    "width": 4968,
+    "height": 1646,
+    "bytes": 638417
+  },
+  {
+    "archivo": "04_vista_procesos.png",
+    "width": 3036,
+    "height": 3893,
+    "bytes": 742659
+  },
+  {
+    "archivo": "05_vista_fisica.png",
+    "width": 3575,
+    "height": 2078,
+    "bytes": 527719
+  },
+  {
+    "archivo": "06_arquitectura_completa.png",
+    "width": 5861,
+    "height": 3341,
+    "bytes": 1263249
+  }
+]

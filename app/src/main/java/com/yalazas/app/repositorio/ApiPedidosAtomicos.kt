@@ -70,17 +70,21 @@ object ApiPedidosAtomicos {
         val clave = bytes.joinToString("") { "%02x".format(it) }
         val preferencias = FirebaseApp.getInstance().applicationContext
             .getSharedPreferences("solicitudes_pedido_pendientes", Context.MODE_PRIVATE)
-        val identificador = preferencias.getString(clave, null) ?:
-            UUID.randomUUID().toString().replace("-", "").also {
-            if (!preferencias.edit().putString(clave, it).commit()) {
-                terminado(Result.failure(IllegalStateException("No se pudo guardar la solicitud para reintentar.")))
-                return
-            }
+        // La comanda del mesero trae su ID persistido; los demás pedidos recuperan
+        // uno asociado a la huella del contenido hasta recibir confirmación.
+        val identificador = solicitud.requestId.ifBlank {
+            preferencias.getString(clave, null) ?:
+                UUID.randomUUID().toString().replace("-", "").also {
+                    if (!preferencias.edit().putString(clave, it).commit()) {
+                        terminado(Result.failure(IllegalStateException("No se pudo guardar la solicitud para reintentar.")))
+                        return
+                    }
+                }
         }
         payload.put("requestId", identificador)
         enviar(JSONObject().put("action", "create").put("order", payload)) { resultado ->
             resultado.onSuccess {
-                preferencias.edit().remove(clave).apply()
+                if (solicitud.requestId.isBlank()) preferencias.edit().remove(clave).apply()
                 terminado(Result.success(it.getString("id")))
             }.onFailure { terminado(Result.failure(it)) }
         }

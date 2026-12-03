@@ -1,0 +1,66 @@
+[
+  {
+    "indice": 1,
+    "archivo": "00_arquitectura_completa",
+    "ancho": 2400,
+    "alto": 1860,
+    "elementos": 103,
+    "textos": 53
+  },
+  {
+    "indice": 2,
+    "archivo": "01_vista_logica",
+    "ancho": 3150,
+    "alto": 2660,
+    "elementos": 240,
+    "textos": 131
+  },
+  {
+    "indice": 3,
+    "archivo": "02_vista_desarrollo",
+    "ancho": 2400,
+    "alto": 1760,
+    "elementos": 71,
+    "textos": 36
+  },
+  {
+    "indice": 4,
+    "archivo": "03_vista_procesos",
+    "ancho": 2400,
+    "alto": 2070,
+    "elementos": 55,
+    "textos": 13
+  },
+  {
+    "indice": 5,
+    "archivo": "04_vista_fisica",
+    "ancho": 2400,
+    "alto": 1680,
+    "elementos": 58,
+    "textos": 31
+  },
+  {
+    "indice": 6,
+    "archivo": "05_vista_escenarios",
+    "ancho": 2400,
+    "alto": 1570,
+    "elementos": 65,
+    "textos": 15
+  },
+  {
+    "indice": 7,
+    "archivo": "06_patrones_gof",
+    "ancho": 2400,
+    "alto": 1940,
+    "elementos": 122,
+    "textos": 53
+  },
+  {
+    "indice": 8,
+    "archivo": "07_recuperacion_concurrencia",
+    "ancho": 2400,
+    "alto": 1830,
+    "elementos": 47,
+    "textos": 8
+  }
+]

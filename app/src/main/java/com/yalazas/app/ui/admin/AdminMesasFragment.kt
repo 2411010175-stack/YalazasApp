@@ -9,7 +9,9 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
+import com.yalazas.app.ui.dialogos.AvisosYalazas
+import com.yalazas.app.ui.dialogos.TipoAviso
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -112,7 +114,7 @@ class AdminMesasFragment : Fragment(R.layout.fragment_admin_mesas) {
         }
         campo.addView(entrada)
         contenedor.addView(campo)
-        val dialogo = MaterialAlertDialogBuilder(requireContext())
+        val dialogo = ConstructorDialogoYalazas(requireContext())
             .setTitle("Agregar mesa al salón")
             .setMessage("El mesero podrá usarla para nuevas comandas en cuanto se guarde.")
             .setView(contenedor)
@@ -142,7 +144,7 @@ class AdminMesasFragment : Fragment(R.layout.fragment_admin_mesas) {
 
     private fun confirmarQuitar(numero: Int) {
         if (operando || (ocupacion[numero] ?: 0) > 0) return
-        MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setTitle("Quitar mesa $numero")
             .setMessage("Dejará de aparecer para nuevas comandas. Los pedidos anteriores conservarán su número.")
             .setNegativeButton("Conservar", null)
@@ -184,12 +186,7 @@ class AdminMesasFragment : Fragment(R.layout.fragment_admin_mesas) {
 
     private fun mostrarAviso(mensaje: String, error: Boolean = false) {
         if (_binding == null) return
-        Snackbar.make(binding.root, mensaje, Snackbar.LENGTH_LONG).apply {
-            setBackgroundTint(ContextCompat.getColor(requireContext(),
-                if (error) R.color.cocina_aviso_error else R.color.admin_ui_button_secondary))
-            setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
-            show()
-        }
+        AvisosYalazas.mostrar(this, mensaje, tipo = if (error) TipoAviso.ERROR else TipoAviso.EXITO)
     }
 
     override fun onDestroyView() {

@@ -17,6 +17,7 @@ service cloud.firestore {
       return signedIn() && (!hasProfile() || get(profilePath()).data.get('active', true) == true);
     }
 
+    // RBAC: el rol se consulta en users/{uid}; no se confía en un valor enviado por la pantalla.
     function hasRole(role) {
       return hasProfile()
         && get(profilePath()).data.get('active', true) == true
@@ -161,8 +162,19 @@ service cloud.firestore {
     // Administración define las mesas; el mesero solo consulta la lista vigente.
     match /settings/{settingId} {
       allow get: if (settingId == 'salon' && (admin() || waiter()))
-        || (settingId == 'deliveryTariff' && signedIn());
+        || (settingId == 'deliveryTariff' && signedIn())
+        || (settingId == 'branches' && admin());
       allow list, delete: if false;
+      // Sede visible en ambos paneles administrativos; los datos operativos aún son compartidos.
+      allow create, update: if settingId == 'branches' && admin()
+        && request.resource.data.keys().hasOnly(['branches', 'activeId', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['branches', 'activeId', 'updatedAt'])
+        && request.resource.data.branches is list
+        && request.resource.data.branches.size() >= 1
+        && request.resource.data.branches.size() <= 20
+        && request.resource.data.activeId is string
+        && request.resource.data.activeId.size() > 0
+        && request.resource.data.updatedAt == request.time;
       allow create, update: if settingId == 'salon'
         && admin()
         && request.resource.data.keys().hasOnly(['tableNumbers', 'updatedAt'])
@@ -201,6 +213,23 @@ service cloud.firestore {
         && request.resource.data.lowThreshold >= 0
         && request.resource.data.pauseThreshold is number
         && request.resource.data.pauseThreshold >= 0;
+      // Solución temporal para comandas de mesa: el descuento debe acompañar
+      // la creación de un pedido del mismo mesero y coincidir con su consumo declarado.
+      allow update: if waiter()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'lastConsumedOrderId'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasAll(['stock', 'lastConsumedOrderId'])
+        && request.resource.data.stock is number
+        && request.resource.data.stock >= 0
+        && request.resource.data.stock < resource.data.stock
+        && request.resource.data.lastConsumedOrderId is string
+        && request.resource.data.lastConsumedOrderId.matches('[0-9a-fA-F]{32}')
+        && !exists(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId))
+        && existsAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId))
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId)).data.get('serviceType', '') == 'MESA'
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId)).data.get('waiterId', '') == request.auth.uid
+        && getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId)).data.get('inventoryVersion', 0) == 1
+        && math.abs(getAfter(/databases/$(database)/documents/orders/$(request.resource.data.lastConsumedOrderId)).data.inventoryUsage.get(ingredientId, 0)
+          - (resource.data.stock - request.resource.data.stock)) < 0.000001;
       allow delete: if admin();
     }
 
@@ -237,7 +266,11 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
-      allow get: if admin()
+      // Un get de un ID aleatorio aún inexistente permite conciliar una comanda
+      // tras perder la red. Los pedidos existentes conservan el control por rol.
+      // El cliente solo puede leer pedidos propios; la interfaz no concede permisos.
+      allow get: if (waiter() && resource == null && orderId.matches('[0-9a-fA-F]{32}'))
+        || admin()
         || (accountEnabled() && resource.data.userId == request.auth.uid)
         || (kitchen() && resource.data.status in ['PENDIENTE', 'EN_PROCESO', 'LISTO_PARA_ENTREGA'])
         || (waiter() && resource.data.get('serviceType', '') == 'MESA')
@@ -306,6 +339,13 @@ service cloud.firestore {
         && (
           (request.resource.data.get('serviceType', '') == 'MESA'
             && waiter()
+            && orderId.matches('[0-9a-fA-F]{32}')
+            && request.resource.data.get('inventoryVersion', 0) == 1
+            && request.resource.data.get('inventoryRestored', true) == false
+            && request.resource.data.get('inventoryUsage', {}) is map
+            && request.resource.data.inventoryUsage.keys().size() >= 1
+            && request.resource.data.inventoryUsage.keys().size() <= 15
+            && getAfter(/databases/$(database)/documents/ingredients/$(request.resource.data.inventoryUsage.keys()[0])).data.lastConsumedOrderId == orderId
             && request.resource.data.get('tableNumber', 0) is int
             && request.resource.data.tableNumber > 0
             && request.resource.data.tableNumber <= 200
@@ -324,14 +364,31 @@ service cloud.firestore {
             && request.resource.data.paymentChange == 0
             && request.resource.data.get('paymentVerifiedBy', '') == '')
           || (request.resource.data.get('serviceType', '') in ['', 'DELIVERY', 'RETIRO']
+            && !request.resource.data.keys().hasAny(['inventoryVersion', 'inventoryUsage', 'inventoryRestored'])
             && request.resource.data.get('tableNumber', 0) == 0
             && request.resource.data.get('waiterId', '') == ''
             && request.resource.data.paymentMethod != 'POR_DEFINIR')
         );
 
+      // Una segunda escritura completa sobre el mismo ID pasa a ser update y no
+      // cumple estas transiciones permitidas; así no reemplaza una comanda creada.
       allow update: if (
         admin()
-        && statusFieldsOnly()
+        && ((statusFieldsOnly()
+          && !(resource.data.get('serviceType', '') == 'MESA'
+            && resource.data.get('inventoryVersion', 0) == 1
+            && resource.data.get('inventoryRestored', true) == false
+            && resource.data.status == 'PENDIENTE'
+            && request.resource.data.status == 'CANCELADO')) || (
+          resource.data.get('serviceType', '') == 'MESA'
+          && resource.data.get('inventoryVersion', 0) == 1
+          && resource.data.get('inventoryRestored', true) == false
+          && resource.data.status == 'PENDIENTE'
+          && request.resource.data.status == 'CANCELADO'
+          && request.resource.data.inventoryRestored == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt', 'inventoryRestored'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasAll(['status', 'inventoryRestored'])
+        ))
         && nextStatus(resource.data.status, request.resource.data.status)
         && (resource.data.get('serviceType', '') != 'MESA' || request.resource.data.status == 'CANCELADO')
       ) || (

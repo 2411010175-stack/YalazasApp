@@ -1,0 +1,147 @@
+@startuml
+' Fuente independiente; UTF-8 y sin includes remotos.
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam titleFontSize 24
+skinparam titleFontColor #173A5E
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #526B83
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam packageBackgroundColor #F6F8FB
+skinparam packageBorderColor #A0AFC0
+skinparam componentBackgroundColor #EDF3FA
+skinparam componentBorderColor #526B83
+skinparam rectangleBackgroundColor #EDF3FA
+skinparam rectangleBorderColor #526B83
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #526B83
+skinparam noteBackgroundColor #FFF8E9
+skinparam noteBorderColor #B89B60
+skinparam noteFontSize 14
+skinparam legendFontSize 14
+skinparam legendBackgroundColor #F6F8FB
+skinparam legendBorderColor #BCC8D4
+skinparam footerFontSize 12
+skinparam footerFontColor #65768A
+footer Yalaza's - código local revisado el 03/12/2026. Un componente preparado no acredita despliegue.
+
+title Yalaza’s - Vista de procesos: registro, preparación, cobro y entrega
+skinparam activityBackgroundColor #EDF3FA
+skinparam activityBorderColor #526B83
+skinparam activityDiamondBackgroundColor #FFF2D9
+skinparam activityDiamondBorderColor #A47B2C
+skinparam activityStartColor #E81B62
+skinparam activityEndColor #173A5E
+start
+partition "1. Registro y recuperación de la solicitud" {
+  :Autenticar usuario y comprobar\nperfil, rol y cuenta activa;
+  if (Comanda MESA?) then (Sí)
+    :Mesero selecciona mesa y productos;\nguarda borrador e ID estable por UID;
+    if (Red no disponible?) then (Sí)
+      :Conservar borrador e ID;\nmostrar confirmación pendiente;
+      :Al recuperar conexión,\nconsultar el mismo ID en servidor;
+      note right
+        Recuperación por evento y acción del usuario.
+        No es una espera bloqueante del hilo principal.
+      end note
+      if (Pedido ya confirmado?) then (Sí)
+        :Recuperar resultado existente;\nno crear ni descontar otra vez;
+      else (No)
+        :Reintentar con el mismo ID\ntras consulta remota concluyente;
+      endif
+    else (No)
+      :Continuar confirmación online;
+    endif
+  else (Cliente / POS)
+    :Elegir DELIVERY o RETIRO;\nconfigurar dirección si corresponde,\nsalsas, pago y comentario;
+    :Builder construye SolicitudPedido;\nDecorator configura líneas y\nStrategy calcula tarifa versionada;
+  endif
+  if (Se recuperó una confirmación existente?) then (Sí)
+    :Usar el pedido ya confirmado;\nno repetir validación ni registro;
+  else (No)
+  :RepositorioPedidos o repository.ts\nvalida precio, receta, salsas y demanda;
+  if (Información y stock válidos?) then (Sí)
+    if (OrderApi configurada?) then (Sí)
+      :Servidor verifica token y rol;\nrecalcula totales y demanda;
+      :Transacción crea pedido +\ndescuenta insumos de todos los canales;
+    else (No, ruta actual)
+      if (Es MESA?) then (Sí)
+        :Transacción temporal del mesero:\npedido + descuento de stock;
+      else (Cliente / POS)
+        :Comprueba disponibilidad y registra;\nsin descuento atómico de stock;
+      endif
+    endif
+  else (No)
+    :Informar causa de rechazo;\nconservar datos para corregir;
+    stop
+  endif
+  if (Resultado confirmado?) then (Sí)
+    :Pedido PENDIENTE;\nlimpiar borrador tras conciliar éxito;
+  else (Error / respuesta incierta)
+    :Conservar ID; consultar servidor\nantes de un nuevo intento;
+    stop
+  endif
+  endif
+  :Usar el pedido confirmado y\nlimpiar el borrador si corresponde;
+}
+note right
+  **Cobro digital: proceso independiente**
+  Cliente sube JPEG privado → EN_REVISION.
+  Admin ve imagen, comprueba el abono
+  y aprueba APROBADO/PAGADO o RECHAZADO.
+  Rechazo permite enviar nueva imagen.
+  No cambia status ni bloquea automáticamente cocina/entrega.
+  POS registra cobro presencial desde administración.
+end note
+
+partition "2. Preparación y sincronización reactiva" {
+  :Snapshot Listeners / Flow / onSnapshot\nactualizan las pantallas por rol;
+  :Cocina solicita PENDIENTE → EN_PROCESO;\ntransacción relee estado y aplica State;
+  :Preparar productos y marcar\nLISTO_PARA_ENTREGA;
+}
+note right
+  El cliente solo cancela su PENDIENTE.
+  Cocina puede devolver LISTO a EN_PROCESO.
+  Rules valida rol, estado previo y campos.
+  Cada transición vuelve a leer el documento vigente.
+end note
+
+partition "3. Entrega según el canal" {
+  if (Pedido MESA?) then (Sí)
+    :Mesero comprueba dinero y\nselecciona método de pago;
+    :Transacción registra PAGADO\ny ENTREGADO juntos;
+  else (No)
+    if (isDelivery = true?) then (Sí)
+      :Repartidor recoge y se asigna;\nLISTO_PARA_ENTREGA → EN_CAMINO;
+      :GPS publica tracking/actual;\ncliente observa posición y\nruta aproximada OSM/OSRM;
+      if (Pago EFECTIVO?) then (Sí)
+        :Repartidor confirma dinero recibido;\nregistra PAGADO al entregar;
+      else (Digital)
+        :Mantener revisión administrativa\ndel pago como flujo independiente;
+      endif
+      :Solo repartidor asignado completa\nEN_CAMINO → ENTREGADO;
+    else (RETIRO / POS)
+      :Administración aplica el recorrido\nactual permitido por State:\nLISTO → EN_CAMINO → ENTREGADO;
+      note right
+        Se conserva el comportamiento vigente.
+        No existe una transición directa
+        LISTO → ENTREGADO para retiro en State.
+      end note
+    endif
+  endif
+  :Publicar cambios a interesados;\nliberar escuchas al salir de la pantalla;
+}
+stop
+legend bottom
+  State controla comportamiento; Firestore Rules autoriza la escritura de SDK cliente.
+  Una transacción de Firestore requiere conexión: persistir borrador no equivale a aceptar el pedido offline.
+  requestId evita dobles efectos. La contención puede terminar en error; el siguiente intento conserva el ID.
+  El procesamiento de tiempo real es reactivo; no hay cola de eventos de dominio ni FCM integrados.
+endlegend
+@enduml

@@ -7,6 +7,8 @@ import { agregarMesa, guardarUsuario, quitarMesa, registrarVentaPOS, type LineaP
 import { miniaturaCloudinary } from '../catalogo';
 import { EncabezadoPagina, Estado, Modal, Tarjeta, Vacio, botonBorde, botonRosa, botonSuave } from '../ui';
 import TarifaDeliveryAjustes from './TarifaDeliveryAjustes';
+import SucursalesAjustes from './SucursalesAjustes';
+import type { ConfiguracionSucursales } from '../sucursales';
 
 type Ejecutar = (accion: () => Promise<unknown>, exito: string) => Promise<boolean>;
 type Props = { datos: Datos; uid: string; demo: boolean; ejecutar: Ejecutar; ir: (p: Pagina) => void };
@@ -107,13 +109,13 @@ export function Mesas({ datos, demo, ejecutar }: Props) {
   </>;
 }
 
-export function Ajustes({ datos, uid, demo, ejecutar, ir, busquedaInicial = '' }: Props & { busquedaInicial?: string }) {
+export function Ajustes({ datos, uid, demo, ejecutar, ir, sucursales, busquedaInicial = '' }: Props & { busquedaInicial?: string; sucursales: ConfiguracionSucursales }) {
   const [buscar, setBuscar] = useState('');
   useEffect(() => { setBuscar(busquedaInicial); }, [busquedaInicial]);
   const [editar, setEditar] = useState<Usuario | null>(null);
   const usuarios = datos.usuarios.filter(u => `${u.name} ${u.email} ${u.role}`.toLocaleLowerCase().includes(buscar.toLocaleLowerCase()));
   return <><EncabezadoPagina etiqueta="CONFIGURACIÓN" titulo="Ajustes y accesos" descripcion="Gestiona roles y cuentas del personal sin cambiar los identificadores de Firestore." />
-    <div className="row g-3 mb-3"><div className="col-md-6"><Tarjeta title="Sucursal activa"><div className="fs-5 fw-black">San Antonio</div><p className="muted-label mt-2 mb-0">El proyecto actual registra una sola sucursal. El selector superior muestra esta sede.</p></Tarjeta></div><div className="col-md-6"><Tarjeta title="Salón y operación"><p className="text-secondary small">La configuración de mesas se comparte en tiempo real con la app del mesero.</p><button className={botonBorde} onClick={() => ir('mesas')}>Administrar mesas <i className="bi bi-arrow-right ms-1" /></button></Tarjeta></div></div>
+    <div className="row g-3 mb-3"><div className="col-12 col-xl-8"><SucursalesAjustes config={sucursales} demo={demo} ejecutar={ejecutar} /></div><div className="col-12 col-xl-4"><Tarjeta title="Salón y operación"><p className="text-secondary small">La configuración de mesas se comparte en tiempo real con la app del mesero.</p><button className={botonBorde} onClick={() => ir('mesas')}>Administrar mesas <i className="bi bi-arrow-right ms-1" /></button></Tarjeta></div></div>
     <div className="mb-3"><TarifaDeliveryAjustes tarifa={datos.tarifa} uid={uid} demo={demo} ejecutar={ejecutar} /></div>
     <Tarjeta title="Usuarios y permisos" action={<input className="form-control" style={{ maxWidth: 250 }} placeholder="Buscar usuario" value={buscar} onChange={e => setBuscar(e.target.value)} />}>
       {usuarios.length ? <div className="tabla-wrap"><table className="tabla-y" style={{ minWidth: 650 }}><thead><tr><th>Usuario</th><th>Rol</th><th>Cuenta</th><th>Vehículo</th><th></th></tr></thead><tbody>{usuarios.map(u => <tr key={u.uid}><td className="row-strong">{u.name || u.email}<div className="row-sub">{u.email}</div></td><td>{u.role}</td><td><span className={`estado ${u.active ? 'estado-normal' : 'estado-cancelado'}`}>{u.active ? 'Activa' : 'Inactiva'}</span></td><td>{u.role === 'REPARTIDOR' ? u.vehiclePlate || 'Sin registrar' : '—'}</td><td><button className="btn-link-sutil" disabled={u.uid === uid || demo} onClick={() => setEditar({ ...u })}>Administrar</button></td></tr>)}</tbody></table></div> : <Vacio titulo="Sin usuarios" />}

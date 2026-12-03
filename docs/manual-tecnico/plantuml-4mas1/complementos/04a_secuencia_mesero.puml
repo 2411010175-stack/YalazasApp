@@ -1,0 +1,76 @@
+@startuml
+' Vista 4.4. Disponibilidad y confirmación del flujo temporal del mesero.
+title Yalaza's - Comanda offline y conciliación al reconectar
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam ParticipantBackgroundColor #EDF2F6
+skinparam ParticipantBorderColor #526879
+skinparam ArrowColor #526879
+skinparam noteBackgroundColor #FFF8E7
+autonumber
+
+actor Mesero as mesero
+participant "MeseroDashboardFragment" as vista
+database "AlmacenBorradorMesero\nSharedPreferences por UID" as local
+participant "ConstructorPedido" as builder
+participant "RepositorioPedidos" as repo
+database "Cloud Firestore" as db
+
+group Preparar y conservar la comanda
+  mesero -> vista : Seleccionar mesa, productos y nota
+  vista -> local : guardar(borrador)
+  local --> vista : Guardado confirmado con commit()
+  mesero -> vista : Confirmar sin conexión
+  vista -> vista : Generar solicitudPendienteId si no existe
+  vista -> local : Guardar borrador con el mismo ID
+  vista --> mesero : Comanda guardada en este teléfono\nReintentar confirmación
+end
+
+group Cierre y reapertura del proceso
+  mesero -> vista : Abrir Nuevo pedido de nuevo
+  vista -> local : leer(contexto, uid)
+  local --> vista : Mesa, artículos, nota y solicitudId
+  vista --> mesero : Restaurar comanda pendiente
+end
+
+group Recuperar conexión validada
+  vista -> repo : consultarComandaMesa(id, uid)
+  repo -> db : Leer orders/{id} desde servidor
+  db --> repo : Documento existente o ausencia confirmada
+  repo --> vista : Resultado de conciliación
+
+  alt El pedido ya existe
+    vista -> local : borrar(contexto, uid)
+    vista --> mesero : Confirmación recuperada\nVolver a Mesas
+  else El pedido no existe
+    vista --> mesero : Ofrecer Reintentar confirmación
+    mesero -> vista : Pulsar Reintentar confirmación
+    vista -> builder : paraMesa(...).agregarArticulos(...).construir()
+    builder --> vista : SolicitudPedido
+    vista -> repo : registrarPedido(solicitud con requestId original)
+    repo -> db : runTransaction: leer pedido, mesa,\nproductos, recetas e insumos
+    db --> repo : Datos vigentes
+    repo -> repo : Validar receta y demanda agregada
+    alt Stock suficiente y datos válidos
+      repo -> db : Transacción: descontar insumos\ny guardar orders/{requestId}
+      db --> repo : Commit confirmado
+      repo --> vista : ID confirmado
+      vista -> local : borrar(contexto, uid)
+      vista --> mesero : Comanda enviada a cocina
+    else Sin stock, sin permisos o error de red
+      repo --> vista : Error; conservar borrador e ID
+      vista --> mesero : Mostrar causa y permitir recuperación
+    end
+  end
+end
+
+note over repo, db
+  Se muestra la transacción temporal de comandas MESA sin OrderApi.
+  Las transacciones necesitan conexión.
+  El ID estable evita duplicar el pedido y el descuento.
+  No se reenvía automáticamente al reconectar: primero se concilia.
+end note
+@enduml

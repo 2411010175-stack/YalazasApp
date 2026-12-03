@@ -144,8 +144,18 @@ service cloud.firestore {
     // Administración define las mesas; el mesero solo consulta la lista vigente.
     match /settings/{settingId} {
       allow get: if (settingId == 'salon' && (admin() || waiter()))
-        || (settingId == 'deliveryTariff' && signedIn());
+        || (settingId == 'deliveryTariff' && signedIn())
+        || (settingId == 'branches' && admin());
       allow list, delete: if false;
+      allow create, update: if settingId == 'branches' && admin()
+        && request.resource.data.keys().hasOnly(['branches', 'activeId', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['branches', 'activeId', 'updatedAt'])
+        && request.resource.data.branches is list
+        && request.resource.data.branches.size() >= 1
+        && request.resource.data.branches.size() <= 20
+        && request.resource.data.activeId is string
+        && request.resource.data.activeId.size() > 0
+        && request.resource.data.updatedAt == request.time;
       allow create, update: if settingId == 'salon'
         && admin()
         && request.resource.data.keys().hasOnly(['tableNumbers', 'updatedAt'])
@@ -220,7 +230,8 @@ service cloud.firestore {
     }
 
     match /orders/{orderId} {
-      allow get: if admin()
+      allow get: if (waiter() && resource == null && orderId.matches('[0-9a-fA-F]{32}'))
+        || admin()
         || (accountEnabled() && resource.data.userId == request.auth.uid)
         || (kitchen() && resource.data.status in ['PENDIENTE', 'EN_PROCESO', 'LISTO_PARA_ENTREGA'])
         || (waiter() && resource.data.get('serviceType', '') == 'MESA')

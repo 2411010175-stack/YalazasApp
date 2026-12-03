@@ -1,0 +1,118 @@
+{
+  "fecha": "2026-12-03",
+  "tipo": "Modelo 4+1, no C4",
+  "vistas": 5,
+  "arquitectura_adicional": 1,
+  "fuentes": [
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/model/EstadoPedido.kt",
+      "sha256": "c4d1aee78c5f9cd4d65aa768048c5b7955b0d7d2ac705c7a07bea41256dbf385"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/model/Insumo.kt",
+      "sha256": "a723185eda00905faaf06c34b6b26745e08283d3f26d126cb557af5cc8c3f287"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/model/TarjetaCatalogo.kt",
+      "sha256": "527c129978a30f4f699eaa3cbb038850d8673f8a7557d8833dabf68f7746f302"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/model/DecoradoresProducto.kt",
+      "sha256": "c6a1773cb31203c2ac89ce6031af0cf0584fa84f507bb9098c26a44bf6c68b08"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/ConstructorPedido.kt",
+      "sha256": "d890f8846acdd3330f1aa8bae509e41ee0b00b89d68139581a476b81338a3c75"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/RepositorioPedidos.kt",
+      "sha256": "efa8e1a7d42837fe49a75c6dffe834b6ccf1b141950f524637c4b39f7836d4c5"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/RepositorioProductos.kt",
+      "sha256": "48957a85c082ebf6d25cec8ef3d1924a45d34e2b59b1c8435008e46a81ef9b1f"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/RepositorioEstadosPedido.kt",
+      "sha256": "6f89fe32d5d69bd7b5b7370e2b3e2b1e04d6ff59b097f6b63c70650484b21e6c"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/RepositorioImagenes.kt",
+      "sha256": "6d91010b021e5f6a380272fa6ce2ce2319c4d82daf5b5f797f748655e76e399a"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/ServiciosFirebase.kt",
+      "sha256": "9815eff5d764289be30680bdfb6d3b29f391c63b362341916d34b2a167af7056"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/ApiPedidosAtomicos.kt",
+      "sha256": "26717cd20113c332af02a5c1f7bc1fc25ee8dc3a8d63c2cac7fee797d04ec7e3"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/repositorio/RepositorioRutaEstimada.kt",
+      "sha256": "6730c441f7fad71407fa2cca316639650bdbf15a6e9cce281cd822c9641292bc"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/ui/mesero/AlmacenBorradorMesero.kt",
+      "sha256": "20e8b491f92d6eed2c798f296a270a27f23a47211eb1464e95c765b27595b29b"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/ui/mesero/ModeloVistaMesero.kt",
+      "sha256": "1b67645406134e68de9525c42184f7bbd7d640c00f2a022727927135def79d10"
+    },
+    {
+      "archivo": "app/src/main/java/com/yalazas/app/utilidades/EstrategiaTarifaEntrega.kt",
+      "sha256": "ea8c76855e1681ac2e1e843eefb20cbf5191b51652dbf84cab3e6aee93fa7ccc"
+    },
+    {
+      "archivo": "AppWebAdmin/src/App.tsx",
+      "sha256": "ed1178f66411577d03ce32d3d81d4c94fa68f5e60bccce4ba7130ff69e79700a"
+    },
+    {
+      "archivo": "AppWebAdmin/src/repository.ts",
+      "sha256": "9eb18709005d9c3367ea620f3dccc20c5cac6f722377273a702fb0757e91ba4a"
+    },
+    {
+      "archivo": "AppWebAdmin/src/repositorioComprobantes.ts",
+      "sha256": "f2dbc6be8669b32c10c328556f0cbd7a0b63e4d6cf7b8e766b21252d2df4416a"
+    },
+    {
+      "archivo": "AppWebAdmin/src/comprobantes.ts",
+      "sha256": "a35ece5280cdd4fbce03861d96e22230152bc97bdbfa40a5e6b2fe1b82d5fb37"
+    },
+    {
+      "archivo": "AppWebAdmin/src/documentosVenta.ts",
+      "sha256": "1980279a8b71c7c0e51bb02def5052bfb8b00b864d43792adee19e20aa58bd85"
+    },
+    {
+      "archivo": "AppWebAdmin/src/pdfVentas.ts",
+      "sha256": "955b69326fc62bb7ec6ba79490c83ecda574706055b39d74b9f576d375910da4"
+    },
+    {
+      "archivo": "OrderApi/lib/http.js",
+      "sha256": "4be0dfdff2bb11e1f2aa660fa079af3ee453d9fd40a7e584212e8ba3cbb25dc3"
+    },
+    {
+      "archivo": "OrderApi/lib/orderService.js",
+      "sha256": "5d4c761ee1b3e503095c6ddf505d28bf23b4bef6111b1fd0223439bef6050a62"
+    },
+    {
+      "archivo": "OrderApi/README.md",
+      "sha256": "38cae8661aa88f9737f885f51e985c4822f60ec00bc772054de1235204b5bfd9"
+    },
+    {
+      "archivo": "firestore.rules",
+      "sha256": "29bf4fa6dda69290dc7a274f7b26d04c6f75346d28336ad166b44c8eee9f483d"
+    },
+    {
+      "archivo": "storage.rules",
+      "sha256": "875c3622a8f3b86c37f957b815ba510008f89fff89a1373c7cde623c6b3027e5"
+    },
+    {
+      "archivo": "firebase.json",
+      "sha256": "d224b75385b451433e5c59bdbf0cc147697fbe88e773c11dab44f3b71e3e8a74"
+    }
+  ],
+  "diseno": "v2, nativo Draw.io, 8 paginas",
+  "fuentes_contrastadas": true
+}

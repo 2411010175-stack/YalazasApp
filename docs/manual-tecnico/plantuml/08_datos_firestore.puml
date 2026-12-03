@@ -1,0 +1,138 @@
+@startuml
+' Complemento 5.1. Modelo documental, no esquema relacional con FK.
+!pragma layout smetana
+title Yalaza's - Colecciones y documentos de Firestore
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #526879
+skinparam classBackgroundColor #EDF2F6
+skinparam classBorderColor #526879
+skinparam noteBackgroundColor #FFF8E7
+hide methods
+hide stereotypes
+
+entity "users/{uid}" as users {
+  uid : String
+  role : String
+  active : Boolean
+  name, email, phone : String
+  vehicleType, vehiclePlate, vehicleModel : String
+}
+
+entity "products/{productId}" as products {
+  name, category, imageUrl : String
+  price, originalPrice : Number
+  isAvailable, available : Boolean
+  allowsSauces : Boolean
+  maxSauces : Integer
+  availableSauces : Array
+}
+
+entity "catalog_cards/{productId}" as cards {
+  Campos visuales de producto
+  description : String de hasta 120 caracteres
+  --
+  _meta.ready : Boolean en documento separado
+}
+
+entity "promotions/{productId}" as promotions {
+  productId : String
+  offerPrice : Number
+  offerTag : String
+  active : Boolean
+}
+
+entity "recipes/{productId}" as recipes {
+  productId : String
+  ingredients[] : ingredientId y quantity
+  sauceSlotsMl : Array
+  sauceIngredients : Map de nombre a insumo
+}
+
+entity "ingredients/{ingredientId}" as ingredients {
+  id, name : String
+  unit : u, g o ml
+  stock : Number
+  lowThreshold, pauseThreshold : Number
+  lastConsumedOrderId : String condicional
+}
+
+entity "orders/{orderId}" as orders {
+  userId, customerName : String
+  status, serviceType : String
+  total, deliveryFee : Number
+  timestamp : Timestamp
+  items[] : productId, name, quantity y subtotal
+  paymentMethod, paymentStatus : String
+  paymentProofStatus : String
+  deliveryDriverId, waiterId : String
+  tableNumber : Integer
+  deliveryTariffVersion : Integer
+  inventoryUsage : Map condicional
+  inventoryVersion, inventoryRestored : Condicional
+}
+
+entity "orders/{id}/privado/comprobante" as proof {
+  imagen : Bytes hasta 700 KiB
+  mime : image/jpeg
+  subidoPor : String
+  subidoEn : Timestamp
+}
+
+entity "orders/{id}/tracking/actual" as tracking {
+  latitude, longitude : Number
+  accuracyMeters : Number
+  updatedAt : Timestamp
+}
+
+entity "settings/{id}" as settings {
+  salon : tableNumbers[] y updatedAt
+  deliveryTariff : version y política
+  branches : branches[], activeId y updatedAt
+}
+
+entity "delivery_tariff_versions/{version}" as tariff {
+  version : Integer
+  baseCents, includedMeters, extraKmCents : Integer
+  updatedBy : String
+  updatedAt : Timestamp
+}
+
+entity "auditoria/{logId}" as audit {
+  usuarioAfectadoId : String
+  usuarioAdministradorId : String
+  accion, rolAnterior, rolNuevo : String
+  fecha : Integer en milisegundos
+}
+
+orders --> users : Referencias por UID
+orders --> products : items[].productId
+orders --> ingredients : inventoryUsage
+orders *-- proof : Subcolección privado
+orders *-- tracking : Subcolección tracking
+products --> cards : Proyección con mismo ID
+products --> recipes : Receta con mismo ID
+products --> promotions : Oferta separada
+recipes --> ingredients : Insumos fijos y salsas
+settings --> tariff : Versión vigente e historial
+audit --> users : Administrador y afectado
+
+note bottom of cards
+  La proyección compacta está preparada.
+  La carta cliente actual aún lee products completos.
+end note
+note bottom of settings
+  Las mesas no tienen colección propia.
+  Categorías son un campo de products.
+  Repartos están en orders y tracking.
+  No existe colección notifications integrada.
+  Las sucursales aún comparten datos operativos.
+end note
+legend bottom
+  Relaciones por identificadores; Firestore no aplica claves foráneas.
+  Las reglas controlan documentos completos, no ocultan campos individuales.
+endlegend
+@enduml

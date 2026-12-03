@@ -1,18 +1,23 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.os.Bundle
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.ImageButton
 import android.widget.TextView
-import android.widget.Toast
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.android.material.textfield.TextInputEditText
+import com.google.android.material.textfield.TextInputLayout
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.yalazas.app.R
 import com.yalazas.app.repositorio.RepositorioAutenticacion
 import com.yalazas.app.repositorio.RepositorioTarifasEntrega
+import com.yalazas.app.repositorio.RepositorioSucursales
+import com.yalazas.app.repositorio.Sucursal
 import com.yalazas.app.ui.dialogos.DialogoCerrarSesion
 import com.yalazas.app.utilidades.ConfiguracionTarifaEntrega
 import java.math.BigDecimal
@@ -21,6 +26,8 @@ import java.util.Locale
 /** Presenta los ajustes disponibles para administración. */
 class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
     private var escuchaTarifa: ListenerRegistration? = null
+    private var escuchaSucursales: ListenerRegistration? = null
+    private var sucursales = RepositorioSucursales.inicial
     private var tarifaActual = ConfiguracionTarifaEntrega()
     private var tarifaConfirmada = false
     private var guardandoTarifa = false
@@ -41,6 +48,7 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
             findNavController().navigate(R.id.nav_admin_mesas)
         }
 
+        configurarSucursales(view)
         configurarTarifa(view)
 
         // Cerrar sesión
@@ -48,7 +56,7 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
             DialogoCerrarSesion.crear("¿Deseas salir del panel de administración?")
                 .definirAccionConfirmacion {
                     RepositorioAutenticacion.cerrarSesion()
-                    Toast.makeText(requireContext(), "Sesión de administrador cerrada", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@AdminSettingsFragment, "Sesión de administrador cerrada", AvisosYalazas.CORTO)
                     findNavController().navigate(
                         R.id.nav_login,
                         null,
@@ -59,6 +67,90 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
                 }
                 .show(parentFragmentManager, DialogoCerrarSesion.TAG)
         }
+    }
+
+    private fun configurarSucursales(view: View) {
+        val nombre = view.findViewById<TextView>(R.id.tvSucursalActivaAdmin)
+        val direccion = view.findViewById<TextView>(R.id.tvDireccionSucursalAdmin)
+        view.findViewById<MaterialButton>(R.id.btnGestionarSucursalesAdmin).setOnClickListener {
+            mostrarSucursales()
+        }
+        escuchaSucursales = RepositorioSucursales.escuchar(
+            alCambiar = { valor ->
+                if (this.view == null) return@escuchar
+                sucursales = valor
+                nombre.text = valor.activa.name
+                direccion.text = valor.activa.address.ifBlank { "Dirección pendiente de registrar" }
+            },
+            alError = { error ->
+                if (isAdded) AvisosYalazas.mostrar(this@AdminSettingsFragment, error.localizedMessage, AvisosYalazas.LARGO)
+            }
+        )
+    }
+
+    private fun mostrarSucursales() {
+        val opciones = sucursales.branches.map { it.name + if (it.id == sucursales.activeId) " · Activa" else "" } + "+ Añadir sucursal"
+        ConstructorDialogoYalazas(requireContext())
+            .setTitle("Sucursales")
+            .conSubtitulo("Selecciona una sede para administrarla o registra una nueva.")
+            .setItems(opciones.toTypedArray()) { _, indice ->
+                if (indice == sucursales.branches.size) editarSucursal(null)
+                else mostrarAccionesSucursal(sucursales.branches[indice])
+            }
+            .setNegativeButton("Cerrar", null)
+            .show()
+    }
+
+    private fun mostrarAccionesSucursal(sucursal: Sucursal) {
+        val opciones = if (sucursal.id == sucursales.activeId) arrayOf("Editar nombre y dirección")
+            else arrayOf("Establecer como activa", "Editar nombre y dirección")
+        ConstructorDialogoYalazas(requireContext())
+            .setTitle(sucursal.name)
+            .conSubtitulo(sucursal.address.ifBlank { "Sin dirección registrada" })
+            .setItems(opciones) { _, indice ->
+                if (opciones[indice].startsWith("Editar")) editarSucursal(sucursal)
+                else RepositorioSucursales.activar(sucursal.id) { resultado ->
+                    if (isAdded) resultado.onSuccess {
+                        AvisosYalazas.mostrar(this@AdminSettingsFragment, "Sucursal activa actualizada", AvisosYalazas.CORTO)
+                    }.onFailure {
+                        AvisosYalazas.mostrar(this@AdminSettingsFragment, it.localizedMessage, AvisosYalazas.LARGO)
+                    }
+                }
+            }
+            .setNegativeButton("Volver", null)
+            .show()
+    }
+
+    private fun editarSucursal(sucursal: Sucursal?) {
+        val contenedor = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            val margen = (24 * resources.displayMetrics.density).toInt()
+            setPadding(margen, 8, margen, 0)
+        }
+        val campoNombre = TextInputEditText(requireContext()).apply { setText(sucursal?.name.orEmpty()) }
+        val campoDireccion = TextInputEditText(requireContext()).apply { setText(sucursal?.address.orEmpty()) }
+        contenedor.addView(TextInputLayout(requireContext()).apply {
+            hint = "Nombre de la sucursal"
+            addView(campoNombre)
+        })
+        contenedor.addView(TextInputLayout(requireContext()).apply {
+            hint = "Dirección"
+            addView(campoDireccion)
+        })
+        ConstructorDialogoYalazas(requireContext())
+            .setTitle(if (sucursal == null) "Nueva sucursal" else "Editar sucursal")
+            .setView(contenedor)
+            .setNegativeButton("Cancelar", null)
+            .setPositiveButton("Guardar") { _, _ ->
+                RepositorioSucursales.guardar(sucursal?.id, campoNombre.text.toString(), campoDireccion.text.toString()) { resultado ->
+                    if (isAdded) resultado.onSuccess {
+                        AvisosYalazas.mostrar(this@AdminSettingsFragment, "Sucursal guardada", AvisosYalazas.CORTO)
+                    }.onFailure {
+                        AvisosYalazas.mostrar(this@AdminSettingsFragment, it.localizedMessage, AvisosYalazas.LARGO)
+                    }
+                }
+            }
+            .show()
     }
 
     private fun configurarTarifa(view: View) {
@@ -90,7 +182,7 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
                 tarifaConfirmada = false
                 guardar.isEnabled = false
                 version.text = "No se pudo consultar la tarifa"
-                Toast.makeText(requireContext(), error.localizedMessage ?: "Revisa tu conexión.", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminSettingsFragment, error.localizedMessage ?: "Revisa tu conexión.", AvisosYalazas.LARGO)
             }
         )
 
@@ -103,7 +195,7 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
                 extraKmCents = convertir(extra.text?.toString(), 100) ?: -1
             )
             if (!nueva.valida()) {
-                Toast.makeText(requireContext(), "Revisa importes (S/ 0–100) y distancia (0,001–50 km).", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminSettingsFragment, "Revisa importes (S/ 0–100) y distancia (0,001–50 km).", AvisosYalazas.LARGO)
                 return@setOnClickListener
             }
             guardandoTarifa = true
@@ -113,9 +205,9 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
                 guardandoTarifa = false
                 guardar.isEnabled = tarifaConfirmada
                 resultado.onSuccess {
-                    Toast.makeText(requireContext(), "Tarifa v${it.version} publicada.", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@AdminSettingsFragment, "Tarifa v${it.version} publicada.", AvisosYalazas.CORTO)
                 }.onFailure {
-                    Toast.makeText(requireContext(), it.localizedMessage ?: "No se pudo guardar la tarifa.", Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@AdminSettingsFragment, it.localizedMessage ?: "No se pudo guardar la tarifa.", AvisosYalazas.LARGO)
                 }
             }
         }
@@ -128,6 +220,8 @@ class AdminSettingsFragment : Fragment(R.layout.fragment_admin_settings) {
     override fun onDestroyView() {
         escuchaTarifa?.remove()
         escuchaTarifa = null
+        escuchaSucursales?.remove()
+        escuchaSucursales = null
         super.onDestroyView()
     }
 }

@@ -5,8 +5,9 @@ import {
   fecha, horaCorta, pagoEnRevision, resumen, type Datos, type Pagina,
 } from '../domain';
 import { EncabezadoPagina, Estado, Tarjeta, Vacio, botonBorde, botonRosa } from '../ui';
+import AccesoComprobantePago from '../components/AccesoComprobantePago';
 
-export default function Resumen({ datos, ir, listo }: { datos: Datos; ir: (p: Pagina) => void; listo: boolean }) {
+export default function Resumen({ datos, ir, listo, abrirPedido }: { datos: Datos; ir: (p: Pagina) => void; listo: boolean; abrirPedido: (id: string) => void }) {
   const m = useMemo(() => resumen(datos), [datos]);
   const grafico = useRef<HTMLCanvasElement>(null);
   const dona = useRef<HTMLCanvasElement>(null);
@@ -22,6 +23,8 @@ export default function Resumen({ datos, ir, listo }: { datos: Datos; ir: (p: Pa
   }));
   const recientes = [...datos.pedidos].sort((a, b) => (fecha(b.timestamp)?.getTime() ?? 0) - (fecha(a.timestamp)?.getTime() ?? 0)).slice(0, 5);
   const repartidores = datos.usuarios.filter(u => u.role === 'REPARTIDOR');
+  const porRevisar = datos.pedidos.filter(pagoEnRevision)
+    .sort((a, b) => (fecha(a.timestamp)?.getTime() ?? 0) - (fecha(b.timestamp)?.getTime() ?? 0));
 
   useEffect(() => {
     if (!grafico.current) return;
@@ -57,6 +60,14 @@ export default function Resumen({ datos, ir, listo }: { datos: Datos; ir: (p: Pa
     <EncabezadoPagina etiqueta="VISIÓN GENERAL" titulo="Panel de resumen"
       descripcion={`Supervisión del local en tiempo real · ${new Date().toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' })}`}
       acciones={<button className={botonBorde} onClick={() => ir('ventas')}><i className="bi bi-receipt me-2" />Ver ventas</button>} />
+    {porRevisar.length > 0 && <Tarjeta className="pagos-por-revisar mb-3" title={`Pagos por revisar (${porRevisar.length})`}>
+      <p className="text-secondary small">Los clientes ya enviaron estas imágenes. Abre cada comprobante para verificar el pago.</p>
+      <div className="pagos-por-revisar-lista">{porRevisar.slice(0, 3).map(p => <div className="pago-por-revisar" key={p.id}>
+        <div><strong>{codigo(p.id)} · {p.customerName || 'Cliente'}</strong><span>{p.paymentMethod} · {dinero(p.total)}</span></div>
+        <AccesoComprobantePago pedido={p} abrir={() => abrirPedido(p.id)} />
+      </div>)}</div>
+      {porRevisar.length > 3 && <button className={`${botonBorde} mt-3`} onClick={() => ir('ventas')}>Ver todos los pagos pendientes</button>}
+    </Tarjeta>}
     <div className="row g-3 mb-3">
       <div className="col-12 col-sm-6 col-xl-3"><Tarjeta className="kpi kpi-rosa"><div className="kpi-label"><i className="bi bi-cash-stack" />Venta total de hoy</div><div className="kpi-value">{listo ? dinero(m.total) : '—'}</div><div className="kpi-foot">{pagos.length ? pagos.map(x => `${x.metodo}: ${dinero(x.monto)}`).join(' · ') : 'Pedidos entregados y pagados'}</div></Tarjeta></div>
       <div className="col-12 col-sm-6 col-xl-3"><Tarjeta className="kpi kpi-oro"><div className="kpi-label"><i className="bi bi-bag-check" />Pedidos de hoy</div><div className="kpi-value">{listo ? m.pedidosHoy : '—'}</div><div className="kpi-foot">Ticket promedio completado: {dinero(m.ticket)}</div></Tarjeta></div>

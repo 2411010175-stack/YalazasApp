@@ -1,0 +1,46 @@
+@startuml
+' Vista 4.1 del manual. Sin dependencias ni includes externos.
+!pragma layout smetana
+title Yalaza's - Vista de contexto C4 nivel 1
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #526879
+skinparam rectangleBorderColor #526879
+skinparam rectangleBackgroundColor #EDF2F6
+skinparam actorStyle awesome
+skinparam noteBackgroundColor #FFF8E7
+
+actor "Cliente\nApp móvil" as cliente
+actor "Mesero\nApp móvil" as mesero
+actor "Cocinero\nApp móvil" as cocina
+actor "Repartidor\nApp móvil" as reparto
+actor "Administrador\nApp móvil" as adminMovil
+actor "Administrador\nPanel web" as adminWeb
+
+rectangle "Sistema Yalaza's\n\nGestión de pedidos, preparación,\nentrega, pagos e inventario\n\nApp Android y panel administrativo" as sistema #FDE6EF
+
+rectangle "Firebase\n[Sistema externo BaaS]\n\nIdentidad, documentos\ny sincronización" as firebase
+rectangle "Cloudinary\n[Sistema externo]\n\nFotos públicas y miniaturas" as cloudinary
+rectangle "OpenStreetMap y OSRM\n[Sistemas externos]\n\nMapa y ruta aproximada" as mapas
+
+cliente --> sistema : Consulta carta, compra\ny sigue su pedido
+mesero --> sistema : Registra comandas\ny confirma cobro en salón
+cocina --> sistema : Inicia preparación\ny marca listo
+reparto --> sistema : Recoge pedidos, publica GPS\ny confirma entrega
+adminMovil --> sistema : Administra operación\ny valida comprobantes
+adminWeb --> sistema : Administra y consulta\nventas e inventario
+
+sistema --> firebase : Autentica, consulta y actualiza\nmediante SDK
+sistema --> cloudinary : Sube fotos públicas\ny descarga imágenes HTTPS
+sistema --> mapas : Consulta mapa\ny ruta por calles
+
+note bottom of sistema
+  Cinco roles de negocio y seis canales de interacción:
+  el administrador móvil y web tiene el mismo rol.
+  Yape, Plin, transferencia y tarjeta son métodos declarados.
+  La validación del dinero es manual; no hay pasarela integrada.
+end note
+@enduml

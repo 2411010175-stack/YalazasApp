@@ -1,8 +1,8 @@
 package com.yalazas.app.ui.login
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -87,13 +87,13 @@ class RegisterFragment : Fragment(R.layout.fragment_register) {
                 }
                 is EstadoAutenticacion.Exito -> {
                     progressBar.visibility = View.GONE
-                    Toast.makeText(requireContext(), "Cuenta creada exitosamente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@RegisterFragment, "Cuenta creada exitosamente", AvisosYalazas.CORTO)
                     findNavController().navigate(R.id.action_register_to_menu)
                 }
                 is EstadoAutenticacion.Error -> {
                     progressBar.visibility = View.GONE
                     btnRegister.isEnabled = true
-                    Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+                    AvisosYalazas.mostrar(this@RegisterFragment, state.message, AvisosYalazas.LARGO)
                 }
                 else -> {}
             }

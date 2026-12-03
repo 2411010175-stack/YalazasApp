@@ -15,6 +15,9 @@ val configuracionLocal = Properties().apply {
 }
 fun valorConfiguracionLocal(clave: String): String = configuracionLocal.getProperty(clave, "")
     .replace("\\", "\\\\").replace("\"", "\\\"")
+val usarEmuladoresFirebase = (providers.gradleProperty("firebaseEmulators").orNull
+    ?: configuracionLocal.getProperty("FIREBASE_EMULATORS", "false"))
+    .equals("true", ignoreCase = true)
 
 android {
     namespace = "com.yalazas.app"
@@ -35,7 +38,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Activación local explícita: la compilación publicada siempre usa Firebase real.
+            buildConfigField("boolean", "USE_FIREBASE_EMULATORS", usarEmuladoresFirebase.toString())
+        }
         release {
+            buildConfigField("boolean", "USE_FIREBASE_EMULATORS", "false")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

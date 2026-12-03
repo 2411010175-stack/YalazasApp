@@ -34,7 +34,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
 
         val btnAdmin = view.findViewById<View>(R.id.btnAdminPanel)
-        if (com.yalazas.app.repositorio.RepositorioAutenticacion.currentProfile?.role == "Admin") {
+        if (com.yalazas.app.model.Role.desdeTexto(
+                com.yalazas.app.repositorio.RepositorioAutenticacion.currentProfile?.role.orEmpty()
+            ) == com.yalazas.app.model.Role.ADMIN) {
             btnAdmin.visibility = View.VISIBLE
             btnAdmin.setOnClickListener {
                 findNavController().navigate(R.id.nav_admin_dashboard)

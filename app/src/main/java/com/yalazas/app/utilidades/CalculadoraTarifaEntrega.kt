@@ -13,7 +13,7 @@ object CalculadoraTarifaEntrega {
     const val LATITUD_LOCAL = -13.061851
     const val LONGITUD_LOCAL = -76.352075
     const val NOMBRE_LOCAL = "Yalazas Fast Food - Local Central"
-    const val DIRECCION_LOCAL = "Av. Ramos 318, Imperial, Cañete"
+    const val DIRECCION_LOCAL = "Av. Ramos 232, Imperial, Cañete"
 
     private val tarifaRecojo: EstrategiaTarifaEntrega = TarifaRetiroEnLocal
 

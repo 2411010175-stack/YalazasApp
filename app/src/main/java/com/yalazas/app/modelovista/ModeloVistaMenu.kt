@@ -27,10 +27,13 @@ class ModeloVistaMenu : ViewModel() {
     private var categoriaActual: String = "TODOS"
     private var busquedaActual: String = ""
 
-    /** Recibe cada cambio del catálogo y vuelve a aplicar los filtros activos. */
+    /** El cliente escucha `products`: una tarjeta compacta puede conservar precio o pausa antiguos. */
     suspend fun observarProductos() {
-        if (!catalogoRecibido) _estadoMenu.value = EstadoMenu.Cargando
-        repositorio.observarCatalogoCompacto().collect { resultado ->
+        // Al volver a la pantalla no se deja visible el resultado de la sesión anterior.
+        todosLosProductos = emptyList()
+        catalogoRecibido = false
+        _estadoMenu.value = EstadoMenu.Cargando
+        repositorio.observarProductosCliente().collect { resultado ->
             if (resultado.isSuccess) {
                 todosLosProductos = resultado.getOrThrow()
                 catalogoRecibido = true
@@ -48,16 +51,30 @@ class ModeloVistaMenu : ViewModel() {
     /** Completa la tarjeta vigente con la descripción antes de abrirla o comprarla. */
     suspend fun completarProducto(id: String): Product? {
         val tarjeta = todosLosProductos.firstOrNull { it.id == id && it.isAvailable } ?: return null
-        val completo = repositorio.obtenerProductoCompleto(id) ?: return null
-        if (!completo.isAvailable) return null
+        val completo = repositorio.obtenerProductoCompleto(id) ?: run {
+            retirarProductoDesactualizado(id)
+            return null
+        }
+        if (!completo.isAvailable) {
+            retirarProductoDesactualizado(id)
+            return null
+        }
         val precioBaseTarjeta = if (tarjeta.isOffer && !completo.isOffer) tarjeta.originalPrice
             else tarjeta.price
-        if (completo.price != precioBaseTarjeta) return null
+        if (completo.price != precioBaseTarjeta) {
+            retirarProductoDesactualizado(id)
+            return null
+        }
         return completo.copy(
             price = tarjeta.price, originalPrice = tarjeta.originalPrice,
             isOffer = tarjeta.isOffer, offerTag = tarjeta.offerTag,
             availableSauces = tarjeta.availableSauces
         )
+    }
+
+    private fun retirarProductoDesactualizado(id: String) {
+        todosLosProductos = todosLosProductos.filterNot { it.id == id }
+        aplicarFiltros()
     }
 
     /** Selecciona una categoría sin volver a descargar los productos. */

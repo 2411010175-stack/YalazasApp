@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Un solo tema para las confirmaciones, formularios y listas emergentes. -->
+    <style name="ThemeOverlay.Yalazas.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/aviso_lima</item>
+        <item name="colorOnPrimary">@color/aviso_fondo</item>
+        <item name="colorSurface">@color/aviso_superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/aviso_superficie</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/aviso_texto_secundario</item>
+        <item name="android:textColorPrimary">@color/white</item>
+        <item name="android:textColorSecondary">@color/aviso_texto_secundario</item>
+        <item name="android:colorAccent">@color/aviso_lima</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="android:windowMinWidthMajor">70%</item>
+        <item name="alertDialogStyle">@style/Yalazas.Dialogo.Contenedor</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Yalazas.Dialogo.Mensaje</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Yalazas.Dialogo.BotonPrincipal</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Yalazas.Dialogo.BotonSecundario</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Yalazas.Dialogo.BotonSecundario</item>
+    </style>
+
+    <style name="Yalazas.Dialogo.Contenedor" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">@color/aviso_superficie</item>
+        <item name="shapeAppearanceOverlay">@style/Yalazas.Dialogo.Forma</item>
+    </style>
+    <style name="Yalazas.Dialogo.Forma" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+    <style name="Yalazas.Dialogo.Mensaje" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textColor">@color/aviso_texto_secundario</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+    <style name="Yalazas.Dialogo.BotonPrincipal" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="backgroundTint">@color/aviso_lima</item>
+        <item name="android:textColor">@color/aviso_fondo</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+    <style name="Yalazas.Dialogo.BotonSecundario" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/aviso_texto_secundario</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+</resources>

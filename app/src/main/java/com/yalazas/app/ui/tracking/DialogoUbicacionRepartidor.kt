@@ -12,7 +12,7 @@ import android.view.ViewGroup
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.firebase.firestore.ListenerRegistration
 import com.yalazas.app.R
 import com.yalazas.app.databinding.DialogoUbicacionRepartidorBinding
@@ -74,7 +74,7 @@ class DialogoUbicacionRepartidor : DialogFragment() {
         binding.btnZoomOutTrackingMap.setOnClickListener { binding.mapTrackingDriver.controller.zoomOut() }
         mostrarPosicion()
 
-        return MaterialAlertDialogBuilder(requireContext())
+        return ConstructorDialogoYalazas(requireContext())
             .setView(binding.root)
             .setPositiveButton("Cerrar", null)
             .create()

@@ -327,6 +327,7 @@
                         android:textSize="44sp" />
 
                     <TextView
+                        android:id="@+id/tvEmptyMenuTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
@@ -336,6 +337,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvEmptyMenuDetail"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"

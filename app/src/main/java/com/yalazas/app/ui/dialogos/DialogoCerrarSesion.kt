@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.dialogos
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.graphics.Color
@@ -12,7 +13,6 @@ import android.view.Window
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
@@ -112,7 +112,7 @@ class DialogoCerrarSesion : DialogFragment() {
             } else {
                 // Default global logout behavior
                 RepositorioAutenticacion.cerrarSesion()
-                Toast.makeText(requireContext(), "Sesión cerrada correctamente", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(requireActivity(), "Sesión cerrada correctamente", AvisosYalazas.CORTO)
                 try {
                     findNavController().navigate(R.id.nav_home)
                 } catch (_: Exception) {

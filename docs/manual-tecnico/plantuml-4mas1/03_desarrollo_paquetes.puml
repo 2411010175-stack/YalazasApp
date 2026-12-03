@@ -1,0 +1,65 @@
+@startuml
+' Vista 4.3. Refleja capas actuales, sin atribuir Clean Architecture completa.
+!pragma layout smetana
+title Yalaza's - Vista de desarrollo del modelo 4+1
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam ArrowColor #526879
+skinparam packageBackgroundColor #F5F7F9
+skinparam componentBackgroundColor #EDF2F6
+skinparam noteBackgroundColor #FFF8E7
+
+package "Android - com.yalazas.app" {
+  component "ui/ y Fragments raíz\nDashboards y formularios" as ui
+  component "modelovista/\nModeloVistaMenu\nModeloVistaAutenticacion\n\nui/mesero/ModeloVistaMesero" as vm
+  component "repositorio/\nRepositorioPedidos\nRepositorioProductos\nRepositorioEstadosPedido\nRepositorioInsumos\nRepositorioImagenes" as repo
+  component "ConstructorPedido\nBuilder de SolicitudPedido" as builder
+  component "model/\nEstadoPedido y OrderStatus\nProduct, Order, Insumo\nDecoradoresProducto" as modelos
+  component "utilidades/\nEstrategiaTarifaEntrega\nFachadaPagos\nImagenCatalogo" as util
+  component "ServiciosFirebase\nSingleton Auth, Firestore y Storage" as servicios
+  component "Firebase Android SDK" as sdkAndroid
+
+  ui --> vm : Observa estado y solicita acciones
+  vm --> repo : Obtiene y transforma datos
+  ui --> repo : Acceso directo aún presente
+  ui --> servicios : Algunos listeners directos
+  ui --> builder : Configura solicitud
+  builder --> modelos
+  repo --> modelos : Valida y mapea
+  repo --> util : Aplica políticas
+  repo --> servicios
+  servicios --> sdkAndroid
+}
+
+package "AppWebAdmin/src" {
+  component "App.tsx y pages/\nComponentes React" as vistasWeb
+  component "repository.ts\nOperaciones y escuchas" as repoWeb
+  component "domain.ts y catalogo.ts\nModelos y cálculos" as dominioWeb
+  component "firebase.ts\nInicialización del SDK modular" as sdkWeb
+  vistasWeb --> repoWeb
+  vistasWeb --> dominioWeb
+  repoWeb --> dominioWeb
+  repoWeb --> sdkWeb
+}
+
+package "OrderApi" {
+  component "lib/http.js\nAdaptador HTTP y autenticación" as http
+  component "lib/orderService.js\nReglas comerciales y transacciones" as service
+  component "Firebase Admin SDK" as sdkAdmin
+  http --> service
+  http --> sdkAdmin : Verifica token
+  service --> sdkAdmin : Persiste con autorización propia
+}
+
+note bottom of repo
+  Arquitectura por capas con MVVM parcial.
+  Existen modelos que conocen tipos de Firestore.
+  No hay carpetas domain/data/presentation en Android,
+  ni Hilt/Dagger integrados.
+end note
+@enduml

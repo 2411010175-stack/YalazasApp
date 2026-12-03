@@ -9,7 +9,9 @@ data class Insumo(
     var unit: String = "u",
     var stock: Double = 0.0,
     var lowThreshold: Double = 0.0,
-    var pauseThreshold: Double = 0.0
+    var pauseThreshold: Double = 0.0,
+    /** Última comanda que descontó este saldo en el flujo temporal del mesero. */
+    var lastConsumedOrderId: String = ""
 ) {
     // Solo los gramos se convierten al registrar compras en kg; los líquidos permanecen en ml.
     val factorCompra: Double get() = if (unit == "g") 1000.0 else 1.0

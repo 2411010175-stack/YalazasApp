@@ -1,0 +1,22 @@
+flowchart TD
+    A["Autenticar y comprobar perfil activo"] --> B["Configurar productos, salsas, canal y pago"]
+    B --> C{"Información y stock válidos"}
+    C -->|No| R["Informar causa y conservar datos"]
+    C -->|Sí| D["Confirmar con ID estable y conciliar respuesta"]
+    D --> P["PENDIENTE"]
+    P --> K["Cocina: EN_PROCESO"]
+    K --> L["LISTO_PARA_ENTREGA"]
+    L --> T{"Canal del pedido"}
+    T -->|MESA| M["Mesero comprueba dinero y elige método"]
+    M --> MD["Transacción: PAGADO y ENTREGADO"]
+    T -->|DELIVERY| E["Repartidor recoge y se asigna: EN_CAMINO"]
+    E --> G["Publicar tracking y mostrar mapa OSM y ruta OSRM"]
+    G --> F["Confirmar entrega; en efectivo, confirmar dinero recibido"]
+    F --> Z["ENTREGADO"]
+    T -->|RETIRO o POS| Q["Administración: EN_CAMINO según State vigente"]
+    Q --> Z
+    PP["Cliente sube comprobante privado"] --> PR["EN_REVISION"]
+    PR --> PA{"Administración comprueba abono"}
+    PA -->|Acepta| PS["APROBADO y PAGADO; no cambia status"]
+    PA -->|Rechaza| PN["RECHAZADO; permite reenviar imagen"]
+    PN --> PP

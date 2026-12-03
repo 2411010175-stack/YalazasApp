@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.delivery
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -7,7 +8,6 @@ import android.graphics.Paint
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
@@ -86,7 +86,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
 
         binding.btnMapRefresh.setOnClickListener {
             escucharEntregasActivas()
-            Toast.makeText(requireContext(), "Actualizando mapa...", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@DeliveryMapFragment, "Actualizando mapa...", AvisosYalazas.CORTO)
         }
 
         binding.btnPreviewCall.setOnClickListener {
@@ -95,7 +95,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
                     val dialIntent = Intent(Intent.ACTION_DIAL, "tel:${order.phone}".toUri())
                     startActivity(dialIntent)
                 } else {
-                    Toast.makeText(requireContext(), "No hay teléfono registrado para este cliente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryMapFragment, "No hay teléfono registrado para este cliente", AvisosYalazas.CORTO)
                 }
             }
         }
@@ -107,7 +107,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
                     val numStr = "Pedido #${order.id.takeLast(6).uppercase()}"
                     openWhatsApp(requireContext(), order.phone, "¡Hola $customerName! Soy el repartidor de Yalazas. Estoy en camino con tu pedido ($numStr) 🛵🍗")
                 } else {
-                    Toast.makeText(requireContext(), "No hay teléfono registrado para este cliente", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryMapFragment, "No hay teléfono registrado para este cliente", AvisosYalazas.CORTO)
                 }
             }
         }
@@ -139,7 +139,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
                 if (!isAdded || _binding == null) return@addSnapshotListener
 
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar rutas: ${error.localizedMessage}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryMapFragment, "Error al cargar rutas: ${error.localizedMessage}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 
@@ -329,7 +329,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
         try {
             context.startActivity(intent)
         } catch (_: Exception) {
-            Toast.makeText(context, "No se pudo abrir WhatsApp", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(context, "No se pudo abrir WhatsApp", AvisosYalazas.CORTO)
         }
     }
 
@@ -357,7 +357,7 @@ class DeliveryMapFragment : Fragment(R.layout.fragment_delivery_map) {
                 context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
             }
         } else {
-            Toast.makeText(context, "No hay ubicación ni dirección registrada", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(context, "No hay ubicación ni dirección registrada", AvisosYalazas.CORTO)
         }
     }
 

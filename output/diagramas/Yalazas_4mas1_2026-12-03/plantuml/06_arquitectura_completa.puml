@@ -1,0 +1,144 @@
+@startuml
+' Fuente independiente; UTF-8 y sin includes remotos.
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam titleFontSize 24
+skinparam titleFontColor #173A5E
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #526B83
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam packageBackgroundColor #F6F8FB
+skinparam packageBorderColor #A0AFC0
+skinparam componentBackgroundColor #EDF3FA
+skinparam componentBorderColor #526B83
+skinparam rectangleBackgroundColor #EDF3FA
+skinparam rectangleBorderColor #526B83
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #526B83
+skinparam noteBackgroundColor #FFF8E9
+skinparam noteBorderColor #B89B60
+skinparam noteFontSize 14
+skinparam legendFontSize 14
+skinparam legendBackgroundColor #F6F8FB
+skinparam legendBorderColor #BCC8D4
+skinparam footerFontSize 12
+skinparam footerFontColor #65768A
+footer Yalaza's - código local revisado el 03/12/2026. Un componente preparado no acredita despliegue.
+
+title Yalaza’s - Arquitectura completa actual: aplicaciones, datos y límites de confianza
+left to right direction
+skinparam databaseBackgroundColor #F1F7E6
+skinparam cloudBackgroundColor #F5F8FC
+
+package "1. Aplicación Android - Kotlin" as ANDROID {
+  component "Presentación por roles\nCliente / mesero / cocina\nrepartidor / administrador\nFragments, XML y ViewModel" as A_UI
+  component "Políticas de negocio\nConstructorPedido (Builder)\nDecoradoresProducto (Decorator)\nEstadoPedido (State)\nEstrategiaTarifaEntrega (Strategy)\nCalculadoraInsumos" as A_POL
+  component "Repositorios / fachada de compra\nPedidos, productos, promociones\ninsumos, estados, tarifa\nmesas, sucursales e imágenes" as A_REPO
+  component "ServiciosFirebase (Singleton)\nFirebase Android SDK\nAuthentication y Firestore" as A_SDK
+  artifact "Persistencia local\nAlmacenBorradorMesero\nSharedPreferences por UID\nBorrador + solicitudId estable" as A_LOCAL
+  component "Reparto en vivo\nFused Location / GPS\nRepositorioUbicacionRepartidor\nRepositorioRutaEstimada\nosmdroid y mapa" as A_MAP
+  A_UI --> A_POL : Configura / calcula
+  A_UI --> A_REPO : Solicita / observa
+  A_REPO --> A_POL : Valida / mapea
+  A_REPO --> A_SDK
+  A_UI --> A_LOCAL : Guarda / concilia
+  A_UI --> A_MAP
+  A_MAP --> A_SDK : Tracking por pedido
+}
+
+package "2. Panel web administrativo - AppWebAdmin" as WEB {
+  component "React / TypeScript / Bootstrap\nApp.tsx + pages/ + components/\nResumen / POS / Ventas\nUsuarios / Insumos / Mesas / Ajustes" as W_UI
+  component "Datos y dominio\nrepository.ts / domain.ts / catalogo.ts\nsucursales.ts y tarifa versionada\nonSnapshot y transacciones" as W_REPO
+  component "Revisión de comprobantes\nRevisionComprobantePago.tsx\nrepositorioComprobantes.ts\ncomprobantes.ts\nImagen vista + decisión transaccional" as W_PROOF
+  component "Documentos de venta en navegador\nDocumentoVenta.tsx\ndocumentosVenta.ts / pdfVentas.ts\nsalidaDocumentosVenta.ts\nTicket, nota, reporte, Excel e impresión" as W_DOC
+  component "firebase.ts\nFirebase JS SDK modular\nAuthentication y Firestore" as W_SDK
+  W_UI --> W_REPO
+  W_UI --> W_PROOF : Revisa pago
+  W_UI --> W_DOC : Genera / descarga
+  W_REPO --> W_SDK
+  W_PROOF --> W_SDK
+}
+
+package "3. Firebase - identidad, autorización y persistencia" as FIREBASE {
+  component "Firebase Authentication\nSesión y Firebase ID token" as AUTH #F1F7E6
+  component "firestore.rules\nRBAC desde users/{uid}.role + active\nPropiedad, campos y transiciones\ngetAfter para escrituras coordinadas" as RULES #FFF0F5
+  package "Cloud Firestore" as STORE {
+    database "Identidad\nusers/{uid}\nRol, activo, perfil y vehículo" as USERS
+    database "Carta y ofertas\nproducts / catalog_cards\npromotions" as CATALOG
+    database "Inventario\ningredients / recipes\nStock u, g y ml; recetas y salsas" as STOCK
+    database "Pedidos\norders/{orderId}\nEstado, líneas, importes, canal\nPago, actores e inventoryUsage" as ORDERS
+    database "Documentos por pedido\nprivado/comprobante: JPEG <=700 KiB\ntracking/actual: ubicación y fecha" as PRIVATE
+    database "Configuración y trazabilidad\nsettings/salon, branches, deliveryTariff\ndelivery_tariff_versions\nauditoria" as SETTINGS
+    ORDERS --> PRIVATE : Subcolecciones
+  }
+  RULES --> STORE : Autoriza SDK cliente\nNo oculta campos de un documento leído
+  RULES ..> USERS : Consulta rol y activo
+}
+
+package "4. Dependencias externas utilizadas" as EXTERNAL {
+  cloud "Cloudinary / CDN\nFotos públicas y miniaturas\nPreset de subida sin firma\nComprobantes excluidos" as CLOUDINARY
+  cloud "OpenStreetMap + OSRM\nMapa y polilínea aproximada\nSin garantía de tráfico/ETA\nOSRM de demostración" as ROUTE
+  actor "Comprobación manual del dinero\nAdministrador: Yape / Plin / transferencia\nMesero: cobro en mesa\nRepartidor: efectivo del delivery" as MANUAL
+}
+
+package "5. OrderApi - preparada, por activar" as API #FFF8EA {
+  component "HTTPS POST /api/orders\nlib/http.js\nFirebase ID token + CORS\ncreate / cancel" as HTTP
+  component "lib/orderService.js\nRelee productos, promociones, recetas y tarifa\nRecalcula totales y demanda agregada\nTransacción: pedido + descuento de insumos\nrequestId estable y devolución única" as SERVICE
+  component "Firebase Admin SDK\nCredencial de servidor privada\nAutorización propia: no usa Rules" as ADMIN_SDK
+  HTTP --> SERVICE
+  SERVICE --> ADMIN_SDK
+}
+
+A_SDK --> AUTH : Autentica / renueva sesión
+W_SDK --> AUTH : Autentica administrador
+A_SDK <--> RULES : Lectura / escritura / snapshots\nsegún rol y documento
+W_SDK <--> RULES : Lectura / escritura / snapshots
+A_REPO --> CLOUDINARY : HTTPS: subida pública y fotos
+W_REPO --> CLOUDINARY : HTTPS: productos
+A_MAP --> ROUTE : HTTPS: cartografía / ruta
+MANUAL ..> W_PROOF : Comprueba abono antes de aprobar
+MANUAL ..> A_UI : Confirma cobro presencial
+A_REPO ..> HTTP : ORDER_API_URL al activar\nrequestId + token
+W_REPO ..> HTTP : VITE_ORDER_API_URL al activar
+HTTP ..> AUTH : Verifica token
+ADMIN_SDK ..> STORE : Escritura privilegiada\ntransaccional
+
+note bottom of A_REPO
+  **Comportamiento mientras la API no esté activa**
+  MESA Android: pedido + descuento en una transacción temporal.
+  Cliente y POS: comprueban disponibilidad; no descuentan stock.
+  La carta oculta pausados, recetas inválidas y stock insuficiente.
+  awaitClose libera las escuchas del flujo de productos.
+end note
+note bottom of W_PROOF
+  paymentProofStatus: EN_REVISION / APROBADO / RECHAZADO.
+  Aprobar registra PAGADO y UID/fecha, sin cambiar status.
+  Privado: solo dueño y administrador leen la imagen.
+  La revisión digital no bloquea automáticamente la entrega.
+end note
+note bottom of SETTINGS
+  Tarifa vigente + versión histórica; no recalcula pedidos anteriores.
+  Sucursal modifica nombre/dirección visibles, no separa operaciones.
+  El origen geográfico de la tarifa permanece fijo en el código.
+end note
+note bottom of API
+  Falta alojamiento HTTPS y configurar URL en Android/web.
+  Cerrar creación directa con reglas atómicas solo tras migrar clientes.
+  El servidor necesita validar por sí mismo identidad, rol y negocio.
+end note
+legend bottom
+  **Trazo continuo:** dependencia implementada. **Discontinuo hacia OrderApi / ámbar:** activación pendiente.
+  La dependencia discontinua entre módulos expresa consulta o colaboración, no un servicio ya publicado.
+  **Datos bancarios:** no se publican en Cloudinary ni se incluyen en tickets/PDF. Sin integración bancaria automática ni facturación fiscal.
+  **Estado real:** capas y MVVM parcial; no se acredita Clean Architecture completa, Hilt, Factory Method de paneles ni roles por Custom Claims.
+  **Código conservado:** functions/ y storage.rules corresponden a una alternativa de imágenes no usada por el flujo vigente.
+  **Por incorporar/configurar:** Hosting del panel, CI/CD, FCM, Crashlytics y Performance Monitoring. No son componentes activos de este gráfico.
+  El diagrama describe código local; publicar reglas y probar dispositivos son verificaciones separadas.
+endlegend
+@enduml

@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Yalazas OrderApi entorno de ensayo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Contrato preparado. Configurar URL de ensayo e ID token vigente; no contiene credenciales."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.ejemplo.test"
+    },
+    {
+      "key": "idToken",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": "0123456789abcdef0123456789abcdef"
+    },
+    {
+      "key": "orderId",
+      "value": "0123456789abcdef0123456789abcdef"
+    }
+  ],
+  "item": [
+    {
+      "name": "Crear pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{idToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"create\",\n  \"order\": {\n    \"requestId\": \"{{requestId}}\",\n    \"items\": [\n      {\n        \"productId\": \"bbq\",\n        \"quantity\": 1,\n        \"selectedSauces\": []\n      }\n    ],\n    \"serviceType\": \"RETIRO\",\n    \"isDelivery\": false,\n    \"address\": \"Recojo en el local\",\n    \"paymentMethod\": \"YAPE\",\n    \"expectedTotal\": 20\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "Cancelar pedido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{idToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"cancel\",\n  \"orderId\": \"{{orderId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/orders"
+      }
+    }
+  ]
+}

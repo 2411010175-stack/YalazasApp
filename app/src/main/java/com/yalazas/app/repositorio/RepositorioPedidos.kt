@@ -31,7 +31,8 @@ data class SolicitudPedido(
     val deliveryTariffVersion: Int = 0,
     val serviceType: String = "",
     val tableNumber: Int = 0,
-    val customerName: String = ""
+    val customerName: String = "",
+    val requestId: String = ""
 )
 
 /** Fachada del checkout: valida el pedido y concentra su escritura en Firestore. */
@@ -69,6 +70,8 @@ object RepositorioPedidos {
         }
 
         if (ApiPedidosAtomicos.configurada) {
+            // Solo la API publicada reserva insumos y crea el pedido en una misma
+            // transacción. Sin su URL, se conserva el flujo directo anterior.
             ApiPedidosAtomicos.crear(request) { resultado ->
                 resultado.onSuccess { if (request.serviceType != "MESA") RepositorioCarrito.vaciarCarrito() }
                 onResult(resultado)
@@ -76,6 +79,29 @@ object RepositorioPedidos {
             return
         }
 
+        // La fachada elige la transacción de inventario para mesa y conserva el flujo actual para los demás canales.
+        registrarPedidoDirecto(request, onResult)
+    }
+
+    /** Consulta el servidor, no la caché, para conciliar una confirmación de resultado incierto. */
+    fun consultarComandaMesa(id: String, meseroId: String, onResult: (Result<Boolean>) -> Unit) {
+        if (!id.matches(Regex("[0-9a-fA-F]{32}")) || meseroId.isBlank()) {
+            onResult(Result.failure(IllegalArgumentException("La comanda pendiente no es válida.")))
+            return
+        }
+        ServiciosFirebase.firestore.collection("orders").document(id)
+            .get(Source.SERVER)
+            .addOnSuccessListener { existente ->
+                when {
+                    !existente.exists() -> onResult(Result.success(false))
+                    existente.getString("serviceType") == "MESA" &&
+                        existente.getString("waiterId") == meseroId -> onResult(Result.success(true))
+                    else -> onResult(Result.failure(IllegalStateException("El identificador de comanda ya está en uso.")))
+                }
+            }.addOnFailureListener { onResult(Result.failure(it)) }
+    }
+
+    private fun registrarPedidoDirecto(request: SolicitudPedido, onResult: (Result<String>) -> Unit) {
         val profile = request.profile
         val total = request.totalAmount
         val enMesa = request.serviceType == "MESA"
@@ -126,28 +152,16 @@ object RepositorioPedidos {
             "timestamp" to FieldValue.serverTimestamp()
         )
 
-        // Una comanda abierta antes de un agotamiento debe revisarse contra el servidor.
+        if (enMesa) {
+            registrarComandaConInventario(request, orderData, onResult)
+            return
+        }
+
+        // Los demás pedidos conservan el flujo directo hasta activar OrderApi.
         validarExistencias(request.items) { validacion ->
             validacion.onSuccess {
                 val db = ServiciosFirebase.firestore
-                if (enMesa) {
-                    // La comanda y la configuración se leen en la misma transacción: una mesa retirada
-                    // mientras se confirma el pedido deja de ser válida antes de guardarlo.
-                    val referenciaSalon = db.collection("settings").document("salon")
-                    val referenciaPedido = db.collection("orders").document()
-                    db.runTransaction { transaccion ->
-                        val salon = transaccion.get(referenciaSalon)
-                        val mesas = if (salon.exists()) (salon.get("tableNumbers") as? List<*>)
-                            .orEmpty().mapNotNull { (it as? Number)?.toInt() }
-                        else RepositorioMesas.mesasIniciales
-                        require(request.tableNumber in mesas) {
-                            "La mesa ${request.tableNumber} ya no está disponible. Elige otra mesa."
-                        }
-                        transaccion.set(referenciaPedido, orderData)
-                        referenciaPedido.id
-                    }.addOnSuccessListener { id -> onResult(Result.success(id)) }
-                        .addOnFailureListener { error -> onResult(Result.failure(error)) }
-                } else if (request.isDelivery) {
+                if (request.isDelivery) {
                     // Una tarifa modificada mientras el cliente confirmaba invalida el importe anterior.
                     val referenciaTarifa = db.collection("settings").document("deliveryTariff")
                     val referenciaPedido = db.collection("orders").document()
@@ -177,13 +191,103 @@ object RepositorioPedidos {
         }
     }
 
-    /** Verifica la demanda agregada de la cesta antes de registrar el pedido. */
+    /** Descuenta la receta y crea la comanda en una sola transacción, sin saldo negativo ni doble descuento al reintentar. */
+    private fun registrarComandaConInventario(
+        request: SolicitudPedido,
+        orderData: HashMap<String, Any>,
+        onResult: (Result<String>) -> Unit
+    ) {
+        val db = ServiciosFirebase.firestore
+        val orderId = request.requestId.ifBlank { db.collection("orders").document().id }
+        val pedidoRef = db.collection("orders").document(orderId)
+        val salonRef = db.collection("settings").document("salon")
+        val productos = request.items.map { it.product.id }.distinct()
+        db.runTransaction { tx ->
+            val existente = tx.get(pedidoRef)
+            if (existente.exists()) {
+                require(existente.getString("waiterId") == request.profile.uid &&
+                    existente.getLong("inventoryVersion") == 1L) {
+                    "El identificador de la comanda ya está en uso."
+                }
+                return@runTransaction orderId
+            }
+            val salon = tx.get(salonRef)
+            val mesas = if (salon.exists()) (salon.get("tableNumbers") as? List<*>)
+                .orEmpty().mapNotNull { (it as? Number)?.toInt() }
+            else RepositorioMesas.mesasIniciales
+            require(request.tableNumber in mesas) { "La mesa ya no está disponible. Elige otra mesa." }
+
+            val catalogo = productos.associateWith { id ->
+                val doc = tx.get(db.collection("products").document(id))
+                require(doc.exists()) { "Un producto ya no existe. Actualiza la carta." }
+                Product.desdeSnapshot(doc) ?: error("No se pudo leer el producto $id.")
+            }
+            val recetas = productos.associateWith { id ->
+                val doc = tx.get(db.collection("recipes").document(id))
+                require(doc.exists()) { "Falta la receta de un producto. Actualiza la carta." }
+                doc.toObject(RecetaProducto::class.java)?.apply { productId = id }
+                    ?: error("No se pudo leer la receta de $id.")
+            }
+            val idsInsumos = recetas.values.flatMap { receta ->
+                receta.ingredients.map { it.ingredientId } + receta.sauceIngredients.values
+            }.filter(String::isNotBlank).distinct()
+            require(idsInsumos.size <= 100) { "La comanda usa demasiados insumos." }
+            val insumos = idsInsumos.associateWith { id ->
+                val doc = tx.get(db.collection("ingredients").document(id))
+                require(doc.exists()) { "Falta un insumo de la receta. Actualiza la carta." }
+                doc.toObject(Insumo::class.java)?.apply { this.id = id }
+                    ?: error("No se pudo leer el insumo $id.")
+            }
+
+            val demanda = mutableMapOf<String, Double>()
+            request.items.forEach { item ->
+                val producto = catalogo.getValue(item.product.id)
+                val receta = recetas.getValue(item.product.id)
+                require(producto.isAvailable && CalculadoraInsumos.evaluarProducto(receta, producto, insumos).disponible) {
+                    "${producto.name} ya no está disponible. Actualiza la carta."
+                }
+                require(item.selectedSauces.all { it in CalculadoraInsumos.salsasDisponibles(receta, producto, insumos) }) {
+                    "Una salsa ya no está disponible. Actualiza la comanda."
+                }
+                val lineas = CalculadoraInsumos.demandaArticulo(receta, producto, item.selectedSauces)
+                    ?: error("Revisa las salsas de ${producto.name}.")
+                lineas.forEach { linea ->
+                    demanda[linea.ingredientId] = (demanda[linea.ingredientId] ?: 0.0) +
+                        linea.quantity * item.quantity
+                }
+            }
+            require(demanda.isNotEmpty() && demanda.size <= 15) { "La comanda supera el límite de insumos; divídela." }
+            demanda.forEach { (id, cantidad) ->
+                val insumo = insumos.getValue(id)
+                require(cantidad.isFinite() && cantidad > 0.0 && insumo.stock.isFinite() &&
+                    insumo.stock >= cantidad && insumo.stock >= insumo.pauseThreshold) {
+                    "${insumo.name} no alcanza para esta comanda. Actualiza la carta."
+                }
+            }
+            orderData["inventoryVersion"] = 1
+            orderData["inventoryUsage"] = demanda.toMap()
+            orderData["inventoryRestored"] = false
+            demanda.forEach { (id, cantidad) ->
+                tx.update(db.collection("ingredients").document(id), mapOf(
+                    "stock" to (insumos.getValue(id).stock - cantidad).coerceAtLeast(0.0),
+                    "lastConsumedOrderId" to orderId
+                ))
+            }
+            tx.set(pedidoRef, orderData)
+            orderId
+        }.addOnSuccessListener { onResult(Result.success(it)) }
+            .addOnFailureListener { onResult(Result.failure(it)) }
+    }
+
+    /**
+     * Verifica demanda con lecturas del servidor. Esta comprobación del flujo directo
+     * no descuenta stock: varios clientes todavía pueden leer el mismo saldo.
+     */
     private fun validarExistencias(items: List<ArticuloCarrito>, onResult: (Result<Unit>) -> Unit) {
         val db = ServiciosFirebase.firestore
         db.collection("products").get(Source.SERVER).addOnSuccessListener { productosSnapshot ->
-            val productos = productosSnapshot.documents.mapNotNull { doc ->
-                doc.toObject(Product::class.java)?.apply { id = doc.id }
-            }.associateBy(Product::id)
+            val productos = productosSnapshot.documents.mapNotNull(Product::desdeSnapshot)
+                .associateBy(Product::id)
             db.collection("recipes").get(Source.SERVER).addOnSuccessListener { recetasSnapshot ->
                 val recetas = recetasSnapshot.documents.mapNotNull { doc ->
                     doc.toObject(RecetaProducto::class.java)?.apply { productId = doc.id }
@@ -245,7 +349,11 @@ object RepositorioPedidos {
         if (ServiciosFirebase.auth.currentUser?.uid != request.profile.uid) {
             return "La sesión del cliente no coincide con el pedido. Vuelve a iniciar sesión."
         }
+        if (request.requestId.isNotBlank() && !request.requestId.matches(Regex("[0-9a-fA-F]{32}"))) {
+            return "El identificador del pedido no es válido."
+        }
         val enMesa = request.serviceType == "MESA"
+        if (enMesa && request.requestId.isBlank()) return "La comanda necesita un identificador para evitar descuentos duplicados."
         if (enMesa && (Role.desdeTexto(request.profile.role) != Role.MESERO ||
                     request.tableNumber !in 1..200 || request.isDelivery ||
                     request.deliveryFee != 0.0 || request.deliveryDistanceKm != 0.0)) {

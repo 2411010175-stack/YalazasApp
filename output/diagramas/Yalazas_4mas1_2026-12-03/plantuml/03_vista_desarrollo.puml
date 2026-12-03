@@ -1,0 +1,105 @@
+@startuml
+' Fuente independiente; UTF-8 y sin includes remotos.
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam titleFontSize 24
+skinparam titleFontColor #173A5E
+skinparam shadowing false
+skinparam dpi 150
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #526B83
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 8
+skinparam packageBackgroundColor #F6F8FB
+skinparam packageBorderColor #A0AFC0
+skinparam componentBackgroundColor #EDF3FA
+skinparam componentBorderColor #526B83
+skinparam rectangleBackgroundColor #EDF3FA
+skinparam rectangleBorderColor #526B83
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #526B83
+skinparam noteBackgroundColor #FFF8E9
+skinparam noteBorderColor #B89B60
+skinparam noteFontSize 14
+skinparam legendFontSize 14
+skinparam legendBackgroundColor #F6F8FB
+skinparam legendBorderColor #BCC8D4
+skinparam footerFontSize 12
+skinparam footerFontColor #65768A
+footer Yalaza's - código local revisado el 03/12/2026. Un componente preparado no acredita despliegue.
+
+title Yalaza’s - Vista de desarrollo: organización real del código
+left to right direction
+
+package "Android - app/src/main/java/com/yalazas/app" as ANDROID {
+  component "ui/ + Fragments\nCliente, mesero, cocina,\nreparto y administración" as A_UI
+  component "modelovista/\nModeloVistaMenu\nModeloVistaAutenticacion\n\nui/mesero/ModeloVistaMesero" as A_VM
+  component "ui/mesero/AlmacenBorradorMesero\nSharedPreferences por UID\nmesa, líneas, paso y solicitudId" as A_DRAFT
+  component "repositorio/\nRepositorioPedidos / Productos\nEstadosPedido / Insumos / Imagenes\nTarifasEntrega / Mesas / Sucursales\nUbicacionRepartidor / RutaEstimada" as A_REPO
+  component "repositorio/ConstructorPedido\nBuilder de SolicitudPedido" as A_BUILD
+  component "model/\nOrder / Product / TarjetaCatalogo\nInsumo / RecetaProducto\nEstadoPedido / DecoradoresProducto" as A_MODEL
+  component "utilidades/\nEstrategiaTarifaEntrega\nCalculadoraTarifaEntrega\nImagenCatalogo / FachadaPagos" as A_UTIL
+  component "repositorio/ServiciosFirebase\nobject + lazy\nAuth y Firestore compartidos" as A_FB
+  component "repositorio/ApiPedidosAtomicos\nHTTPS + Firebase ID token\nrequestId persistido" as A_API #FFF2DB
+  component "res/ y AndroidManifest.xml\nVistas, textos, colores, permisos" as A_RES
+  A_UI --> A_VM : Observa / solicita
+  A_VM --> A_REPO : Acceso a datos
+  A_VM --> A_DRAFT : Persiste / recupera
+  A_UI ..> A_REPO : Accesos directos existentes
+  A_UI ..> A_FB : Algunos listeners directos
+  A_UI --> A_BUILD
+  A_UI --> A_RES
+  A_BUILD --> A_MODEL
+  A_REPO --> A_MODEL
+  A_REPO --> A_UTIL
+  A_REPO --> A_FB
+  A_REPO ..> A_API : Si URL está configurada
+}
+
+package "AppWebAdmin/src - React + TypeScript + Bootstrap" as WEB {
+  component "main.tsx / App.tsx\npages/ + components/\nResumen, POS, ventas, usuarios,\ninventario, mesas y ajustes" as W_UI
+  component "repository.ts\nOperaciones, onSnapshot\ny cambios administrativos" as W_REPO
+  component "repositorioComprobantes.ts\nLectura y revisión transaccional\ndel documento privado" as W_PROOF
+  component "domain.ts / catalogo.ts\ncomprobantes.ts / sucursales.ts\nModelos y funciones de dominio" as W_DOMAIN
+  component "components/DocumentoVenta.tsx\ndocumentosVenta.ts / pdfVentas.ts\nsalidaDocumentosVenta.ts\nTicket, nota, PDF e impresión" as W_DOC
+  component "firebase.ts\nFirebase JS SDK modular" as W_FB
+  W_UI --> W_REPO
+  W_UI --> W_PROOF : Visor de revisión
+  W_UI --> W_DOMAIN
+  W_UI --> W_DOC : Genera en navegador
+  W_REPO --> W_PROOF : Delega pagos
+  W_REPO --> W_DOMAIN
+  W_REPO --> W_FB
+  W_PROOF --> W_DOMAIN
+  W_PROOF --> W_FB
+  W_DOC --> W_DOMAIN
+}
+
+package "OrderApi - preparada, por activar" as API #FFF8EA {
+  component "server.js / api/orders.js\nlib/http.js\nPOST, token y CORS" as API_HTTP
+  component "lib/orderService.js\nRecálculo de precio / tarifa\nDemanda e idempotencia\nTransacción pedido + stock" as API_SERVICE
+  component "Firebase Admin SDK\nCredencial solo de servidor" as API_SDK
+  API_HTTP --> API_SERVICE
+  API_HTTP --> API_SDK : Verifica token
+  API_SERVICE --> API_SDK
+}
+A_API ..> API_HTTP : Activación mediante URL HTTPS
+W_REPO ..> API_HTTP : VITE_ORDER_API_URL al activar
+
+artifact "Contratos compartidos\nfirestore.rules / storage.rules\nfields y colecciones persistidos" as RULES
+A_FB --> RULES : Debe cumplir
+W_FB --> RULES : Debe cumplir
+note bottom of RULES
+  Admin SDK valida por sí mismo; no depende de Security Rules.
+  No renombrar users, products, orders ni role sin migración.
+end note
+legend bottom
+  Arquitectura por capas con MVVM parcial: varios Fragment todavía acceden a datos directamente.
+  Los modelos conocen tipos Firebase. No hay Hilt/Dagger ni Clean Architecture completa.
+  Los documentos de venta se generan en el navegador; no existe un endpoint de reportes activo.
+  functions/ conserva una alternativa de imágenes que no participa en el flujo actual. CI/CD está por configurar.
+endlegend
+@enduml

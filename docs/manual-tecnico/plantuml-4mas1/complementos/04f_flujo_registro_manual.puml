@@ -1,0 +1,35 @@
+@startuml
+title Yalaza's - Registro y recuperación de la comanda
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #50697C
+skinparam activity {
+  BackgroundColor #EBF1F5
+  BorderColor #7890A1
+  DiamondBackgroundColor #EBF1F5
+  DiamondBorderColor #7890A1
+  FontColor #172B3A
+}
+start
+:Elegir productos y canal;
+if (Pedido de MESA?) then (Sí)
+  :Seleccionar mesa; guardar\nborrador e ID estable;
+  if (Sin conexión?) then (Sí)
+    :Conservar comanda;\nreintentar al recuperar red;
+    :Consultar el mismo ID\npara conciliar el resultado;
+  else (No)
+  endif
+else (DELIVERY)
+  :Elegir dirección, salsas\ny método de pago;
+endif
+:ConstructorPedido genera\nSolicitudPedido;
+:Validar disponibilidad\ny confirmar registro;
+if (Confirmado en servidor?) then (Sí)
+  :PENDIENTE; limpiar\nborrador si corresponde;
+  :A - Continúa en preparación\ny entrega del pedido;
+else (No)
+  :Mostrar causa; conservar\nborrador e ID para reintentar;
+endif
+stop
+@enduml

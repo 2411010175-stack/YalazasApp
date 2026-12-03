@@ -3,7 +3,14 @@ package com.yalazas.app.ui.mesero
 import android.app.Dialog
 import android.content.DialogInterface
 import android.content.res.ColorStateList
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -23,9 +30,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.chip.Chip
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
+import com.yalazas.app.ui.dialogos.AvisosYalazas
+import com.yalazas.app.ui.dialogos.TipoAviso
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.MetadataChanges
 import com.yalazas.app.R
 import com.yalazas.app.databinding.DialogoCobroMesaBinding
 import com.yalazas.app.databinding.DialogoProductoMesaBinding
@@ -46,6 +56,7 @@ import com.yalazas.app.repositorio.ServiciosFirebase
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
+import java.util.UUID
 
 /** Salón: toma pedidos sin usar el carrito del cliente y sigue las mesas en tiempo real. */
 class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
@@ -55,7 +66,16 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
     private val modeloVista: ModeloVistaMesero by viewModels()
     private var escuchaPedidos: ListenerRegistration? = null
     private var escuchaMesas: ListenerRegistration? = null
+    private var monitorRed: ConnectivityManager.NetworkCallback? = null
+    private val manejador = Handler(Looper.getMainLooper())
+    private var esperaEnvio: Runnable? = null
+    private var intentoEnvio = 0
+    private var intentosEnVuelo = 0
     private val borrador get() = modeloVista.borrador
+    private var envioEnCurso = false
+    private var ausenciaConfirmada = false
+    private var conciliacionEnCurso = false
+    private var comandaFinalizada = false
     private var catalogo = emptyList<Product>()
     private var pedidos = emptyList<Order>()
     private var mesasActivas = emptyList<Int>()
@@ -85,14 +105,18 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         mesaSeleccionada = savedInstanceState?.getInt(CLAVE_MESA_SELECCIONADA)
             ?: arguments?.getInt(CLAVE_MESA_SELECCIONADA) ?: 0
         pasoNuevaComanda = savedInstanceState?.getInt(CLAVE_PASO_COMANDA) ?: 1
+        if (mostrarNuevaComanda) restaurarBorrador()
         if (mostrarNuevaComanda && pasoNuevaComanda == 3 && borrador.isEmpty()) pasoNuevaComanda = 2
         binding.tvSaludoMesero.text = "Hola, ${perfil.name.ifBlank { "mesero" }} · Comandas del local en tiempo real"
         adaptadorCatalogo = AdaptadorProductosMesa(::configurarProducto)
         adaptadorPedidos = AdaptadorPedidosMesa(::confirmarCobro)
         adaptadorMesas = AdaptadorMesasSalon()
         adaptadorSelectorMesas = AdaptadorMesasSalon { numero ->
-            mesaSeleccionada = numero
-            actualizarEstadoVisualMesas()
+            if (permitirEditarBorrador()) {
+                mesaSeleccionada = numero
+                persistirBorrador()
+                actualizarEstadoVisualMesas()
+            }
         }
         binding.listaMesasSalon.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.listaMesasSalon.adapter = adaptadorMesas
@@ -114,6 +138,10 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         binding.btnLibresMesero.setOnClickListener { cambiarFiltro(FiltroMesas.LIBRES) }
         binding.btnOcupadasMesero.setOnClickListener { cambiarFiltro(FiltroMesas.OCUPADAS) }
         binding.inputBuscarProductoMesa.addTextChangedListener { filtrarCatalogo() }
+        if (mostrarNuevaComanda) {
+            binding.inputClienteMesa.addTextChangedListener { persistirBorrador() }
+            binding.inputNotaMesa.addTextChangedListener { persistirBorrador() }
+        }
         binding.btnGuardarComandaMesero.setOnClickListener { confirmarComanda() }
         binding.btnSalirMesero.setOnClickListener {
             DialogoCerrarSesion.crear("¿Deseas salir del panel de mesero?")
@@ -140,9 +168,40 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
             }
         }
         mostrarBorrador()
+        actualizarBloqueoBorrador()
         escucharMesas()
         escucharPedidos()
         if (mostrarNuevaComanda) observarCarta()
+        if (mostrarNuevaComanda) observarRecuperacionRed()
+        if (mostrarNuevaComanda && modeloVista.solicitudPendienteId.isNotBlank()) reconciliarComanda()
+    }
+
+    private fun gestorRed(): ConnectivityManager =
+        requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+
+    private fun hayConexion(): Boolean {
+        val gestor = gestorRed()
+        val capacidades = gestor.getNetworkCapabilities(gestor.activeNetwork) ?: return false
+        return capacidades.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+            capacidades.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    /** Al volver la red se comprueba el ID guardado, sin enviar automáticamente otra comanda. */
+    private fun observarRecuperacionRed() {
+        val gestor = gestorRed()
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onCapabilitiesChanged(network: Network, capacidades: NetworkCapabilities) {
+                if (!capacidades.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return
+                manejador.post {
+                    if (_binding != null && mostrarNuevaComanda &&
+                        modeloVista.solicitudPendienteId.isNotBlank() && hayConexion()) reconciliarComanda()
+                }
+            }
+        }
+        gestor.registerNetworkCallback(
+            NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), callback
+        )
+        monitorRed = callback
     }
 
     private var mesaSeleccionada: Int = 0
@@ -167,12 +226,13 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
             irAPaso(3)
         }
         binding.btnVolverACartaPaso3.setOnClickListener {
-            irAPaso(2)
+            if (permitirEditarBorrador()) irAPaso(2)
         }
     }
 
     private fun irAPaso(paso: Int) {
         pasoNuevaComanda = paso
+        if (mostrarNuevaComanda) persistirBorrador()
         binding.subpanelPaso1Mesa.visibility = if (paso == 1) View.VISIBLE else View.GONE
         binding.subpanelPaso2Carta.visibility = if (paso == 2) View.VISIBLE else View.GONE
         binding.subpanelPaso3Resumen.visibility = if (paso == 3) View.VISIBLE else View.GONE
@@ -202,11 +262,11 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
             findNavController().navigateUp()
             return
         }
-        MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setTitle("Salir del nuevo pedido")
-            .setMessage("Los platos agregados a esta comanda se perderán.")
+            .setMessage("La comanda quedará guardada en este dispositivo para retomarla después.")
             .setNegativeButton("Continuar pedido", null)
-            .setPositiveButton("Salir") { _, _ -> findNavController().navigateUp() }
+            .setPositiveButton("Guardar y salir") { _, _ -> findNavController().navigateUp() }
             .show()
     }
 
@@ -230,7 +290,8 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
             if (_binding == null) return@escuchar
             val seleccionAnterior = mesaSeleccionada
             mesasActivas = numeros
-            if (mesaSeleccionada != 0 && mesaSeleccionada !in mesasActivas) {
+            if (mesaSeleccionada != 0 && mesaSeleccionada !in mesasActivas &&
+                modeloVista.solicitudPendienteId.isBlank()) {
                 mesaSeleccionada = 0
                 if (mostrarNuevaComanda) irAPaso(1)
                 aviso("La mesa $seleccionAnterior fue retirada. Selecciona otra.", true)
@@ -240,7 +301,7 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         }, {
             if (_binding == null) return@escuchar
             mesasActivas = emptyList()
-            mesaSeleccionada = 0
+            if (modeloVista.solicitudPendienteId.isBlank()) mesaSeleccionada = 0
             actualizarEstadoVisualMesas()
             mostrarPedidos()
             aviso("No se pudo cargar la lista de mesas. Revisa la conexión.", true)
@@ -288,6 +349,7 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
 
     /** El mesero configura cantidad, notas y salsas sin alterar el producto de la carta. */
     private fun configurarProducto(producto: Product) {
+        if (!permitirEditarBorrador()) return
         val vista = DialogoProductoMesaBinding.inflate(layoutInflater)
         vista.tvTituloProductoMesa.text = producto.name
         vista.tvPrecioUnitarioMesa.text = "Precio base ${dinero(producto.price)}"
@@ -366,7 +428,13 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
             fila.tvDetalleBorradorMesa.text = "${articulo.quantity} × ${articulo.descripcionFinal}" +
                 if (articulo.notes.isBlank()) "" else "\nNota: ${articulo.notes}"
             fila.tvSubtotalBorradorMesa.text = dinero(articulo.subtotal)
-            fila.btnQuitarBorradorMesa.setOnClickListener { borrador.remove(articulo); mostrarBorrador() }
+            fila.btnQuitarBorradorMesa.setOnClickListener {
+                if (permitirEditarBorrador()) {
+                    borrador.remove(articulo)
+                    mostrarBorrador()
+                }
+            }
+            fila.btnQuitarBorradorMesa.isEnabled = modeloVista.solicitudPendienteId.isBlank()
             binding.contenedorBorradorMesero.addView(fila.root)
         }
         val total = borrador.sumOf { it.subtotal }
@@ -375,11 +443,12 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         binding.tvTotalMesero.text = "Total  ${dinero(total)}"
         binding.tvTotalPaso2.text = dinero(total)
         binding.tvCantidadPlatosBorrador.text = "$cantidadTotal plato(s) en comanda"
+        if (mostrarNuevaComanda && !comandaFinalizada) persistirBorrador()
     }
 
     private fun confirmarComanda() {
         val mesa = mesaSeleccionada
-        if (mesa !in mesasActivas) {
+        if (mesa !in mesasActivas && modeloVista.solicitudPendienteId.isBlank()) {
             aviso("Esta mesa ya no está disponible. Selecciona otra.", true)
             irAPaso(1)
             return
@@ -393,32 +462,164 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
     }
 
     private fun guardarComanda(mesa: Int) {
+        if (envioEnCurso) return
         val perfil = RepositorioAutenticacion.currentProfile ?: return
+        val nuevaId = modeloVista.solicitudPendienteId.isBlank()
+        if (nuevaId) modeloVista.solicitudPendienteId = UUID.randomUUID().toString().replace("-", "")
+        val id = modeloVista.solicitudPendienteId
+        if (!persistirBorrador()) {
+            if (nuevaId) modeloVista.solicitudPendienteId = ""
+            aviso("No se pudo guardar la comanda en el teléfono. Inténtalo de nuevo.", true)
+            return
+        }
+        // Sin red, la comanda permanece en el teléfono con el mismo ID y el botón sigue habilitado.
+        if (!hayConexion()) {
+            actualizarBloqueoBorrador()
+            aviso("Comanda guardada en este teléfono. Reconecta Internet y pulsa Reintentar confirmación.")
+            return
+        }
+        ausenciaConfirmada = false
+        actualizarBloqueoBorrador()
         val solicitud = try {
             ConstructorPedido.paraMesa(
                 perfil, mesa, binding.inputClienteMesa.text?.toString().orEmpty()
             ).agregarArticulos(borrador)
                 .agregarComentario(binding.inputNotaMesa.text?.toString().orEmpty())
-                .construir()
+                .construir().copy(requestId = id)
         } catch (error: Exception) {
+            if (nuevaId) {
+                modeloVista.solicitudPendienteId = ""
+                persistirBorrador()
+                actualizarBloqueoBorrador()
+            }
             aviso(error.message ?: "La comanda no es válida.", true)
             return
         }
-        binding.btnGuardarComandaMesero.isEnabled = false
+        envioEnCurso = true
+        intentosEnVuelo++
+        val intento = ++intentoEnvio
+        esperaEnvio?.let(manejador::removeCallbacks)
+        esperaEnvio = Runnable {
+            if (_binding != null && intento == intentoEnvio && envioEnCurso) {
+                envioEnCurso = false
+                actualizarBloqueoBorrador()
+                aviso("La confirmación tarda demasiado. Conservamos la comanda para reintentar.", true)
+                if (hayConexion()) reconciliarComanda()
+            }
+        }.also { manejador.postDelayed(it, 20_000) }
+        actualizarBloqueoBorrador()
         RepositorioPedidos.registrarPedido(solicitud) { resultado ->
+            intentosEnVuelo = (intentosEnVuelo - 1).coerceAtLeast(0)
             if (_binding == null) return@registrarPedido
-            binding.btnGuardarComandaMesero.isEnabled = true
+            if (intento == intentoEnvio) {
+                esperaEnvio?.let(manejador::removeCallbacks)
+                esperaEnvio = null
+            }
+            if (intento != intentoEnvio && resultado.isFailure) return@registrarPedido
+            envioEnCurso = false
+            actualizarBloqueoBorrador()
             resultado.onSuccess {
-                borrador.clear()
-                mostrarBorrador()
-                binding.inputClienteMesa.text?.clear()
-                binding.inputNotaMesa.text?.clear()
-                findNavController().previousBackStackEntry?.savedStateHandle?.set(
-                    CLAVE_MENSAJE_COMANDA, "Comanda enviada a cocina para mesa $mesa"
-                )
-                findNavController().navigateUp()
-            }.onFailure { aviso(it.message ?: "No se pudo guardar la comanda.", true) }
+                finalizarComandaConfirmada(id, mesa)
+            }.onFailure {
+                AvisosYalazas.errorPedido(this@MeseroDashboardFragment, it)
+                reconciliarComanda()
+            }
         }
+    }
+
+    private fun restaurarBorrador() {
+        if (modeloVista.restauradoDesdeDisco) return
+        val uid = RepositorioAutenticacion.currentProfile?.uid ?: return
+        val guardado = runCatching { AlmacenBorradorMesero.leer(requireContext(), uid) }
+            .onFailure { aviso("No se pudo recuperar la comanda guardada en este dispositivo.", true) }
+            .getOrNull()
+        if (guardado != null) {
+            borrador.clear()
+            borrador.addAll(guardado.articulos)
+            mesaSeleccionada = guardado.mesa
+            pasoNuevaComanda = guardado.paso
+            modeloVista.solicitudPendienteId = guardado.solicitudId
+            binding.inputClienteMesa.setText(guardado.cliente)
+            binding.inputNotaMesa.setText(guardado.nota)
+        }
+        modeloVista.restauradoDesdeDisco = true
+    }
+
+    private fun persistirBorrador(): Boolean {
+        if (!mostrarNuevaComanda || comandaFinalizada || _binding == null) return true
+        val uid = RepositorioAutenticacion.currentProfile?.uid ?: return false
+        return AlmacenBorradorMesero.guardar(requireContext(), uid, BorradorMeseroGuardado(
+            mesa = mesaSeleccionada,
+            paso = pasoNuevaComanda,
+            cliente = binding.inputClienteMesa.text?.toString().orEmpty(),
+            nota = binding.inputNotaMesa.text?.toString().orEmpty(),
+            articulos = borrador.toList(),
+            solicitudId = modeloVista.solicitudPendienteId
+        ))
+    }
+
+    /** Si una confirmación fue incierta, evita cambiarla hasta consultar el servidor. */
+    private fun permitirEditarBorrador(): Boolean {
+        if (modeloVista.solicitudPendienteId.isBlank()) return true
+        if (envioEnCurso || intentosEnVuelo > 0 || !ausenciaConfirmada) {
+            aviso("Primero comprobaremos si la comanda ya llegó a cocina.", true)
+            return false
+        }
+        modeloVista.solicitudPendienteId = ""
+        ausenciaConfirmada = false
+        persistirBorrador()
+        actualizarBloqueoBorrador()
+        mostrarBorrador()
+        return true
+    }
+
+    private fun actualizarBloqueoBorrador() {
+        if (!mostrarNuevaComanda || _binding == null) return
+        val pendiente = modeloVista.solicitudPendienteId.isNotBlank()
+        binding.inputClienteMesa.isEnabled = !pendiente
+        binding.inputNotaMesa.isEnabled = !pendiente
+        binding.btnGuardarComandaMesero.isEnabled = !envioEnCurso
+        binding.btnGuardarComandaMesero.text = when {
+            envioEnCurso -> "Confirmando comanda..."
+            pendiente -> "Reintentar confirmación"
+            else -> "Enviar comanda a cocina"
+        }
+    }
+
+    private fun reconciliarComanda() {
+        // Después de un corte se consulta el servidor con el ID guardado. Una
+        // respuesta de caché no demuestra si la comanda llegó o no a Firestore.
+        val id = modeloVista.solicitudPendienteId
+        val uid = RepositorioAutenticacion.currentProfile?.uid ?: return
+        if (id.isBlank() || conciliacionEnCurso || envioEnCurso || !hayConexion()) return
+        conciliacionEnCurso = true
+        RepositorioPedidos.consultarComandaMesa(id, uid) { resultado ->
+            conciliacionEnCurso = false
+            if (_binding == null || modeloVista.solicitudPendienteId != id) return@consultarComandaMesa
+            resultado.onSuccess { existe ->
+                if (existe) finalizarComandaConfirmada(id, mesaSeleccionada)
+                else {
+                    ausenciaConfirmada = true
+                    aviso("La comanda no se registró. Puedes reintentar o corregirla.")
+                }
+            }.onFailure {
+                ausenciaConfirmada = false
+                aviso("No se pudo comprobar la comanda: ${it.localizedMessage ?: "revisa la conexión"}", true)
+            }
+        }
+    }
+
+    private fun finalizarComandaConfirmada(id: String, mesa: Int) {
+        if (_binding == null || comandaFinalizada || modeloVista.solicitudPendienteId != id) return
+        comandaFinalizada = true
+        val uid = RepositorioAutenticacion.currentProfile?.uid
+        if (uid != null) AlmacenBorradorMesero.borrar(requireContext(), uid)
+        modeloVista.solicitudPendienteId = ""
+        borrador.clear()
+        findNavController().previousBackStackEntry?.savedStateHandle?.set(
+            CLAVE_MENSAJE_COMANDA, "Comanda enviada a cocina para mesa $mesa"
+        )
+        findNavController().navigateUp()
     }
 
     /** Una consulta de mesa permite ver las comandas de todos los meseros activos. */
@@ -426,7 +627,7 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         escuchaPedidos?.remove()
         escuchaPedidos = ServiciosFirebase.firestore.collection("orders")
             .whereEqualTo("serviceType", "MESA")
-            .addSnapshotListener { snapshot, error ->
+            .addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
                 if (_binding == null) return@addSnapshotListener
                 binding.progresoMesero.visibility = View.GONE
                 if (error != null) {
@@ -437,6 +638,14 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
                 pedidos = snapshot?.documents?.mapNotNull { documento ->
                     documento.toObject(Order::class.java)?.copy(id = documento.id)
                 }.orEmpty()
+                val pendiente = modeloVista.solicitudPendienteId
+                if (mostrarNuevaComanda && pendiente.isNotBlank() && snapshot?.metadata?.isFromCache == false) {
+                    if (pedidos.any { it.id == pendiente && it.waiterId == RepositorioAutenticacion.currentProfile?.uid }) {
+                        finalizarComandaConfirmada(pendiente, mesaSeleccionada)
+                        return@addSnapshotListener
+                    }
+                    if (!envioEnCurso) ausenciaConfirmada = true
+                }
                 mostrarPedidos()
                 actualizarEstadoVisualMesas()
                 if (mostrarNuevaComanda && pasoNuevaComanda == 3) actualizarAvisoMesaOcupada()
@@ -576,7 +785,7 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         }
         vista.inputMontoCobroMesa.addTextChangedListener { actualizarMetodo() }
         actualizarMetodo()
-        val dialogo = MaterialAlertDialogBuilder(requireContext())
+        val dialogo = ConstructorDialogoYalazas(requireContext())
             .setView(vista.root)
             .setNegativeButton("Volver", null)
             .setPositiveButton("Confirmar entrega", null)
@@ -630,12 +839,7 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
 
     private fun aviso(texto: String, error: Boolean = false) {
         if (_binding == null) return
-        Snackbar.make(binding.root, texto, Snackbar.LENGTH_LONG).apply {
-            setBackgroundTint(ContextCompat.getColor(requireContext(),
-                if (error) R.color.cocina_aviso_error else R.color.cocina_nav_bg))
-            setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
-            show()
-        }
+        AvisosYalazas.mostrar(this, texto, tipo = if (error) TipoAviso.ERROR else null)
     }
 
     private fun dinero(monto: Double) = String.format(Locale.getDefault(), "S/ %.2f", monto)
@@ -648,7 +852,18 @@ class MeseroDashboardFragment : Fragment(R.layout.fragment_mesero) {
         super.onSaveInstanceState(outState)
     }
 
+    override fun onStop() {
+        persistirBorrador()
+        super.onStop()
+    }
+
     override fun onDestroyView() {
+        monitorRed?.let { gestorRed().unregisterNetworkCallback(it) }
+        monitorRed = null
+        esperaEnvio?.let(manejador::removeCallbacks)
+        esperaEnvio = null
+        envioEnCurso = false
+        conciliacionEnCurso = false
         escuchaPedidos?.remove()
         escuchaMesas?.remove()
         escuchaPedidos = null

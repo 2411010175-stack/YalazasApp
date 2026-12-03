@@ -1,0 +1,76 @@
+{
+  "fecha": "2026-12-03",
+  "herramienta_exportacion": "Draw.io Desktop 32.8.0",
+  "paginas": 8,
+  "imagenes": 16,
+  "revision_visual": "8/8; correcciones de flechas y etiquetas aplicadas",
+  "modelos_sin_raster": true,
+  "archivos": [
+    {
+      "archivo": "00_arquitectura_completa",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "01_vista_logica",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "02_vista_desarrollo",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "03_vista_procesos",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "04_vista_fisica",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "05_vista_escenarios",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "06_patrones_gof",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    },
+    {
+      "archivo": "07_recuperacion_concurrencia",
+      "png": true,
+      "svg": true,
+      "objetos_editables": true
+    }
+  ],
+  "clasificadores_xmi": 45,
+  "xmi_ids_unicos": 181,
+  "xmi_referencias_resueltas": true,
+  "importacion_modelio_ejecutada": false,
+  "importacion_whimsical_lucid_ejecutada": false,
+  "mermaid_leido_por_drawio": true,
+  "configuracion_API": {
+    "ORDER_API_URL_local": false,
+    "VITE_ORDER_API_URL_.env": false,
+    "VITE_ORDER_API_URL_.env.local": false,
+    "VITE_ORDER_API_URL_.env.development": false,
+    "VITE_ORDER_API_URL_.env.development.local": false,
+    "VITE_ORDER_API_URL_.env.production": false,
+    "VITE_ORDER_API_URL_.env.production.local": false,
+    "VITE_ORDER_API_URL_entorno": false
+  },
+  "hosting_configurado": false,
+  "codigo_aplicacion_modificado": false
+}

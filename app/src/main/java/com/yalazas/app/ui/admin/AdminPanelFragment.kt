@@ -1,5 +1,6 @@
 package com.yalazas.app.ui.admin
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -13,7 +14,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -22,7 +22,7 @@ import coil.load
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.yalazas.app.ui.dialogos.ConstructorDialogoYalazas
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.yalazas.app.R
@@ -191,7 +191,7 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
                 tvImageStatus.text = "Foto subida. Guarda el producto para publicarla."
             }.onFailure { error ->
                 tvImageStatus.text = "No se pudo subir la foto."
-                Toast.makeText(requireContext(), error.localizedMessage ?: "Error de subida", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminPanelFragment, error.localizedMessage ?: "Error de subida", AvisosYalazas.LARGO)
             }
         }
     }
@@ -448,7 +448,7 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
         view.findViewById<MaterialButton>(R.id.btnDefaultImage).setOnClickListener {
             val category = etProductCategory.text.toString().trim()
             etProductImageUrl.setText(categoryDefaultImages[category] ?: fallbackDefaultImage)
-            Toast.makeText(requireContext(), "URL predeterminada aplicada", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminPanelFragment, "URL predeterminada aplicada", AvisosYalazas.CORTO)
         }
     }
 
@@ -626,13 +626,13 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
         val availableSauces = if (allowsSauces) obtenerSalsasSeleccionadas() else emptyList()
 
         if (name.isBlank() || priceStr.isBlank()) {
-            Toast.makeText(requireContext(), "Ingresa el nombre y el precio del producto", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminPanelFragment, "Ingresa el nombre y el precio del producto", AvisosYalazas.CORTO)
             return
         }
 
         val price = priceStr.toDoubleOrNull() ?: 0.0
         if (price <= 0.0) {
-            Toast.makeText(requireContext(), "El precio final debe ser mayor a 0", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminPanelFragment, "El precio final debe ser mayor a 0", AvisosYalazas.CORTO)
             return
         }
 
@@ -643,7 +643,7 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
         }
 
         if (allowsSauces && availableSauces.isEmpty()) {
-            Toast.makeText(requireContext(), "Selecciona al menos una salsa disponible para este producto o combo", Toast.LENGTH_SHORT).show()
+            AvisosYalazas.mostrar(this@AdminPanelFragment, "Selecciona al menos una salsa disponible para este producto o combo", AvisosYalazas.CORTO)
             return
         }
 
@@ -651,11 +651,11 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
         if (isOffer) {
             originalPrice = originalPriceStr.toDoubleOrNull() ?: 0.0
             if (originalPrice > 0.0 && originalPrice <= price) {
-                Toast.makeText(
-                    requireContext(),
+                AvisosYalazas.mostrar(
+                    this@AdminPanelFragment,
                     "El precio regular (S/ $originalPrice) debe ser mayor que el precio de oferta (S/ $price)",
-                    Toast.LENGTH_LONG
-                ).show()
+                    AvisosYalazas.LARGO
+                )
                 return
             }
 
@@ -724,8 +724,8 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
         )
 
         val lote = db.batch()
-        lote.set(docRef, product)
-        lote.set(db.collection("catalog_cards").document(docRef.id), TarjetaCatalogo.desde(product))
+        lote.set(docRef, product.mapaFirestore())
+        lote.set(db.collection("catalog_cards").document(docRef.id), TarjetaCatalogo.desde(product).mapaFirestore())
         lote.commit()
             .addOnSuccessListener {
                 val msg = if (!isEdit) {
@@ -735,11 +735,11 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
                 } else {
                     "¡Producto actualizado con éxito!"
                 }
-                Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminPanelFragment, msg, AvisosYalazas.LARGO)
                 findNavController().popBackStack()
             }
             .addOnFailureListener { e ->
-                Toast.makeText(requireContext(), "Error al guardar en Firestore: ${e.message}", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminPanelFragment, "Error al guardar en Firestore: ${e.message}", AvisosYalazas.LARGO)
                 btnSave.isEnabled = true
                 btnDelete.isEnabled = true
                 progresoGuardado.visibility = View.GONE
@@ -748,7 +748,7 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
 
     private fun mostrarConfirmacionEliminacion() {
         val product = editingProduct ?: return
-        MaterialAlertDialogBuilder(requireContext())
+        ConstructorDialogoYalazas(requireContext())
             .setTitle("Eliminar Producto")
             .setMessage("¿Estás seguro de que deseas eliminar \"${product.name}\" de la carta de Yalazas?")
             .setPositiveButton("Eliminar") { _, _ ->
@@ -773,11 +773,11 @@ class AdminPanelFragment : Fragment(R.layout.fragment_admin_panel) {
                 RepositorioPromociones.quitar(productId) { resultado ->
                     resultado.onFailure { Log.w("AdminPanelFragment", "No se pudo retirar la promoción", it) }
                 }
-                Toast.makeText(requireContext(), "Producto eliminado de la carta", Toast.LENGTH_SHORT).show()
+                AvisosYalazas.mostrar(this@AdminPanelFragment, "Producto eliminado de la carta", AvisosYalazas.CORTO)
                 findNavController().popBackStack()
             }
             .addOnFailureListener { e ->
-                Toast.makeText(requireContext(), "Error al eliminar: ${e.message}", Toast.LENGTH_LONG).show()
+                AvisosYalazas.mostrar(this@AdminPanelFragment, "Error al eliminar: ${e.message}", AvisosYalazas.LARGO)
                 btnSave.isEnabled = true
                 btnDelete.isEnabled = true
                 progresoGuardado.visibility = View.GONE

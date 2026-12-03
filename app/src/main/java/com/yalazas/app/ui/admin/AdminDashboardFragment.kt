@@ -16,6 +16,7 @@ import com.google.firebase.firestore.Query
 import com.yalazas.app.R
 import com.yalazas.app.model.OrderItem
 import com.yalazas.app.repositorio.ServiciosFirebase
+import com.yalazas.app.repositorio.RepositorioSucursales
 import com.yalazas.app.ui.admin.view.SalesChartView
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -27,6 +28,7 @@ class AdminDashboardFragment : Fragment(R.layout.fragment_admin_dashboard) {
 
     private val db = ServiciosFirebase.firestore
     private var ordersListener: ListenerRegistration? = null
+    private var sucursalesListener: ListenerRegistration? = null
     private lateinit var salesAdapter: AdaptadorVentasRecientes
     private lateinit var salesChartView: SalesChartView
 
@@ -62,6 +64,10 @@ class AdminDashboardFragment : Fragment(R.layout.fragment_admin_dashboard) {
         view.findViewById<ImageButton>(R.id.btnAdminSettings).setOnClickListener {
             findNavController().navigate(R.id.nav_admin_settings)
         }
+        sucursalesListener = RepositorioSucursales.escuchar(
+            alCambiar = { if (this.view === view) view.findViewById<TextView>(R.id.tvSucursalDashboardAdmin).text = it.activa.name },
+            alError = { /* Los indicadores de ventas siguen disponibles si falla esta lectura. */ }
+        )
 
         // 2. Configurar botón "Ver todas" sincronizado con la barra de navegación
         view.findViewById<TextView>(R.id.btnVerTodasVentas).setOnClickListener {
@@ -339,5 +345,7 @@ class AdminDashboardFragment : Fragment(R.layout.fragment_admin_dashboard) {
         super.onDestroyView()
         ordersListener?.remove()
         ordersListener = null
+        sucursalesListener?.remove()
+        sucursalesListener = null
     }
 }

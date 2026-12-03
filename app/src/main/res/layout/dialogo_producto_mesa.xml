@@ -32,7 +32,7 @@
                 android:contentDescription="Reducir cantidad"
                 android:padding="13dp"
                 android:src="@drawable/ic_remove"
-                android:tint="@color/white" />
+                app:tint="@color/white" />
             <TextView android:id="@+id/tvCantidadProductoMesa" android:layout_width="60dp"
                 android:layout_height="wrap_content" android:gravity="center" android:text="1"
                 android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" />
@@ -44,7 +44,7 @@
                 android:contentDescription="Aumentar cantidad"
                 android:padding="13dp"
                 android:src="@drawable/ic_add"
-                android:tint="@color/white" />
+                app:tint="@color/white" />
         </LinearLayout>
         <TextView android:id="@+id/tvAyudaSalsasMesa" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="16dp"

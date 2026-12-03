@@ -15,3 +15,51 @@
 .password-wrap{position:relative}.password-wrap .form-control{padding-right:47px}.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#d6dfd6;font-size:17px}.password-toggle:hover,.password-toggle:focus-visible{background:#303a32;color:#fff;outline:2px solid var(--lima);outline-offset:1px}
 @media(max-width:575px){.busqueda-global input{font-size:11px}.kpi-label,.kpi-foot{font-size:12px}.kpi-value{font-size:26px}.main-inner{overflow-x:hidden}}
 @media print{body{background:white;color:black}body *{visibility:hidden!important}.modal,.modal *,.ticket-print,.ticket-print *{visibility:visible!important}.modal{position:static!important;display:block!important;background:white!important;backdrop-filter:none!important}.modal-header,.modal-footer,.modal-body>*:not(.ticket-print){display:none!important}.modal-dialog{max-width:none!important;margin:0!important}.modal-content{border:0!important;box-shadow:none!important;background:white!important;color:black!important}.ticket-print{display:block!important;color:black!important;font-size:12px!important}.ticket-print *{color:black!important}.ticket-print .estado{border:1px solid #999;background:white}.ticket-print .tarjeta{border:0;background:white}.ticket-print .tabla-y{min-width:0}}
+
+/* Revisión privada de pagos: la imagen y las acciones permanecen en un mismo panel. */
+.revision-comprobante{margin-bottom:24px;padding:20px;border:1px solid #536347;border-radius:14px;background:#171f1a}
+.comprobante-cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.comprobante-cabecera h3{font-size:20px;font-weight:800;margin:6px 0}
+.comprobante-cabecera p{margin:0;font-size:13px;color:#bdc9bd}
+.comprobante-distribucion{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:20px}
+.comprobante-visor{min-width:0;border:1px solid #3d4c40;border-radius:12px;overflow:hidden;background:#101411}
+.comprobante-herramientas{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #354137;color:#d4dfd2;font-size:12px}
+.comprobante-herramientas button:disabled{opacity:.35;cursor:not-allowed}
+.comprobante-lienzo{max-height:56vh;min-height:240px;overflow:auto;padding:16px;background:repeating-conic-gradient(#141c16 0% 25%,#1a231c 0% 50%) 50% / 20px 20px}
+.comprobante-lienzo:focus-visible{outline:2px solid var(--lima);outline-offset:-3px}
+.comprobante-lienzo img{display:block;max-width:none;height:auto;margin:0 auto;border-radius:4px}
+.comprobante-meta{font-size:11px;color:#b3c1b0;padding:10px 12px;border-top:1px solid #354137}
+.comprobante-vacio{min-height:300px;padding:32px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;color:#b6c5b3;font-size:13px}
+.comprobante-vacio>i{font-size:36px;color:var(--lima)}
+.comprobante-vacio strong{font-size:16px;color:#fff}
+.comprobante-revision{font-size:13px;min-width:0}
+.comprobante-importe{padding:18px;background:#222e22;border:1px solid #52643f;border-radius:12px;margin-bottom:16px}
+.comprobante-importe span{display:block;color:#c8d3c2;font-size:12px}
+.comprobante-importe strong{display:block;font-size:30px;font-weight:800;color:var(--lima);margin-top:4px}
+.comprobante-instruccion{display:flex;gap:10px;line-height:1.6;color:#c3d0be;margin-bottom:16px}
+.comprobante-instruccion>i{font-size:20px;color:var(--lima)}
+.comprobante-instruccion p{margin:0}
+.comprobante-acciones{display:flex;flex-direction:column;gap:10px}
+.comprobante-acciones small{font-size:12px;color:#bdc9b7;line-height:1.6}
+.comprobante-confirmacion{padding:16px;background:#242e24;border:1px solid #627451;border-radius:12px}
+.comprobante-confirmacion>button{width:100%;margin-top:12px}
+.comprobante-confirmacion .form-check{display:flex;align-items:flex-start;gap:9px;padding-left:0;line-height:1.6}
+.comprobante-confirmacion .form-check-input{float:none;flex-shrink:0;margin-left:0;margin-top:4px}
+.comprobante-confirmacion .form-check-label{font-size:13px}
+.comprobante-error{padding:14px;background:#3c2430;border:1px solid #a15a73;border-radius:10px;color:#ffd5e3;margin:12px 0;line-height:1.6}
+.comprobante-error>button{display:block;margin-top:10px}
+.comprobante-resuelto{display:flex;gap:9px;align-items:flex-start;color:#c8dfbd;line-height:1.6}
+@media(max-width:767px){.revision-comprobante{padding:14px}.comprobante-distribucion{grid-template-columns:1fr}.comprobante-cabecera{flex-direction:column}.comprobante-lienzo{max-height:50vh}.comprobante-cabecera h3{font-size:18px}}
+@media print{.revision-comprobante{display:none!important}}
+.acceso-comprobante{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:175px}
+.acceso-comprobante .estado{font-size:12px;white-space:normal}
+.acceso-comprobante .btn{font-size:13px;white-space:nowrap}
+.acceso-comprobante-pendiente{font-size:12px;color:var(--rosa-claro)}
+.pagos-por-revisar{height:auto;border-color:#8a3b59;background:#281e24}
+.pagos-por-revisar .tarjeta-head h2{font-size:17px}
+.pagos-por-revisar-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pago-por-revisar{min-width:0;padding:16px;border:1px solid #643148;border-radius:11px;background:#1b191b}
+.pago-por-revisar>div:first-child{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.pago-por-revisar strong{font-size:14px;overflow-wrap:anywhere}
+.pago-por-revisar>div:first-child span{font-size:13px;color:var(--suave)}
+@media print{.pagos-por-revisar,.acceso-comprobante{display:none!important}}

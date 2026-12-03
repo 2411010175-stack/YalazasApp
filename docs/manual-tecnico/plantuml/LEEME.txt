@@ -1,0 +1,46 @@
+DIAGRAMAS PLANTUML DE YALAZA'S
+Fecha: 26/11/2026
+
+Los ocho archivos .puml contienen código independiente. No necesitan descargar
+la biblioteca C4 ni otros archivos mediante !include.
+
+USO EN UN EDITOR PLANTUML
+1. Abrir el archivo .puml correspondiente con un editor de texto.
+2. Copiar el contenido completo, desde @startuml hasta @enduml.
+3. Pegarlo en un editor de PlantUML y generar la vista previa.
+4. Descargar SVG para conservar nitidez al ampliar, o PNG para insertar una imagen.
+5. Generar cada archivo por separado.
+
+RELACIÓN CON EL MANUAL
+01_contexto_c4.puml                   4.1 Contexto C4 nivel 1
+02_contenedores_c4.puml               4.2 Contenedores C4 nivel 2
+03_desarrollo_modulos.puml            4.3 Desarrollo y paquetes
+04_procesos_secuencia_mesero.puml     4.4 Secuencia de comanda offline
+05_procesos_estados_pedido.puml       4.4 Ciclo de vida y State
+06_procesos_actividad_roles.puml      4.4 Actividades por rol de salón y delivery
+07_despliegue_infraestructura.puml    4.5 Infraestructura y despliegue
+08_datos_firestore.puml               5.1 Colecciones y subcolecciones
+
+El archivo 06 es un diagrama de actividades UML con carriles; no es BPMN 2.0
+ejecutable. Los C4 usan elementos nativos PlantUML y etiquetas descriptivas.
+
+GENERACIÓN LOCAL OPCIONAL EN POWERSHELL
+Con Java y plantuml.jar disponibles, desde la raíz del proyecto:
+
+$archivos = (Get-ChildItem .\docs\manual-tecnico\plantuml\*.puml).FullName
+java -jar 'C:\Herramientas\plantuml.jar' -charset UTF-8 -tsvg $archivos
+
+Para PNG sustituir -tsvg por -tpng. Ajustar la ruta al JAR real.
+Los diagramas de componentes usan !pragma layout smetana para no requerir
+una instalación externa de Graphviz.
+
+VALIDACIÓN
+Se verificaron sintaxis y generación de SVG y PNG de los ocho archivos usando
+PlantUML 1.2026.10. La validación de diagramas no equivale a ejecutar pruebas
+funcionales de Android, Firebase o la API.
+
+ALCANCE TÉCNICO
+Las figuras reflejan el código inspeccionado y distinguen componentes preparados:
+OrderApi sin URL activa, Functions del diseño anterior, Hosting por configurar.
+Los roles actuales se leen en users/{uid}; Custom Claims y FCM no están integrados.
+La carta cliente aún lee productos completos; las tarjetas compactas están preparadas.

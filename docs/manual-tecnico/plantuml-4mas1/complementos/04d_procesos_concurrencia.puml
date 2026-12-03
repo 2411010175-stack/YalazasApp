@@ -1,0 +1,39 @@
+@startuml
+' Modelo 4+1: procesos en ejecución y comunicación.
+!pragma layout smetana
+title Yalaza's - Vista de procesos y sincronización
+left to right direction
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #526879
+skinparam rectangleBackgroundColor #EDF2F6
+skinparam rectangleBorderColor #526879
+
+rectangle "Android cliente\nUI y ViewModel\nColector Flow y listeners" as cliente
+rectangle "Android mesero\nUI, borrador e ID estable\nTransacción de comanda" as mesero
+rectangle "Android cocina\nListener de pedidos activos\nTransición State" as cocina
+rectangle "Android repartidor\nUI y servicio GPS\nCallbacks de posición" as reparto
+rectangle "Navegador administrador\nReact y eventos JS\nonSnapshot y transacciones" as admin
+database "Cloud Firestore\n\nDocumentos compartidos\nTransacciones concurrentes\nReglas y suscripciones" as db
+database "Borrador local\nSharedPreferences por UID" as local
+rectangle "Proceso OrderApi\nPreparado, sin URL activa\nRecálculo y transacción\nde pedido e inventario" as api #FFF0D8
+
+cliente <--> db : Lecturas y cambios\nde catálogo y seguimiento
+mesero <--> db : Conciliar ID y confirmar\npedido más stock
+cocina <--> db : Recibir comandas\ny actualizar estado vigente
+reparto <--> db : Recibir asignaciones\ny publicar GPS/entrega
+admin <--> db : Observar operación\ny registrar cambios
+mesero <--> local : Persistir y recuperar
+api ..> db : Al activarse: commit\natómico con Admin SDK
+
+legend bottom left
+  Los clientes pueden ejecutarse concurrentemente en dispositivos distintos.
+  El SDK reevalúa transacciones en conflicto; no se guardan efectos parciales.
+  awaitClose y Unsubscribe liberan escuchas al cancelar la observación.
+  El servicio GPS pertenece al proceso Android: intervalo 12 s, mínimo 6 s.
+  Sin API, cliente y POS no descuentan stock; el mesero usa una ruta temporal.
+  Los cambios se observan por listeners; no hay bus durable ni FCM integrado.
+endlegend
+@enduml

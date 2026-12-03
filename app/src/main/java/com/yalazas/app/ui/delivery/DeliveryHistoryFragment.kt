@@ -1,8 +1,8 @@
 package com.yalazas.app.ui.delivery
 
+import com.yalazas.app.ui.dialogos.AvisosYalazas
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.firestore.ListenerRegistration
@@ -100,7 +100,7 @@ class DeliveryHistoryFragment : Fragment(R.layout.fragment_delivery_history) {
                 binding.progressHistory.visibility = View.GONE
 
                 if (error != null) {
-                    Toast.makeText(requireContext(), "Error al cargar historial: ${error.localizedMessage}", Toast.LENGTH_SHORT).show()
+                    AvisosYalazas.mostrar(this@DeliveryHistoryFragment, "Error al cargar historial: ${error.localizedMessage}", AvisosYalazas.CORTO)
                     return@addSnapshotListener
                 }
 

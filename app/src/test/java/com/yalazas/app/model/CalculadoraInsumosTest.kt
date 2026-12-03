@@ -12,6 +12,14 @@ class CalculadoraInsumosTest {
         IngredienteReceta("bbq", 50.0)
     ))
 
+    @Test fun pausaDeCualquieraDeLasDosVersionesOcultaElProducto() {
+        assertFalse(Product.disponibleSegunBanderas(false, true))
+        assertFalse(Product.disponibleSegunBanderas(true, false))
+        assertFalse(Product.disponibleSegunBanderas(false, null))
+        assertTrue(Product.disponibleSegunBanderas(true, true))
+        assertTrue(Product.disponibleSegunBanderas(null, null))
+    }
+
     @Test fun porcionesLimitadasPorCuelloDeBotella() {
         val resultado = CalculadoraInsumos.evaluar(receta, mapOf(
             "alitas" to Insumo("alitas", "Alitas", "u", 30.0, 24.0, 6.0),
@@ -32,6 +40,18 @@ class CalculadoraInsumosTest {
         assertEquals(3, resultado.porciones)
         assertFalse(resultado.disponible)
         assertEquals(listOf("Salsa BBQ"), resultado.faltantes)
+    }
+
+    @Test fun alertaAmarillaNoPausaPeroAgotamientoFisicoSi() {
+        val producto = Product(id = "bbq", name = "Alitas BBQ")
+        val base = mapOf(
+            "alitas" to Insumo("alitas", "Alitas", "u", 30.0, 24.0, 6.0),
+            "papa" to Insumo("papa", "Papa", "g", 800.0, 3000.0, 200.0)
+        )
+        assertTrue(CalculadoraInsumos.evaluarProducto(receta, producto,
+            base + ("bbq" to Insumo("bbq", "Salsa BBQ", "ml", 500.0, 1000.0, 200.0))).disponible)
+        assertFalse(CalculadoraInsumos.evaluarProducto(receta, producto,
+            base + ("bbq" to Insumo("bbq", "Salsa BBQ", "ml", 0.0, 1000.0, 200.0))).disponible)
     }
 
     @Test fun faltaDeInsumoPausaPlato() {

@@ -147,6 +147,10 @@ class ServicioUbicacionRepartidor : Service() {
     }
 
     private fun mostrarAviso(mensaje: String) {
+        // Android 13+ exige autorización para actualizar avisos de la bandeja.
+        // La falta de ese permiso no interrumpe la ubicación ni las entregas.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         getSystemService(NotificationManager::class.java).notify(ID_AVISO, crearAviso(mensaje))
     }
 
